@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Corner</title>
+<style>
+:root{--bg:#1b1410;--ink:#e9dcc3;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+button{background:none;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;border-radius:3px}
+.view{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+.hidden{display:none}
+a.roomlink{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font-size:12px;border-radius:3px;text-decoration:none}
+a.roomlink:hover{background:#c9a45c22}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:14px}
+svg.ph{width:100%;height:auto;display:block;margin:0 auto}
+.hot{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0;cursor:pointer;transition:all .2s;stroke-linejoin:round}
+.hot:hover,.hot:focus{fill:#ffd76a26;stroke-width:6;outline:none}
+svg.ph{max-width:min(100%,calc((100vh - 70px)*.75))}
+.arr{cursor:pointer;filter:drop-shadow(0 2px 3px #000c)}
+.arr:hover,.arr:focus{filter:drop-shadow(0 0 8px #f6e3aa) drop-shadow(0 2px 3px #000c);outline:none}
+.al{animation:nl 1.8s ease-in-out infinite}.ar{animation:nr 1.8s ease-in-out infinite}
+@keyframes nl{50%{transform:translateX(-14px)}}@keyframes nr{50%{transform:translateX(14px)}}
+@media (prefers-reduced-motion:reduce){.al,.ar{animation:none}}
+#ctoast{position:fixed;left:50%;bottom:8vh;transform:translateX(-50%);background:#1a1208ee;color:#f1dca0;border:1px solid var(--gold);border-radius:8px;padding:10px 22px;font-style:italic;opacity:0;pointer-events:none;transition:opacity .3s;z-index:5}#ctoast.on{opacity:1}
+</style></head><body>
+<div class="view" id="vWide"><div class="bar"><a class="roomlink" href="../index.html#room">&larr; Back to the room</a></div>
+ <svg class="ph" viewBox="0 0 1932 2576"><image href="wide.jpg" width="1932" height="2576"/>
+  <polygon class="hot" id="hPaint" tabindex="0" role="button" aria-label="Look at the painting, the code and the note" points="889,464 1288,213 1546,64 1765,0 1784,1430 1798,1449 1793,1574 1669,1716 1417,1558 1417,1520 876,1301"/>
+  <a href="../fc/index.html"><polygon class="hot" id="hOval" tabindex="0" role="link" aria-label="Look at the far wall: the oval painting, the light switch and the wall panel" points="0,815 330,815 520,835 590,895 596,1760 380,1792 0,1792"/></a>
+  <a href="../bc/index.html"><polygon class="hot" id="hCage" tabindex="0" role="link" aria-label="Look at the birdcage and cabinet" points="483,1288 573,1288 580,1443 663,1455 650,1855 399,1958 374,1468 483,1462"/></a>
+  <a href="../kd/index.html"><g class="arr ar" tabindex="0" role="link" aria-label="To the door"><g transform="translate(1560,1700) scale(1.5)"><use href="#arrowShape"/></g></g></a>
+  <g class="arr al" id="aLeftC" tabindex="0" role="button" aria-label="Turn left towards the game table"><g transform="translate(400,1700) scale(-1.5,1.5)"><use href="#arrowShape"/></g></g>
+ </svg></div>
+<div class="view hidden" id="vNear"><div class="bar"><a class="roomlink" href="../index.html#room">&larr; Back to the room</a></div>
+ <svg class="ph" viewBox="0 0 1932 2576"><image href="near.jpg" width="1932" height="2576"/>
+  <a href="../fc/index.html"><polygon class="hot" id="hNWall" tabindex="0" role="link" aria-label="Look at the oval portrait wall" points="253,322 837,326 1417,361 1400,966 1374,1481 1374,1949 966,1964 408,1943 408,1825 354,1288 322,966 290,644"/></a>
+  <a href="../bc/index.html"><polygon class="hot" id="hNCage" tabindex="0" role="link" aria-label="Look at the birdcage and cabinet" points="1338,1227 1398,1302 1447,1399 1452,1459 1449,1594 1615,1657 1584,1759 1563,1864 1530,2044 1470,2240 1398,2576 962,2576 962,1722 941,1662 1154,1527 1203,1513 1203,1444 1218,1384 1278,1302"/></a>
+ </svg></div>
+<div id="ctoast"></div>
+<div class="view hidden" id="vPaint"><div class="bar"><button class="back" data-to="paintW">&larr; Back</button></div>
+ <svg class="ph" viewBox="0 0 1932 2576"><image href="paint.jpg" width="1932" height="2576"/>
+  <a href="../st/index.html#painting-3"><polygon class="hot" id="hQR" tabindex="0" role="link" aria-label="Scan the code" points="1754,1584 1932,1584 1932,1758 1754,1758"/></a>
+  <polygon class="hot" id="hNote" tabindex="0" role="button" aria-label="Read the note under the painting" points="1385,1893 1835,1893 1835,2035 1385,2035"/>
+ </svg></div>
+<div class="view hidden" id="vPaintW"><div class="bar"><a class="roomlink" href="../index.html#room">&larr; Back to the room</a></div>
+ <svg class="ph" viewBox="0 0 2576 1932" style="max-width:min(100%,calc((100vh - 70px)*1.333))"><image href="paintW.jpg" width="2576" height="1932"/>
+  <a href="../right/index.html#gordon"><polygon class="hot" data-tip="historic document 1" tabindex="0" role="link" aria-label="The framed letter" points="1410,375 2325,355 2330,1020 1420,1035"/></a>
+  <polygon class="hot" id="hPaintAll" tabindex="0" role="button" aria-label="The painting, with its note and QR code" points="90,55 1080,30 1090,1440 1190,1440 1190,1740 880,1740 860,1650 220,1605 90,1490"/>
+   <a href="../kd/index.html"><g class="arr ar" tabindex="0" role="link" aria-label="To the door"><g transform="translate(1950,1500) scale(1.5)"><use href="#arrowShape"/></g></g></a>
+  <g class="arr al" id="aLeftW" tabindex="0" role="button" aria-label="Turn left towards the corner"><g transform="translate(1700,1500) scale(-1.5,1.5)"><use href="#arrowShape"/></g></g>
+ </svg></div>
+<div class="view hidden" id="vNote"><div class="bar"><button class="back" data-to="paint">&larr; Back to the painting</button></div>
+ <svg class="ph" viewBox="0 0 2576 1932" style="max-width:min(100%,1000px)"><image href="note.jpg" width="2576" height="1932"/></svg></div>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d98c"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#8a6a26"/></linearGradient>
+<g id="arrowShape">
+ <rect x="-16" y="-40" width="256" height="80" fill="#fff" fill-opacity="0"/>
+ <g fill="none" stroke="#0d0905" stroke-linecap="round" opacity=".55"><path d="M18,0 H180" stroke-width="8"/><path d="M232,0 Q200,-7 172,-17 Q182,0 172,17 Q200,7 232,0Z" stroke-width="5" stroke-linejoin="round" fill="#0d0905"/></g>
+ <path d="M18,0 H180" stroke="#d9b45e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <path d="M34,-5.5 H166 M34,5.5 H166" stroke="#c9a24b" stroke-width=".9" fill="none" opacity=".85"/>
+ <path d="M232,0 Q200,-7 172,-17 Q182,0 172,17 Q200,7 232,0Z" fill="url(#gold)" stroke="#3a2a0c" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M226,0 Q200,-3 182,-9" stroke="#fff1c4" stroke-width=".8" fill="none" opacity=".6"/>
+ <g transform="translate(6 0) scale(1.05)"><path d="M0,-13 Q2,-2 13,0 Q2,2 0,13 Q-2,2 -13,0 Q-2,-2 0,-13Z" fill="#f6e3aa" stroke="#0d0905" stroke-width=".8" stroke-opacity=".6"/></g>
+</g>
+</defs></svg>
+<script src="../tilebank.js"></script>
+<script>
+var V={wide:"vWide",paint:"vPaint",note:"vNote",near:"vNear",paintW:"vPaintW"};
+function show(v){for(var k in V)document.getElementById(V[k]).classList.toggle("hidden",k!=v);window.scrollTo(0,0);try{history.replaceState(null,"","#"+(v=="wide"?"":v))}catch(e){}}
+var _t;function say(m){var t=document.getElementById("ctoast");t.textContent=m;t.classList.add("on");clearTimeout(_t);_t=setTimeout(function(){t.classList.remove("on")},2600)}
+function on(id,f){var e=document.getElementById(id);e.addEventListener("click",f);e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();f()}})}
+on("hPaint",function(){show("paint")});on("hPaintAll",function(){show("paint")});on("aLeftW",function(){show("wide")});on("hNote",function(){document.querySelector("#vNote .back").setAttribute("data-to","paint");show("note")});
+[].forEach.call(document.querySelectorAll(".nt"),function(e){var f=function(){document.querySelector("#vNote .back").setAttribute("data-to",e.getAttribute("data-from"));show("note")};e.addEventListener("click",f);e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();f()}})});
+[].forEach.call(document.querySelectorAll(".back"),function(b){b.onclick=function(){show(b.getAttribute("data-to"))}});
+on("aLeftC",function(){location.href="../lounge/index.html"});
+var h=location.hash.slice(1);if(V[h])show(h);
+</script><div id="dTip" style="position:fixed;z-index:9999;pointer-events:none;display:none;background:#1a1208ee;color:#f1dca0;border:1px solid #c9a45c;border-radius:6px;padding:4px 10px;font:italic 14px Georgia,serif"></div>
+<script>(function(){var t=document.getElementById("dTip");document.addEventListener("mousemove",function(e){var a=e.target&&e.target.getAttribute&&e.target.getAttribute("data-tip");if(a&&a.indexOf("historic document")==0){var ok=false;try{ok=TileBank.flag("docSeen")}catch(x){}if(!ok)a=null}if(a){t.textContent=a;t.style.display="block";t.style.left=Math.min(e.clientX+14,innerWidth-t.offsetWidth-8)+"px";t.style.top=(e.clientY+16)+"px"}else t.style.display="none"})})();</script>
+<script>/*UVPATCH:b1*/(function(){function U(sel,o){var e=document.querySelector(sel);if(e&&window.TileBank&&TileBank.uv)TileBank.uv(e,o||{})}
+U("#vNear svg",{overlays:[{href:"near_uv.png",x:0,y:0,w:1932,h:2576}]});(function(){var e=document.querySelector("#vNear svg");if(!e||!window.MutationObserver)return;new MutationObserver(function(){if(e.classList.contains("uvon")){try{Quistory.earn(4)}catch(x){}}}).observe(e,{attributes:true,attributeFilter:["class"]})})();U("#vPaint svg",{overlays:[{href:"paint_uv.png",x:0,y:0,w:1932,h:2576}]});U("#vPaintW svg",{overlays:[{href:"paintW_uv.png",x:0,y:0,w:2576,h:1932}]});
+})();</script>
+<script>try{var _a=document.getElementById("hCage");TileBank.bonusSpot(_a.ownerSVGElement,_a,525,1372,72,98,80);var _b=document.getElementById("hNCage");TileBank.bonusSpot(_b.ownerSVGElement,_b,1325,1456,135,230,110)}catch(e){}</script>
+</body></html>

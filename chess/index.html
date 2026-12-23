@@ -1,0 +1,84 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Chess Table</title>
+<meta name="claude:search" content="A chess table by the window with a game in progress between two armchairs. The table top leads to an overhead photograph with two bankable tiles; the front leads to a taped note.">
+<style>
+:root{--bg:#1b1410;--ink:#e9dcc3;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+button,a.roomlink{display:inline-block;background:none;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;border-radius:3px;text-decoration:none}
+.view{max-width:1100px;margin:0 auto;padding:12px 16px 40px}.hidden{display:none}
+.bar{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+svg.ph{width:100%;height:auto;display:block;margin:0 auto}
+svg.tall{max-width:min(100%,calc((100vh - 70px)*.75))}
+svg.wide{max-width:min(100%,calc((100vh - 70px)*1.333))}
+.hot{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0;cursor:pointer;transition:all .2s;stroke-linejoin:round}
+.hot:hover,.hot:focus{fill:#ffd76a26;stroke-width:6;outline:none}
+#vNote{position:fixed;inset:0;max-width:none;margin:0;padding:0;z-index:40;overflow:hidden;display:flex;align-items:center;justify-content:center;background-color:#1a0f08;background-image:radial-gradient(ellipse at 50% 0%,rgba(255,190,110,.20),transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.65),transparent 70%),radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.6) 100%),repeating-linear-gradient(90deg,rgba(0,0,0,.38) 0 2px,transparent 2px 92px),repeating-linear-gradient(90deg,#2b1810 0 46px,#3a2216 46px 92px)}
+#vNote.hidden{display:none}
+#vNote .bar{position:absolute;left:16px;top:12px;margin:0;z-index:3}
+@keyframes cflick{0%,100%{opacity:.78;transform:scale(1)}14%{opacity:.62;transform:scale(.98)}27%{opacity:.96;transform:scale(1.03)}55%{opacity:.88}68%{opacity:.6}83%{opacity:.93}}
+#vNote .candle{position:absolute;width:52vmax;height:52vmax;border-radius:50%;opacity:.8;animation:cflick 5.3s ease-in-out infinite;pointer-events:none;background:radial-gradient(circle,rgba(255,176,86,.24) 0%,rgba(255,150,60,.09) 38%,transparent 68%)}
+#vNote .c1{left:-20vmax;top:-22vmax}#vNote .c2{right:-20vmax;top:-22vmax;animation-duration:6.9s;animation-delay:-2.3s}
+@keyframes cmfloat{0%{transform:translate(0,0);opacity:0}12%{opacity:.45}50%{transform:translate(18px,-55vh)}100%{transform:translate(-14px,-112vh);opacity:0}}
+#vNote .mote{position:absolute;bottom:-10px;border-radius:50%;background:#ffc77a;box-shadow:0 0 6px 1px rgba(255,170,70,.5);opacity:0;animation:cmfloat linear infinite;pointer-events:none}
+#vNote .tag{position:relative;z-index:2;width:min(92vw,900px);padding:10px;border-radius:3px;background:#0e0804;box-shadow:0 0 0 1px #cdb98f,0 0 0 6px rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.75),0 0 60px rgba(255,170,70,.12)}
+#vNote .tag img{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){#vNote .candle,#vNote .mote{animation:none}#vNote .mote{display:none}}
+.arr{cursor:pointer;filter:drop-shadow(0 2px 3px #000c)}
+.arr:hover,.arr:focus{filter:drop-shadow(0 0 8px #f6e3aa) drop-shadow(0 2px 3px #000c);outline:none}
+.al{animation:nl 1.8s ease-in-out infinite}.ar{animation:nr 1.8s ease-in-out infinite}
+@keyframes nl{50%{transform:translateX(-14px)}}@keyframes nr{50%{transform:translateX(14px)}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d98c"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#8a6a26"/></linearGradient>
+<g id="arrowShape">
+ <rect x="-16" y="-40" width="256" height="80" fill="#fff" fill-opacity="0"/>
+ <g fill="none" stroke="#0d0905" stroke-linecap="round" opacity=".55"><path d="M18,0 H180" stroke-width="8"/><path d="M232,0 Q200,-7 172,-17 Q182,0 172,17 Q200,7 232,0Z" stroke-width="5" stroke-linejoin="round" fill="#0d0905"/></g>
+ <path d="M18,0 H180" stroke="#d9b45e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <path d="M34,-5.5 H166 M34,5.5 H166" stroke="#c9a24b" stroke-width=".9" fill="none" opacity=".85"/>
+ <path d="M232,0 Q200,-7 172,-17 Q182,0 172,17 Q200,7 232,0Z" fill="url(#gold)" stroke="#3a2a0c" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M226,0 Q200,-3 182,-9" stroke="#fff1c4" stroke-width=".8" fill="none" opacity=".6"/>
+ <g transform="translate(6 0) scale(1.05)"><path d="M0,-13 Q2,-2 13,0 Q2,2 0,13 Q-2,2 -13,0 Q-2,-2 0,-13Z" fill="#f6e3aa" stroke="#0d0905" stroke-width=".8" stroke-opacity=".6"/></g>
+</g>
+</defs></svg>
+<div class="view" id="vBase">
+ <div class="bar"><a class="roomlink" href="../left/index.html">&larr; Back to the room</a></div>
+ <svg class="ph wide" viewBox="0 0 2212 1659"><image href="wide.jpg" width="2212" height="1659"/>
+  <polygon class="hot" id="hTop" tabindex="0" role="button" aria-label="Look down at the chess table" points="968,708 1415,712 1505,1018 838,1015"/>
+  <polygon class="hot" id="hFront" tabindex="0" role="button" aria-label="Read the note taped to the table" points="1022,1018 1306,1020 1306,1048 1025,1044"/><a href="../left/far.html"><g class="arr al" tabindex="0" role="link" aria-label="Turn left towards the door and puzzle table"><g transform="translate(400,1250) scale(-1.5,1.5)"><use href="#arrowShape"/></g></g></a><a href="../bgn/index.html"><g class="arr ar" tabindex="0" role="link" aria-label="Turn right towards the middle of the room"><g transform="translate(1800,1250) scale(1.5,1.5)"><use href="#arrowShape"/></g></g></a></svg>
+</div>
+<div class="view hidden" id="vTop">
+ <div class="bar"><button class="back" data-to="base">&larr; Back</button></div>
+ <svg class="ph wide" viewBox="0 0 2212 1659"><image id="topImg" href="t_both.jpg" width="2212" height="1659"/>
+  <polygon class="hot" id="hGrid" tabindex="0" role="button" aria-label="Study the game on the board" points="662,468 1572,462 1650,1432 600,1432"/>
+  <polygon class="hot" id="hGlass" tabindex="0" role="button" aria-label="A tile in the wine glass" points="1590,200 1648,196 1652,252 1594,256"/>
+  <polygon class="hot" id="hRook" tabindex="0" role="button" aria-label="A tile on the white rook" points="845,325 900,322 903,380 848,383"/></svg>
+</div>
+<div class="view hidden" id="vNote"><div class="candle c1"></div><div class="candle c2"></div><span id="motes"></span><div class="bar"><button class="back" data-to="base">&larr; Back</button></div>
+ <div class="tag"><img src="note.png" alt="Can you finish a game you haven't really begun? Slow down. Pour yourself a drink."></div></div>
+<script src="../tilebank.js"></script>
+<script>
+(function(){
+var V={base:"vBase",top:"vTop",note:"vNote"};
+function show(v){if(v=="top")topRefresh();for(var k in V)document.getElementById(V[k]).classList.toggle("hidden",k!=v);window.scrollTo(0,0);try{history.replaceState(null,"",v=="base"?location.pathname:"#"+v)}catch(e){}}
+function on(id,f){var e=document.getElementById(id);e.addEventListener("click",f);e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();f()}})}
+var GID="chess-glass",RID="chess-rook";
+var POLY={both:"662,468 1572,462 1650,1432 600,1432",glass:"685,478 1592,480 1665,1440 620,1440",rook:"685,508 1582,508 1632,1470 615,1450",none:"668,495 1565,490 1648,1448 610,1448"};
+var RPOLY="868,372 920,370 922,424 872,428";
+function topRefresh(){var g=false,r=false;try{g=TileBank.has(GID);r=TileBank.has(RID)}catch(e){}
+ var k=(!g&&!r)?"both":(g&&!r)?"rook":(!g&&r)?"glass":"none";
+ var img={both:"t_both.jpg",glass:"t_glass.jpg",rook:"t_rook.jpg",none:"t_none.jpg"}[k];
+ document.getElementById("topImg").setAttribute("href",img);
+ document.getElementById("hGrid").setAttribute("points",POLY[k]);
+ document.getElementById("hRook").setAttribute("points",k=="rook"?RPOLY:"845,325 900,322 903,380 848,383");
+ document.getElementById("hGlass").style.display=(g?"none":"");document.getElementById("hRook").style.display=(r?"none":"")}
+topRefresh();try{TileBank.onChange(topRefresh)}catch(e){}
+on("hTop",function(){show("top")});on("hFront",function(){show("note")});
+on("hGrid",function(){location.href="game.html"});
+on("hGlass",function(){TileBank.offer(GID,TileBank.randLetter(GID))});
+on("hRook",function(){TileBank.offer(RID,TileBank.randLetter(RID))});
+[].forEach.call(document.querySelectorAll(".back"),function(b){b.onclick=function(){show(b.getAttribute("data-to")||"base")}});
+(function(){var m=document.getElementById("motes");for(var i=0;i<14;i++){var e=document.createElement("i");e.className="mote";var z=2+Math.random()*3;e.style.cssText="left:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(11+Math.random()*12)+"s;animation-delay:-"+(Math.random()*20)+"s";m.appendChild(e)}})();
+var h=location.hash.slice(1);if(V[h])show(h);
+})();
+</script></body></html>

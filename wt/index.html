@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome Table</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1b1410;--ink:#e9dcc3;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+button{background:none;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;border-radius:3px}
+.view{max-width:1100px;margin:0 auto;padding:12px 16px 80px}
+.hidden{display:none}
+a.back{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font-size:12px;border-radius:3px;text-decoration:none}
+a.back:hover{background:#c9a45c22}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:14px}
+svg.ph{width:100%;height:auto;display:block;margin:0 auto;max-width:min(100%,calc((100vh - 70px)*.75))}
+#wideSvg{max-width:min(100%,calc((100vh - 24px)*.75))}
+.hot{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0;cursor:pointer;transition:all .2s;stroke-linejoin:round}
+.hot:hover,.hot:focus{fill:#ffd76a26;stroke-width:3.5;outline:none}
+.ig{cursor:default;outline:none}
+.ic{fill:rgba(255,215,106,0);stroke:rgba(255,215,106,0);stroke-width:3;transition:fill .2s,stroke .2s,filter .2s}
+.ig:hover .ic,.ig:focus .ic{fill:rgba(255,215,106,.22);stroke:#e8b83c;filter:drop-shadow(0 0 9px #ffd76a) drop-shadow(0 0 18px #ffd76a99)}
+.lb{font:italic 30px Georgia,serif;fill:#3a230f;text-anchor:middle;opacity:0;transition:opacity .2s;pointer-events:none}
+.ig:hover .lb,.ig:focus .lb{opacity:1}
+</style></head><body>
+<div class="view" id="vWide">
+ <div class="bar"><a class="back" id="toRoom" href="../index.html#room">&larr; Back to the room</a></div>
+ <svg class="ph" id="wideSvg" viewBox="0 0 864 1150"><image id="wImg" href="welcome_q.jpg" width="864" height="1150"/>
+  <g id="wCard" transform="rotate(-.6 458 424)" style="pointer-events:none"><rect x="331" y="360" width="254" height="128" fill="#f6f4ef" stroke="#d9d4c8" stroke-width="1"/><rect x="331" y="360" width="254" height="128" fill="url(#cg)"/>
+   <text id="wcA" x="458" y="406" text-anchor="middle" font-family="'IM Fell English SC','IM Fell English',Georgia,serif" font-size="34" fill="#1a1410" letter-spacing="1">WELCOME,</text>
+   <text id="wcB" x="458" y="456" text-anchor="middle" font-family="'IM Fell English SC','IM Fell English',Georgia,serif" font-size="38" fill="#1a1410" letter-spacing="1"></text></g>
+  <defs><linearGradient id="cg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#c9c8e8" stop-opacity=".25"/></linearGradient></defs>
+  <polygon class="hot" id="hEnv" tabindex="0" role="button" aria-label="Read the welcome letter" points="222,318 695,316 662,540 250,545"/>
+  <polygon class="hot" id="hQ" tabindex="0" role="button" aria-label="Pick up the tile" points="432,746 473,746 473,787 432,787"/>
+ </svg>
+</div>
+<div class="view hidden" id="vEnv">
+ <div class="bar"><button class="back">&larr; Back to the table</button></div>
+ <svg class="ph" viewBox="0 0 1014 1310" style="max-width:min(100%,calc((100vh - 70px)*.774))" role="img" aria-label="The welcome letter"><image href="letter.jpg" width="1014" height="1310"/>
+  <g class="ig" tabindex="0" aria-label="Key"><ellipse class="ic" cx="831" cy="398" rx="62" ry="28" transform="rotate(-30 831 398)"/></g>
+  <g class="ig" tabindex="0" aria-label="Cipher"><circle class="ic" cx="516" cy="432" r="33"/></g>
+ </svg>
+</div>
+<script src="../tilebank.js"></script>
+<script>
+var V={wide:"vWide",env:"vEnv"};
+function roomLink(){var ok=false;try{ok=TileBank.flag("welcomed")}catch(e){}document.getElementById("toRoom").style.display=ok?"":"none"}
+function show(v){if(v=="env"){try{TileBank.setFlag("welcomed",true)}catch(e){}}roomLink();for(var k in V)document.getElementById(V[k]).classList.toggle("hidden",k!=v);window.scrollTo(0,0);try{history.replaceState(null,"","#"+(v=="wide"?"":v))}catch(e){}}
+function wire(id,v){var e=document.getElementById(id);function go(){show(v)}e.addEventListener("click",go);e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" ")go()})}
+wire("hEnv","env");
+function bankQ(){TileBank.offer("welcome-Q","Q")}
+var q=document.getElementById("hQ");q.addEventListener("click",bankQ);q.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" ")bankQ()});
+[].forEach.call(document.querySelectorAll("button.back"),function(b){b.onclick=function(){show("wide")}});
+
+/* the welcome card carries the name the player signed on the opening scroll; the photo shows the tile until it is banked */
+function pName(){try{return (localStorage.getItem("escapePlayerName1")||"").trim()}catch(e){return ""}}
+function fitCard(){var t=document.getElementById("wcB"),nm=(pName()||"Thieves");t.textContent=nm.toUpperCase();var fs=38;t.setAttribute("font-size",fs);var maxW=226;
+ try{while(t.getComputedTextLength()>maxW&&fs>13){fs-=1;t.setAttribute("font-size",fs)}}catch(e){}
+ var A=document.getElementById("wcA");A.setAttribute("y",fs>26?406:420);t.setAttribute("y",fs>26?456:458)}
+function tileGone(){try{if(TileBank.has("welcome-Q")){TileBank.setFlag("took:welcome-Q",true)}return TileBank.flag("took:welcome-Q")}catch(e){return false}}
+function photo(){var gone=tileGone();document.getElementById("wImg").setAttribute("href",gone?"welcome_noq.jpg":"welcome_q.jpg");document.getElementById("hQ").style.display=gone?"none":""}
+fitCard();photo();setInterval(photo,700);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitCard);
+roomLink();var h=location.hash.slice(1);if(V[h])show(h);
+</script></body></html>

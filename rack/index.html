@@ -1,0 +1,112 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Tile Racks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a45c;--ink:#e9dcc3}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{min-height:100vh;color:var(--ink);font-family:'IM Fell English',Georgia,serif;background-color:#0b0705;background-image:radial-gradient(ellipse at 50% 0%,rgba(255,190,110,.16),transparent 60%),radial-gradient(ellipse at center,transparent 40%,rgba(0,0,0,.6) 100%),repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 5px),linear-gradient(#1c120b,#120b07);touch-action:manipulation}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 90px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+a.roomlink,button.btn{display:inline-block;background:none;border:1px solid var(--gold);color:var(--gold);padding:6px 13px;font:13px Georgia,serif;border-radius:3px;text-decoration:none;cursor:pointer}
+a.roomlink:hover,button.btn:hover{background:#c9a45c22}
+button.btn[disabled]{opacity:.4;cursor:default}
+h1{font:700 13px Cinzel,Georgia,serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);text-align:center;margin:22px 0 4px}
+.sub{text-align:center;font-style:italic;opacity:.8;margin:0 0 18px;font-size:15px}
+.rackbox{margin:18px 0}
+.rack{display:flex;gap:6px;justify-content:center;padding:16px 12px 20px;background:linear-gradient(#7a4a22,#5d3718);border-radius:4px;border-bottom:10px solid #3c2210;box-shadow:inset 0 4px 8px #0008,0 8px 18px #000a}
+.slot{width:min(14vw,66px);aspect-ratio:1;border-radius:5px;background:#0004;box-shadow:inset 0 3px 5px #000a;display:flex;align-items:center;justify-content:center;flex:none}
+.slot.over,.pool.over{outline:2px solid #ffd76a;outline-offset:1px}
+.word{text-align:center;font:700 22px Cinzel,Georgia,serif;letter-spacing:.3em;min-height:30px;margin-top:10px;color:#f1d98c}
+.tile{position:relative;width:100%;height:100%;background:linear-gradient(#f6e6bd,#e3c88f);border-radius:5px;box-shadow:0 2px 0 #9a7438,0 3px 6px #0007;color:#2a1a0d;font:700 clamp(20px,6vw,32px) Georgia,serif;display:flex;align-items:center;justify-content:center;cursor:grab;user-select:none;touch-action:none}
+.tile i{position:absolute;right:4px;bottom:2px;font:normal 10px Georgia,serif}
+.tile.sel{outline:3px solid #ffd76a;transform:translateY(-4px)}
+.tile.ghost{position:fixed;z-index:9999;pointer-events:none;box-shadow:0 12px 24px #000b;transform:scale(1.08) rotate(-3deg);cursor:grabbing}
+.tile.drag{opacity:.25}
+.pool{display:flex;flex-wrap:wrap;gap:8px;padding:14px;min-height:84px;justify-content:center;background:linear-gradient(#d9b57a,#c79f63);border-radius:4px;box-shadow:inset 0 3px 6px #0006;margin-top:8px}
+.pool .cell{width:min(14vw,58px);aspect-ratio:1;flex:none}
+.hint{text-align:center;font-style:italic;font-size:14px;opacity:.75;margin:8px 0 0}
+.lab{font:700 11px Cinzel,Georgia,serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);text-align:center;margin-top:26px}
+.ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.blankrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.blankrow .btn{min-width:36px;padding:6px 0}.blankrow .btn.on{background:#c9a45c;color:#1b1410}
+</style></head><body>
+<script>window.TB_NOTAB=true</script>
+<div class="wrap">
+ <div class="top"><a class="roomlink" id="toRoom" href="../index.html#room">&larr; Back to the room</a></div>
+ <h1>The Tile Racks</h1>
+ <p class="sub">Arrange your tiles to spell seven-letter words. Trade a real word for a clue.</p>
+ <div id="racks"></div>
+ <div class="ctl"><button class="btn" id="clr" type="button">Clear the racks</button><button class="btn" id="clg" type="button">View banked clues</button></div>
+ <div id="blankbar" style="display:none;margin-top:18px"></div>
+ <div class="lab">Your tiles</div>
+ <div class="pool" id="pool"></div>
+ <p class="hint" id="hint"></p>
+</div>
+<script src="../tilebank.js"></script>
+<script src="../clues/clues.js"></script>
+<script>
+var KEY="scrabbleRacks1",NR=3,racks=[];
+function loadR(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&o.racks){racks=o.racks.slice(0,3)}}catch(e){}
+ while(racks.length<NR)racks.push([null,null,null,null,null,null,null])}
+function saveR(){try{localStorage.setItem(KEY,JSON.stringify({racks:racks}))}catch(e){}}
+loadR();
+var VAL={A:1,B:3,C:3,D:2,E:1,F:4,G:2,H:4,I:1,J:8,K:5,L:1,M:3,N:1,O:1,P:3,Q:10,R:1,S:1,T:1,U:1,V:4,W:4,X:8,Y:4,Z:10,"?":0};
+function tileById(id){var a=TileBank.all();for(var i=0;i<a.length;i++)if(a[i].id==id)return a[i];return null}
+function clean(){var used={};racks.forEach(function(r){for(var i=0;i<7;i++){var id=r[i];if(id!=null&&(!tileById(id)||used[id]))r[i]=null;else if(id!=null)used[id]=1}});return used}
+function mk(t){var d=document.createElement("div");d.className="tile";d.setAttribute("data-id",t.id);var bl=t.l=="?";d.appendChild(document.createTextNode(bl?(t.as||""):t.l));var i=document.createElement("i");i.textContent=bl?"":(VAL[t.l]!=null?VAL[t.l]:"");d.appendChild(i);return d}
+var sel=null,drag=null;
+function draw(){var used=clean();var box=document.getElementById("racks");box.innerHTML="";
+ racks.forEach(function(r,ri){var wb=document.createElement("div");wb.className="rackbox";var rk=document.createElement("div");rk.className="rack";
+  for(var i=0;i<7;i++){var s=document.createElement("div");s.className="slot";s.setAttribute("data-r",ri);s.setAttribute("data-s",i);if(r[i]!=null){var t=tileById(r[i]);if(t){var te=mk(t);if(sel==t.id)te.classList.add("sel");s.appendChild(te)}}rk.appendChild(s)}
+  wb.appendChild(rk);var w=document.createElement("div");w.className="word";w.textContent=r.map(function(id){var t=id!=null?tileById(id):null;return t?(t.l=="?"?(t.as||"?"):t.l):""}).join("");wb.appendChild(w);
+  var full=r.every(function(id){return id!=null&&tileById(id)});
+  if(full){var xb=document.createElement("button");xb.type="button";xb.className="btn";xb.style.cssText="display:block;margin:8px auto 0";xb.textContent="Trade this word for a clue";xb.onclick=function(){ClueTree.exchange(w.textContent)};wb.appendChild(xb);var bb=document.createElement("button");bb.type="button";bb.className="btn";bb.style.cssText="display:block;margin:8px auto 0";bb.textContent="Bank this clue for later";bb.onclick=function(){ClueTree.exchange(w.textContent,null,"bank")};wb.appendChild(bb)}
+  box.appendChild(wb)});
+ var pool=document.getElementById("pool");pool.innerHTML="";var n=0;
+ TileBank.all().forEach(function(t){if(used[t.id])return;n++;var c=document.createElement("div");c.className="cell";var te=mk(t);if(sel==t.id)te.classList.add("sel");c.appendChild(te);pool.appendChild(c)});
+ var all=TileBank.all().length;
+ document.getElementById("hint").textContent="Find the Scrabble tiles hidden around the room and exchange any valid 7 letter word for one clue. Reuse tiles as many times as you like--but timing counts! One trade every 10 minutes. And no word farming. (Extremely obscure words won't cut it!)";
+ drawBlank();
+ }
+function drawBlank(){var bar=document.getElementById("blankbar");if(!bar)return;var t=sel?tileById(sel):null;
+ if(!t||t.l!="?"){bar.style.display="none";return}
+ bar.style.display="";bar.innerHTML="";var l=document.createElement("div");l.className="lab";l.textContent="Use this blank tile as:";bar.appendChild(l);
+ var row=document.createElement("div");row.className="blankrow";
+ "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("").forEach(function(c){var b=document.createElement("button");b.type="button";b.className="btn"+(t.as==c?" on":"");b.textContent=c;b.onclick=function(e){e.stopPropagation();TileBank.setAs(t.id,c)};row.appendChild(b)});
+ bar.appendChild(row)}
+function where(id){for(var r=0;r<racks.length;r++){var k=racks[r].indexOf(id);if(k>=0)return [r,k]}return null}
+function place(id,target){ // target: {r,s} or "pool"
+ var from=where(id);if(from)racks[from[0]][from[1]]=null;
+ if(target!=="pool"){var cur=racks[target.r][target.s];racks[target.r][target.s]=id;if(cur!=null&&cur!==id&&from)racks[from[0]][from[1]]=cur}
+ sel=null;saveR();draw()}
+function slotAt(x,y){var e=document.elementFromPoint(x,y);if(!e)return null;var s=e.closest&&e.closest(".slot");if(s)return {r:+s.getAttribute("data-r"),s:+s.getAttribute("data-s")};if(e.closest&&e.closest(".pool"))return "pool";return null}
+document.addEventListener("pointerdown",function(e){var te=e.target.closest&&e.target.closest(".tile");if(!te||te.classList.contains("ghost"))return;
+ drag={id:te.getAttribute("data-id"),x:e.clientX,y:e.clientY,el:te,on:false,pid:e.pointerId};e.preventDefault()});
+document.addEventListener("pointermove",function(e){if(!drag)return;
+ if(!drag.on&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>6){drag.on=true;var r=drag.el.getBoundingClientRect();var g=drag.el.cloneNode(true);g.className="tile ghost";g.style.width=r.width+"px";g.style.height=r.height+"px";document.body.appendChild(g);drag.g=g;drag.el.classList.add("drag")}
+ if(drag.on){drag.g.style.left=e.clientX-drag.g.offsetWidth/2+"px";drag.g.style.top=e.clientY-drag.g.offsetHeight/2+"px";
+  [].forEach.call(document.querySelectorAll(".over"),function(n){n.classList.remove("over")});var t=slotAt(e.clientX,e.clientY);
+  if(t==="pool")document.getElementById("pool").classList.add("over");else if(t){var s=document.querySelector('.slot[data-r="'+t.r+'"][data-s="'+t.s+'"]');if(s)s.classList.add("over")}}});
+function endDrag(e,cancel){if(!drag)return;var d=drag;drag=null;
+ if(d.on){d.g.remove();[].forEach.call(document.querySelectorAll(".over"),function(n){n.classList.remove("over")});var t=cancel?null:slotAt(e.clientX,e.clientY);if(t)place(d.id,t);else draw()}
+ else if(!cancel){ // a tap
+  var loc=where(d.id);
+  if(sel==null){sel=d.id;draw()}
+  else if(sel==d.id){sel=null;draw()}
+  else{ // tapped a different tile: swap places
+   var a=where(sel),b=loc;
+   if(a&&b){var x=racks[a[0]][a[1]];racks[a[0]][a[1]]=racks[b[0]][b[1]];racks[b[0]][b[1]]=x}
+   else if(a&&!b){racks[a[0]][a[1]]=d.id}
+   else if(!a&&b){racks[b[0]][b[1]]=sel}
+   sel=null;saveR();draw()}}}
+document.addEventListener("pointerup",function(e){endDrag(e,false)});
+document.addEventListener("pointercancel",function(e){endDrag(e,true)});
+document.addEventListener("click",function(e){ // tap a free space or the pool with a tile selected
+ if(drag)return;if(e.target.closest&&e.target.closest(".tile"))return;if(sel==null)return;
+ var s=e.target.closest&&e.target.closest(".slot");if(s){place(sel,{r:+s.getAttribute("data-r"),s:+s.getAttribute("data-s")});return}
+ if(e.target.closest&&e.target.closest(".pool")){place(sel,"pool")}});
+var clg=document.getElementById("clg");function tally(){clg.textContent="View banked clues"}clg.onclick=function(){ClueTree.credits()>0?ClueTree.spend():ClueTree.showLog()};tally();window.addEventListener("ct-change",tally);
+document.getElementById("clr").onclick=function(){racks=racks.map(function(){return [null,null,null,null,null,null,null]});sel=null;saveR();draw()};
+TileBank.onChange(function(){draw()});
+draw();
+</script></body></html>

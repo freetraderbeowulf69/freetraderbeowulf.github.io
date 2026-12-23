@@ -1,0 +1,344 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Bottle</title>
+<meta name="claude:search" content="A wine bottle lying on the floor, then standing on the table with a combination lock for a cap; a three-digit cylinder lock to try.">
+<style>
+:root{--bg:#1b1410;--ink:#e9dcc3;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+button,a.roomlink{display:inline-block;background:none;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;border-radius:3px;text-decoration:none}
+.view{max-width:1100px;margin:0 auto;padding:12px 16px 40px}.hidden{display:none}
+.bar{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+svg.ph{width:100%;height:auto;display:block;margin:0 auto}
+svg.tall{max-width:min(100%,calc((100vh - 70px)*.75))}
+svg.wide{max-width:min(100%,calc((100vh - 70px)*1.333))}
+.hot{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0;cursor:pointer;transition:all .2s;stroke-linejoin:round}
+.hot:hover,.hot:focus{fill:#ffd76a26;stroke-width:6;outline:none}
+/* virtual lock */
+.lockwrap{display:flex;flex-direction:column;align-items:center;gap:18px;margin-top:2vh}
+.body{position:relative;width:min(86vw,440px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 38% 30%,#2b2b2e,#0d0d0f 70%);box-shadow:0 14px 40px #000c,inset 0 0 0 6px #17171a,inset 0 0 0 9px #2a2a2e}
+.body:before{content:"";position:absolute;inset:11%;border-radius:50%;background:radial-gradient(circle at 40% 30%,#1f1f22,#08080a);box-shadow:inset 0 0 0 3px #26262a,0 0 0 2px #000}
+.btn{position:absolute;left:50%;top:5%;width:25%;aspect-ratio:1.9;transform:translateX(-50%);border-radius:44% / 56%;border:0;padding:0;cursor:pointer;background:linear-gradient(#e9e9ec,#9a9aa0 55%,#55555a);box-shadow:0 4px 0 #222,0 6px 10px #000a,inset 0 2px 3px #fff;transition:transform .08s,box-shadow .08s}
+.btn:active,.btn.press{transform:translate(-50%,4px);box-shadow:0 0 0 #222,0 2px 4px #000a,inset 0 2px 3px #fff}
+.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.cyls{position:absolute;left:19%;right:19%;top:34%;height:36%;display:flex;gap:3%}
+.cyl{flex:1;position:relative;background:linear-gradient(#050506,#1c1c20 50%,#050506);border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 2px #2a2a2e,inset 0 0 14px #000;cursor:ns-resize;touch-action:none;outline:none}
+.cyl:focus-visible{box-shadow:inset 0 0 0 2px var(--gold)}
+.cyl .d{position:absolute;left:0;right:0;text-align:center;font:700 clamp(22px,8vw,46px)/1 "Courier New",monospace;color:#f4f4f6;transition:transform .14s,opacity .14s}
+.cyl .d.cur{top:50%;transform:translateY(-50%)}
+.cyl .d.up{top:-4%;transform:translateY(0) scale(.7);opacity:.35}
+.cyl .d.dn{bottom:-4%;transform:scale(.7);opacity:.35}
+.cyl .mark{position:absolute;top:6%;left:50%;width:14%;height:3px;background:#ddd;transform:translateX(-50%);opacity:.8}
+.cyl .z{position:absolute;left:0;right:0;height:50%;z-index:2;cursor:pointer}.cyl .z.t{top:0}.cyl .z.b{bottom:0}
+.cyl:hover{box-shadow:inset 0 0 0 2px #6a6a72}
+.msg{min-height:1.6em;font-style:italic;color:var(--gold);text-align:center}
+.shake{animation:sh .35s}@keyframes sh{20%{transform:translateX(-8px)}50%{transform:translateX(8px)}80%{transform:translateX(-4px)}}
+.open .btn{background:linear-gradient(#f4e3a8,#c9a45c 55%,#6d5420)}
+.body:after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;opacity:0}
+.anim .body{animation:pop .9s cubic-bezier(.2,.9,.3,1.2)}
+.anim .body:after{animation:ring 1.3s ease-out;border:3px solid #f4e3a8;box-shadow:0 0 30px #f4e3a8,inset 0 0 30px #f4e3a8}
+.anim .cyl{animation:glow 1.4s ease-out}
+.anim .btn{animation:btnup .9s ease-out}
+.anim .body:before{animation:lid .9s ease-out}
+@keyframes pop{0%{transform:scale(1)}25%{transform:scale(.95) rotate(-1.5deg)}55%{transform:scale(1.07) rotate(1deg)}100%{transform:scale(1)}}
+@keyframes ring{0%{opacity:.95;transform:scale(1)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes glow{0%,30%{box-shadow:inset 0 0 0 2px #f4e3a8,inset 0 0 26px #c9a45c;filter:brightness(1.8)}100%{box-shadow:inset 0 0 0 2px #2a2a2e,inset 0 0 14px #000;filter:none}}
+@keyframes btnup{40%{transform:translate(-50%,-14px)}}
+@keyframes lid{40%{transform:scale(1.06);filter:brightness(1.8)}}
+@media (prefers-reduced-motion:reduce){.anim .body,.anim .body:after,.anim .cyl,.anim .btn,.anim .body:before{animation:none}}
+.split{display:none;position:relative;width:min(86vw,440px);aspect-ratio:1}
+.open .split{display:block}.open>.body{display:none}
+.split .half{position:absolute;inset:0;transform-origin:50% 100%;will-change:transform}
+.split .half .body{width:100%;box-shadow:0 14px 40px #000c,inset 0 0 0 6px #17171a,inset 0 0 0 9px #2a2a2e}
+.split .half.l{clip-path:inset(0 50% 0 0)}.split .half.r{clip-path:inset(0 0 0 50%)}
+.split .cav{position:absolute;left:50%;top:6%;bottom:6%;width:34%;transform:translateX(-50%);background:radial-gradient(ellipse at 50% 50%,#fff3c4 0%,#f1c55e 18%,#8a5a12 45%,#1a0f04 75%);filter:blur(2px);opacity:0;border-radius:50%}
+.split .seam{position:absolute;left:calc(50% - 1.5px);top:3%;bottom:3%;width:3px;background:#fff3c4;box-shadow:0 0 14px 4px #f4d27a;opacity:0;border-radius:2px}
+.split .ring{position:absolute;inset:0;border-radius:50%;border:3px solid #f4e3a8;box-shadow:0 0 30px #f4e3a8,inset 0 0 30px #f4e3a8;opacity:0;pointer-events:none}
+.split.crack .seam{animation:seam .5s ease-in forwards}
+.split.crack{animation:shk .5s linear}
+.split.apart .half{transition:transform 1.1s cubic-bezier(.25,1.35,.4,1)}
+.split.apart .half.l{transform:translateX(-27%) rotate(-9deg)}
+.split.apart .half.r{transform:translateX(27%) rotate(9deg)}
+.split.apart .seam{opacity:0!important;animation:none!important;transition:opacity .3s}.split.apart .cav{opacity:1;transition:opacity .7s .15s}
+.split.apart.fresh .ring{animation:ring 1.4s ease-out}
+.split.nomo .half,.split.nomo .cav{transition:none!important}
+.split.nomo .seam{display:none}
+@keyframes seam{0%{opacity:0}60%{opacity:1}100%{opacity:1}}
+@keyframes shk{10%{transform:translate(-3px,1px)}30%{transform:translate(3px,-2px)}50%{transform:translate(-2px,2px)}70%{transform:translate(2px,-1px)}}
+@media (max-width:600px){.split{transform:scale(.8)}}
+@media (prefers-reduced-motion:reduce){.split.crack,.split.crack .seam,.split.apart.fresh .ring{animation:none}.split.apart .half{transition:none}}
+.hint{font-size:12px;opacity:.6;text-align:center}
+
+/* lock opens like the real one: the left crescent swings out on a hinge */
+.split .half.l{clip-path:inset(0 82% 0 0);transform-origin:14% 80%;z-index:2}
+.split .half.r{clip-path:none}
+.split .seam{left:calc(18% - 1.5px);top:10%;bottom:10%;z-index:3}
+.split .cav{display:none}
+.split.apart .half{transition:transform .75s cubic-bezier(.3,1.5,.5,1)}
+.split.apart .half.l{transform:rotate(-38deg) translate(-4%,0);filter:drop-shadow(-8px 10px 12px #000a)}
+.split.apart .half.r{transform:none}
+.split.apart .half.l .body:before,.split.apart .half.l .cyls{opacity:1}
+.toastw{position:fixed;left:50%;top:64px;transform:translateX(-50%);background:#1b1410ee;border:1px solid var(--gold);color:var(--gold);padding:10px 20px;border-radius:4px;font-style:italic;font-size:17px;z-index:20;opacity:0;pointer-events:none;transition:opacity .5s}
+.toastw.on{opacity:1}
+
+/* atmospheric backdrop for the paper tag, after The Study's dark walnut and candlelight */
+#v_note{position:fixed;inset:0;max-width:none;margin:0;padding:0;z-index:40;overflow:hidden;display:flex;align-items:center;justify-content:center;
+ background-color:#1a0f08;background-image:radial-gradient(ellipse at 50% 0%,rgba(255,190,110,.20),transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.65),transparent 70%),radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.6) 100%),repeating-linear-gradient(90deg,rgba(0,0,0,.38) 0 2px,transparent 2px 92px),repeating-linear-gradient(90deg,#2b1810 0 46px,#3a2216 46px 92px),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.012 0.55' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/></filter><rect width='300' height='300' filter='url(%23n)' opacity='.55'/></svg>")}
+#v_note.hidden{display:none}
+#v_note .bar{position:absolute;left:16px;top:12px;margin:0;z-index:3}
+#v_note .candle{position:absolute;width:52vmax;height:52vmax;border-radius:50%;opacity:.8;animation:flick 5.3s ease-in-out infinite;pointer-events:none;background:radial-gradient(circle,rgba(255,176,86,.24) 0%,rgba(255,150,60,.09) 38%,transparent 68%)}
+#v_note .c1{left:-20vmax;top:-22vmax}#v_note .c2{right:-20vmax;top:-22vmax;animation-duration:6.9s;animation-delay:-2.3s}
+@keyframes flick{0%,100%{opacity:.78;transform:scale(1)}8%{opacity:.92}14%{opacity:.62;transform:scale(.98)}27%{opacity:.96;transform:scale(1.03)}41%{opacity:.7}55%{opacity:.88;transform:scale(1.01)}68%{opacity:.6}83%{opacity:.93}}
+#v_note .mote{position:absolute;bottom:-10px;border-radius:50%;background:#ffc77a;box-shadow:0 0 6px 1px rgba(255,170,70,.5);opacity:0;animation:mfloat linear infinite;pointer-events:none}
+@keyframes mfloat{0%{transform:translate(0,0);opacity:0}12%{opacity:.45}50%{transform:translate(18px,-55vh)}100%{transform:translate(-14px,-112vh);opacity:0}}
+#v_note .tag{position:relative;z-index:2;width:min(92vw,900px);padding:10px;border-radius:3px;background:#0e0804;box-shadow:0 0 0 1px #cdb98f,0 0 0 6px rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.75),0 0 60px rgba(255,170,70,.12)}
+#v_note .tag svg{display:block;width:100%;height:auto;margin:0;max-width:none}
+@media (prefers-reduced-motion:reduce){#v_note .candle,#v_note .mote{animation:none}#v_note .mote{display:none}}
+
+/* the message unrolls, then burns */
+#v_msg{max-width:none;padding:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#3a2216,#120a06 70%)}
+#v_msg .bar{padding:12px 16px 0}
+.unwrap{width:min(92vw,820px,calc((100vh - 90px)*1.13));margin:2vh auto 0}
+.usheet{position:relative;height:0;overflow:hidden;box-shadow:0 20px 40px #000a}
+.usheet svg{display:block;width:100%;height:auto;position:absolute;left:0;top:0}
+.usheet.done{height:auto!important}.usheet.done svg{position:static}
+.usheet.burning{-webkit-mask-image:linear-gradient(to top,transparent var(--b,0%),#000 calc(var(--b,0%) + 7%));mask-image:linear-gradient(to top,transparent var(--b,0%),#000 calc(var(--b,0%) + 7%))}
+.usheet.burning::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(to top,rgba(255,170,60,.95) var(--b,0%),rgba(255,110,20,.85) calc(var(--b,0%) + 1.5%),rgba(55,20,5,.88) calc(var(--b,0%) + 6%),rgba(30,10,2,0) calc(var(--b,0%) + 22%))}
+.uroll{position:relative;height:30px;margin:0 -2%;border-radius:15px;background:linear-gradient(#6b4d26,#c9ac73 18%,#f1e4bd 45%,#d8c08a 72%,#6b4d26);box-shadow:0 6px 12px #000a,inset 0 0 0 1px #3a2412;transition:opacity 1s}
+.uroll::before,.uroll::after{content:"";position:absolute;top:-2px;width:18px;height:34px;border-radius:50%;background:radial-gradient(ellipse,#3d2812 0 8%,transparent 9%),repeating-radial-gradient(ellipse,#f0e2b6 0 2px,#8a6834 2px 3px);box-shadow:0 0 0 1px #3a2412}
+.uroll::before{left:-9px}.uroll::after{right:-9px}
+.uroll.gone{opacity:0}
+.uhint{text-align:center;font-style:italic;margin-top:14px;opacity:0;transition:opacity .8s;color:#f1dca0}.uhint.on{opacity:.85}
+canvas.fire{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:300}
+#v_msg .hot{pointer-events:none}#v_msg.ready .hot{pointer-events:all}
+
+.glowspot{fill:#ffd76a;opacity:.0;filter:blur(10px);pointer-events:none;animation:gspot 2.2s ease-in-out infinite}
+@keyframes gspot{0%,100%{opacity:.15;transform-box:fill-box;transform-origin:center;transform:scale(.8)}50%{opacity:.85;transform:scale(1.25)}}
+#v_msg .w{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0}
+#v_msg.ready #gWords.glow .w{fill:#ffd76a55;stroke-width:8;filter:drop-shadow(0 0 14px #ffc94a)}
+#gPrompt{position:fixed;inset:0;z-index:60;background:#000a;display:flex;align-items:center;justify-content:center}
+#gPrompt.hidden{display:none}
+.gpBox{background:#1b1410;border:1px solid var(--gold);border-radius:6px;padding:22px 26px;display:flex;flex-direction:column;gap:12px;min-width:min(86vw,320px);text-align:center;box-shadow:0 20px 60px #000}
+.gpBox p{margin:0 0 4px;font-style:italic;color:var(--gold)}
+.gpBox button{font-size:15px;padding:9px 14px}
+.gpBox .gpx{opacity:.6;border-color:#6b5a38}
+#bTip{position:fixed;z-index:70;pointer-events:none;background:#1a1208ee;color:#f1dca0;border:1px solid #c9a45c;border-radius:6px;padding:4px 10px;font:italic 14px Georgia,serif}
+#bTip.hidden{display:none}
+</style></head><body>
+
+<div class="view" id="v_floor">
+ <div class="bar"><a class="roomlink" href="../index.html#room">&larr; Back to the room</a></div>
+ <svg class="ph wide" viewBox="0 0 2212 1659"><image href="floor.jpg" width="2212" height="1659"/>
+  <polygon class="hot" data-v="table" data-tip="It appears someone has been drinking themself under the table! I wonder if there&#39;s any left..." tabindex="0" role="button" aria-label="Pick up the bottle" points="0,790 130,740 440,730 760,725 900,590 1180,510 1700,435 1860,470 1875,600 1700,830 1320,910 1180,960 1020,1030 1500,1313 1900,1358 1955,1480 1788,1442 1210,1290 795,1085 520,1135 140,1145 0,1100"/>
+ </svg>
+</div>
+
+<div class="view hidden" id="v_table">
+ <div class="bar"><button class="back" type="button" data-to="floor">&larr; Back</button></div>
+ <svg class="ph tall" viewBox="0 0 1932 2576"><image href="table2.jpg" width="1932" height="2576"/>
+  <polygon class="hot" data-v="lock" data-tip="it appears locked..." tabindex="0" role="button" aria-label="Look at the lock on top" points="1008,32 1320,32 1320,430 1202,440 1073,440 1008,397"/>
+  <polygon class="hot" id="hNeckRoll" data-tip="A message!" tabindex="0" role="button" aria-label="Something is rolled up inside the bottle" points="1075,670 1255,670 1262,940 1085,945"/>
+  <polygon class="hot" data-v="label" tabindex="0" role="button" aria-label="Look at the label" points="1140,1480 1372,1480 1372,1900 1140,1900"/>
+  <polygon class="hot" data-v="note" tabindex="0" role="button" aria-label="Read the paper tag" points="977,912 1127,897 1170,2285 1127,2339 1009,2328"/>
+ </svg>
+</div>
+
+<div class="view hidden" id="v_lock">
+ <div class="bar"><button class="back" type="button" data-to="table">&larr; Back</button></div>
+ <svg class="ph wide" viewBox="0 0 2576 1932"><image href="lockflip.jpg" width="2576" height="1932"/>
+  <polygon class="hot" data-v="vlock" tabindex="0" role="button" aria-label="Try the lock" points="1878,1103 1830,1332 1696,1527 1495,1657 1258,1703 1020,1657 819,1527 685,1332 638,1103 685,873 819,678 1020,548 1257,503 1495,548 1696,678 1830,873"/>
+ </svg>
+</div>
+
+<div class="view hidden" id="v_vlock">
+ <div class="bar"><button class="back" type="button" data-to="lock">&larr; Back</button></div>
+ <div class="lockwrap" id="lockwrap">
+  <div class="body">
+   <button class="btn" id="test" type="button" aria-label="Test the lock"></button>
+   <div class="cyls" id="cyls"></div>
+  </div>
+  <div class="split" id="split"><div class="cav"></div><div class="half l"></div><div class="half r"></div><div class="seam"></div><div class="ring"></div></div>
+  <div class="msg" id="msg" aria-live="polite"></div>
+  <div class="hint">Click the top or bottom of a wheel (or scroll, or use the arrow keys) to turn it. Press the silver button to test.</div>
+ </div>
+</div>
+
+<div class="view hidden" id="v_note">
+ <div class="candle c1"></div><div class="candle c2"></div><span id="motes"></span>
+ <div class="bar"><button class="back" type="button" data-to="table">&larr; Back</button></div>
+ <div class="tag"><svg viewBox="0 0 1002 170" role="img" aria-label="It's wine o' clock somewhere!"><image href="note.jpg" width="1002" height="170"/></svg></div>
+</div>
+
+<div class="view hidden" id="v_label">
+ <div class="bar"><button class="back" type="button" data-to="table">&larr; Back</button></div>
+ <svg class="ph tall" viewBox="0 0 1659 2212"><image href="label.jpg" width="1659" height="2212"/>
+  <polygon class="hot" id="hGlassTile" tabindex="0" role="button" aria-label="Something at the bottom of the glass" points="0,1405 40,1395 70,1440 55,1500 0,1520"/></svg>
+</div>
+
+<div class="view hidden" id="v_open">
+ <div class="bar"><button class="back" type="button" data-to="floor">&larr; Back</button></div>
+ <svg class="ph tall" viewBox="0 0 1932 2576"><image href="open_a.jpg" width="1932" height="2576"/>
+  <polygon class="hot" id="hRoll" data-tip="a message in a bottle..." tabindex="0" role="button" aria-label="The paper rolled up in the bottle" points="1288,100 1415,95 1422,722 1296,728"/>
+ </svg>
+</div>
+<div class="view hidden" id="v_peek">
+ <div class="bar"><button class="back" type="button" data-to="open">&larr; Back</button></div>
+ <svg class="ph tall" viewBox="0 0 1932 2576"><image href="peek.jpg" width="1932" height="2576"/>
+  <polygon class="hot" id="hPeek" data-tip="You pull the message out..." tabindex="0" role="button" aria-label="The message rolled up in the bottle" points="763,500 1030,490 1066,640 1060,1000 1045,1205 790,1215 765,900"/>
+ </svg>
+</div>
+<div class="view hidden" id="v_msg">
+ <div class="bar"><button class="back" type="button" data-to="open" id="msgBack">&larr; Back</button></div>
+ <div class="unwrap"><div class="usheet" id="usheet"><svg viewBox="0 0 1006 902" role="img" aria-label="The message from the bottle"><image href="msg.jpg" width="1006" height="902"/>
+   <g id="gWords">
+   <polygon class="hot w" tabindex="0" role="button" aria-label="moonshine" points="505,426 766,426 766,490 505,490"/>
+   <polygon class="hot w" tabindex="0" role="button" aria-label="latitude" points="612,494 828,494 828,556 612,556"/>
+   <polygon class="hot w" tabindex="0" role="button" aria-label="burn" points="528,560 700,560 700,634 528,634"/>
+   </g></svg></div><div class="uroll" id="uroll"></div><div class="uhint" id="uhint"></div></div>
+</div>
+<div class="view hidden" id="v_after">
+ <div class="bar"><a class="roomlink" href="../index.html#room">&larr; Back to the room</a></div>
+ <svg class="ph tall" viewBox="0 0 1932 2576"><image href="after.jpg" width="1932" height="2576"/>
+  <polygon class="hot" id="hAfterRoll" data-tip="the message in a bottle" tabindex="0" role="button" aria-label="The rolled-up message" points="800,1960 910,1950 936,2030 355,2530 255,2420 275,2360"/>
+ </svg>
+</div>
+<div class="view hidden" id="v_gramo">
+ <div class="bar"><a class="roomlink" href="../index.html#room">&larr; Back to the room</a></div>
+ <svg class="ph tall" viewBox="0 0 1932 2576"><image href="gramo_room.jpg" width="1932" height="2576"/>
+  <polygon class="hot" id="hMsgRoll" data-tip="go to compass" tabindex="0" role="button" aria-label="The rolled-up message: go to the compass" points="267,2348 347,2294 880,1926 955,1969 947,2054 400,2455 320,2476 272,2433" style="display:none"/>
+  <polygon class="hot" id="hGramo" data-tip="gramophone message" tabindex="0" role="button" aria-label="The little gramophone" points="285,1812 344,1739 490,1739 565,1782 585,1800 585,1890 600,1942 597,2052 386,2093 364,2007 483,1985 322,1967"/>
+ </svg>
+</div>
+<div class="view hidden" id="v_gcl">
+ <div class="bar"><button class="back" type="button" data-to="gramo">&larr; Back</button></div>
+ <svg class="ph tall" viewBox="0 0 1932 2576"><image href="gramo_cl.jpg" width="1932" height="2576"/>
+  <circle class="glowspot" cx="1213" cy="1745" r="64"/>
+  <circle class="hot" id="hCrank" data-tip="the turncrank" cx="1213" cy="1745" r="92" tabindex="0" role="button" aria-label="Turn the crank"/>
+ </svg>
+</div>
+<div id="gPrompt" class="hidden" role="dialog" aria-label="The gramophone"><div class="gpBox"><p>The gramophone’s crank turns…</p>
+ <button type="button" id="gpPlay">Play gramophone message</button>
+ <button type="button" id="gpGo">Go to gramophone page</button>
+ <button type="button" id="gpX" class="gpx">Close</button></div></div>
+<div id="bTip" class="hidden"></div>
+<div class="toastw" id="otoast">You opened the wine bottle!</div>
+
+<script src="../tilebank.js"></script>
+<script>
+(function(){
+var CODE="204",vals=[0,0,0];
+function isOpen(){try{return !!TileBank.flag("bottleLock")}catch(e){return false}}
+function show(v){if(isOpen()&&(v=="table"||v=="lock"||v=="vlock"||v=="label"))v="open";[].forEach.call(document.querySelectorAll(".view"),function(e){e.classList.toggle("hidden",e.id!="v_"+v)});window.scrollTo(0,0);try{history.replaceState(null,"","#"+(v=="floor"?"":v))}catch(e){}}
+function on(e,fn){e.addEventListener("click",fn);e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();fn()}})}
+[].forEach.call(document.querySelectorAll("[data-v]"),function(e){on(e,function(){show(e.getAttribute("data-v"))})});
+[].forEach.call(document.querySelectorAll(".back"),function(b){b.addEventListener("click",function(){show(b.getAttribute("data-to"))})});
+on(document.getElementById("hGlassTile"),function(){var id="glass-tile";TileBank.offer(id,TileBank.randLetter(id))});
+function pullMsg(){var t=document.getElementById("otoast");t.textContent="You pull the message out\u2026";t.classList.add("on");clearTimeout(window.__rt);window.__rt=setTimeout(function(){t.classList.remove("on")},2600);clearTimeout(window.__ut);window.__ut=setTimeout(function(){show("msg");unrollMsg()},1500)}
+on(document.getElementById("hRoll"),function(){show("peek")});on(document.getElementById("hPeek"),function(){show("msg");unrollMsg()});
+var ICON="data:image/jpeg;base64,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",msgBusy=false,unrolled=false;
+function ease(p){return p*p*(3-2*p)}
+function unrollMsg(){var sh=document.getElementById("usheet"),ro=document.getElementById("uroll"),vm=document.getElementById("v_msg"),hint=document.getElementById("uhint");
+ sh.classList.remove("burning");sh.classList.remove("done");sh.style.removeProperty("--b");sh.style.visibility="";ro.classList.remove("gone");vm.classList.remove("ready");hint.classList.remove("on");unrolled=false;
+ sh.style.height="0px";var full=function(){return sh.firstElementChild.getBoundingClientRect().height},t0=null,D=7000;
+ function step(now){if(t0===null)t0=now;var p=Math.min(1,(now-t0)/D);sh.style.height=(ease(p)*full())+"px";
+  if(p<1)requestAnimationFrame(step);else{sh.classList.add("done");ro.classList.add("gone");unrolled=true;vm.classList.add("ready");hint.classList.add("on")}}
+ setTimeout(function(){requestAnimationFrame(step)},450)}
+function burnIt(card,cb){var r=card.getBoundingClientRect(),cv=document.createElement("canvas");cv.className="fire";document.body.appendChild(cv);
+ var dpr=Math.min(window.devicePixelRatio||1,2),W=innerWidth,H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);var ctx=cv.getContext("2d");ctx.scale(dpr,dpr);
+ var HEAT=[[255,236,170],[255,205,95],[255,150,40],[232,92,18],[176,48,10],[100,26,8]];
+ var sprites=HEAT.map(function(c){var s=document.createElement("canvas");s.width=s.height=64;var g=s.getContext("2d"),gr=g.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,"rgba("+c.join(",")+",1)");gr.addColorStop(.35,"rgba("+c.join(",")+",.55)");gr.addColorStop(1,"rgba("+c.join(",")+",0)");g.fillStyle=gr;g.fillRect(0,0,64,64);return s});
+ var DUR=3600,t0=performance.now(),last=t0,flames=[],embers=[],gone=false,perFrame=Math.max(3,Math.round(r.width/70));
+ card.classList.add("burning");
+ function rnd(a,b){return a+Math.random()*(b-a)}
+ function frame(now){var dt=Math.min(48,now-last),k=dt/16;last=now;var el=now-t0,p=Math.min(1,el/DUR),e=p*p*(3-2*p),line=r.bottom-e*r.height*1.03;
+  card.style.setProperty("--b",(e*112)+"%");var i;
+  if(p<1){var n=Math.round(perFrame*k);
+   for(i=0;i<n;i++)flames.push({x:rnd(r.left,r.right),y:line+rnd(-8,6),vx:rnd(-.35,.35),vy:-rnd(1.6,3.8),age:0,life:rnd(500,1100),size:rnd(18,42),ph:rnd(0,6.28)});
+   if(Math.random()<.55)flames.push({x:rnd(r.left,r.right),y:line+rnd(-6,6),vx:rnd(-.3,.3),vy:-rnd(2.8,5.4),age:0,life:rnd(800,1400),size:rnd(40,74),ph:rnd(0,6.28)});
+   for(i=0;i<2;i++)embers.push({x:rnd(r.left,r.right),y:line,vx:rnd(-.6,.6),vy:-rnd(1,3.4),age:0,life:rnd(1200,2800),size:rnd(2,4.5),ph:rnd(0,6.28)});
+  }else if(!gone){gone=true;card.style.visibility="hidden";cb&&setTimeout(cb,900)}
+  ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation="lighter";
+  if(p<1){ctx.save();ctx.translate(r.left+r.width/2,line);ctx.scale((r.width/2+60)/60,1);var gl=ctx.createRadialGradient(0,-14,0,0,-14,60),ga=.30*Math.sin(Math.PI*Math.min(1,p*1.05));
+   gl.addColorStop(0,"rgba(255,150,45,"+ga+")");gl.addColorStop(1,"rgba(255,120,30,0)");ctx.fillStyle=gl;ctx.fillRect(-60,-74,120,120);ctx.restore()}
+  var alive=0,f,a,idx,s;
+  for(i=0;i<flames.length;i++){f=flames[i];f.age+=dt;if(f.age>=f.life){flames[i]=flames[flames.length-1];flames.pop();i--;continue}
+   f.x+=(f.vx+Math.sin(f.age*.012+f.ph)*.55)*k;f.y+=f.vy*k;f.vy*=Math.pow(.992,k);a=1-f.age/f.life;idx=Math.min(5,Math.floor((f.age/f.life)*6));s=f.size*(.55+.45*a);
+   ctx.globalAlpha=Math.min(1,a*1.15)*.30;ctx.drawImage(sprites[idx],f.x-s/2,f.y-s*1.2,s,s*2.1);alive++}
+  for(i=0;i<embers.length;i++){var m=embers[i];m.age+=dt;if(m.age>=m.life){embers[i]=embers[embers.length-1];embers.pop();i--;continue}
+   m.x+=(m.vx+Math.sin(m.age*.006+m.ph)*.5)*k;m.y+=m.vy*k;m.vy*=Math.pow(.998,k);a=(1-m.age/m.life)*(.55+.45*Math.sin(m.age*.03+m.ph));
+   ctx.globalAlpha=Math.max(0,a);s=m.size*5;ctx.drawImage(sprites[1],m.x-s/2,m.y-s/2,s,s);alive++}
+  ctx.globalAlpha=1;
+  if(p<1||alive>0)requestAnimationFrame(frame);else if(cv.parentNode)cv.parentNode.removeChild(cv)}
+ requestAnimationFrame(function(now){t0=last=now;frame(now)})}
+function wordGo(){if(!unrolled||msgBusy)return;msgBusy=true;
+ try{TileBank.silentItem("bottle-message","Message in a bottle",ICON,{read:true})}catch(e){}
+ document.getElementById("uhint").classList.remove("on");document.getElementById("v_msg").classList.remove("ready");
+ burnIt(document.getElementById("usheet"),function(){location.href="oliver.html#burned"})}
+[].forEach.call(document.querySelectorAll("#gWords .w"),function(e){on(e,wordGo);var g=document.getElementById("gWords");e.addEventListener("mouseenter",function(){g.classList.add("glow")});e.addEventListener("mouseleave",function(){g.classList.remove("glow")});e.addEventListener("focus",function(){g.classList.add("glow")});e.addEventListener("blur",function(){g.classList.remove("glow")})});
+
+on(document.getElementById("hNeckRoll"),function(){var t=document.getElementById("otoast");t.textContent="A message!";t.classList.add("on");clearTimeout(window.__nt);window.__nt=setTimeout(function(){t.classList.remove("on")},3000)});
+on(document.getElementById("hAfterRoll"),function(){try{TileBank.silentItem("bottle-message","Message in a bottle",ICON,{read:true})}catch(e){}location.href="oliver.html#burned"});
+on(document.getElementById("hGramo"),function(){show("gcl")});
+(function(){var h=document.getElementById("hMsgRoll");
+ function seenC(){try{var l=JSON.parse(localStorage.getItem("clueSeen1")||"[]");if(l.some(function(k){return k.indexOf("gr/")==0}))return true}catch(e){}try{return !!(TileBank.flag("compassSeen")||TileBank.flag("gramoSeen"))}catch(e){return false}}
+ function sync(){h.style.display=seenC()?"":"none"}
+ sync();setInterval(sync,700);window.addEventListener("focus",sync);window.addEventListener("pageshow",sync);
+ on(h,function(){location.href="../gr/index.html#compass"})})();
+(function(){var gp=document.getElementById("gPrompt"),snd=null,pb=document.getElementById("gpPlay");
+ function stop(){if(snd){snd.pause();snd.currentTime=0}pb.textContent="Play gramophone message"}
+ on(document.getElementById("hCrank"),function(){gp.classList.remove("hidden")});
+ pb.addEventListener("click",function(){if(!snd){snd=new Audio("gramo.mp3");snd.addEventListener("ended",function(){pb.textContent="Play gramophone message";try{TileBank.setFlag("gramoHeard",true)}catch(e){}})}
+  if(snd.paused){var q=snd.play();if(q&&q.catch)q.catch(function(){});pb.textContent="Stop the recording"}else stop()});
+ document.getElementById("gpGo").addEventListener("click",function(){stop();location.href="oliver.html"});
+ document.getElementById("gpX").addEventListener("click",function(){gp.classList.add("hidden")});
+ gp.addEventListener("click",function(e){if(e.target==gp)gp.classList.add("hidden")});
+})();
+(function(){var tip=document.getElementById("bTip");
+ document.addEventListener("mousemove",function(e){var t=e.target&&e.target.getAttribute&&e.target.getAttribute("data-tip");if(t){tip.textContent=t;tip.classList.remove("hidden");tip.style.left=(e.clientX+14)+"px";tip.style.top=(e.clientY+16)+"px"}else tip.classList.add("hidden")})})();
+var cyls=document.getElementById("cyls"),els=[],msg=document.getElementById("msg"),wrap=document.getElementById("lockwrap");
+function draw(){els.forEach(function(c,i){var v=vals[i];c.cur.textContent=v;c.up.textContent=(v+9)%10;c.dn.textContent=(v+1)%10})}
+var WM=["This cork won\u2019t budge! Try again.","Sorry, try again. I see someone is eager for a glass! Careful, or we may need to cut you off.","Come back again later. (\u201cWine o\u2019clock\u201d would be a good time.)"];
+function lt(){try{return JSON.parse(localStorage.getItem("lockTries1")||"{}")}catch(e){return{}}}
+function wineBad(){return lt().wine||0}
+function WLM(){var s=Math.max(0,Math.ceil(((lt().wineT||0)-Date.now())/1000));return WM[2]+" ("+Math.floor(s/60)+":"+("0"+s%60).slice(-2)+")"}
+var wtm=null;function wtick(){if(wineLocked()&&!isOpen()){if(!wtm)wtm=setInterval(wtick,500);msg.textContent=WLM()}else if(wtm){clearInterval(wtm);wtm=null;if(!isOpen())msg.textContent=""}}
+function wineWrong(){var o=lt();o.wine=(o.wine||0)+1;if(o.wine>=3)o.wineT=Date.now()+10*60000;try{localStorage.setItem("lockTries1",JSON.stringify(o))}catch(e){}if(o.wine>=3){setTimeout(wtick,0);return WLM()}return WM[o.wine-1]}
+function wineLocked(){return(lt().wineT||0)>Date.now()}
+function turn(i,d){vals[i]=(vals[i]+d+10)%10;draw();msg.textContent=wineLocked()?WLM():""}
+for(let i=0;i<3;i++){
+ var c=document.createElement("div");c.className="cyl";c.tabIndex=0;c.setAttribute("role","spinbutton");c.setAttribute("aria-label","Wheel "+(i+1));
+ c.innerHTML='<div class="d up"></div><div class="d cur"></div><div class="d dn"></div><div class="z t"></div><div class="z b"></div>';
+ cyls.appendChild(c);
+ var o={cur:c.querySelector(".cur"),up:c.querySelector(".up"),dn:c.querySelector(".dn")};els.push(o);
+ c.querySelector(".z.t").addEventListener("click",function(){turn(i,-1)});
+ c.querySelector(".z.b").addEventListener("click",function(){turn(i,1)});
+ c.addEventListener("wheel",function(e){e.preventDefault();turn(i,e.deltaY>0?1:-1)},{passive:false});
+ c.addEventListener("keydown",function(e){if(e.key=="ArrowUp"){e.preventDefault();turn(i,-1)}else if(e.key=="ArrowDown"){e.preventDefault();turn(i,1)}else if(e.key>="0"&&e.key<="9"){vals[i]=+e.key;draw()}});
+}
+(function(){var m=document.getElementById("motes");for(var i=0;i<14;i++){var e=document.createElement("i");e.className="mote";var z=2+Math.random()*3;e.style.cssText="left:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(11+Math.random()*12)+"s;animation-delay:-"+(Math.random()*20)+"s";m.appendChild(e)}})();
+draw();
+function opened(anim){
+ var sp=document.getElementById("split"),bd=wrap.querySelector(".body");
+ [].forEach.call(sp.querySelectorAll(".half"),function(hf){hf.innerHTML="";var c=bd.cloneNode(true);c.removeAttribute("id");[].forEach.call(c.querySelectorAll("[id]"),function(x){x.removeAttribute("id")});[].forEach.call(c.querySelectorAll("button,[tabindex]"),function(x){x.setAttribute("tabindex","-1");x.removeAttribute("aria-label")});c.style.pointerEvents="none";hf.appendChild(c)});
+ wrap.classList.add("open");sp.classList.remove("crack","apart","fresh","nomo");
+ if(!anim){sp.classList.add("nomo","apart");msg.textContent="The lock hangs open.";return}
+ msg.textContent="";void sp.offsetWidth;sp.classList.add("crack");
+ setTimeout(function(){sp.classList.add("apart","fresh");msg.textContent="Click! The lock springs open."},520);
+ setTimeout(function(){show("open");try{Quistory.earn(3)}catch(e){}var t=document.getElementById("otoast");t.classList.add("on");setTimeout(function(){t.classList.remove("on")},3600)},2300)}
+document.getElementById("test").addEventListener("click",function(){
+ if(wineLocked()&&!isOpen()){wtick();return}
+ var b=this;b.classList.add("press");setTimeout(function(){b.classList.remove("press")},150);
+ if(vals.join("")==CODE){try{TileBank.setFlag("bottleLock",true)}catch(e){}opened(true)}
+ else{var wm=wineWrong(),wc=vals.join("");if((wc=="205"||wc=="110")&&!wineLocked())msg.innerHTML="Is <em>that</em> what the clock says? Check again.";else if((wc=="333"||wc=="367")&&!wineLocked())msg.innerHTML="Hm, that may be the code to <em>a</em> lock, but not for this one.";else msg.textContent=wm;cyls.classList.remove("shake");void cyls.offsetWidth;cyls.classList.add("shake")}});
+try{if(TileBank.flag("bottleLock")){vals=[2,0,4];draw()}}catch(e){}
+wtick();
+(function(){var sealed=false,gs=false,lk=false;
+ try{var st=JSON.parse(localStorage.getItem("bottle-v3")||"{}");sealed=Array.isArray(st.s)&&st.s.indexOf(3)>=0}catch(e){}
+ try{gs=!!TileBank.flag("gramoSeen");lk=!!TileBank.flag("bottleLock")}catch(e){}
+ if(sealed){location.replace("../index.html#room");return}
+ if(gs){show("gramo");return}
+ if(lk){var hh=location.hash.slice(1);if(hh=="open"||hh=="msg"){show("open");if(hh=="msg"){}}else show("after");return}
+ var h=location.hash.slice(1);if(h=="msg"||h=="open3"||h=="open2")h="open";if(h&&document.getElementById("v_"+h))show(h);
+})();
+})();
+</script></body></html>

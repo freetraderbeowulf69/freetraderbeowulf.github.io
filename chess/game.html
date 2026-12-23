@@ -1,0 +1,156 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Chess Game</title>
+<style>
+:root{--bg:#1b1410;--ink:#e9dcc3;--gold:#c9a45c;--panel:#2a2019}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif;-webkit-user-select:none;user-select:none}
+button{background:none;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;border-radius:3px}
+.view{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+.hidden{display:none}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:14px}
+#photoSvg{width:100%;height:auto;display:block;max-height:calc(100vh - 24px)}
+#hot{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0;cursor:pointer;transition:all .2s}
+#hot:hover,#hot:focus{fill:#ffd76a26;stroke-width:6;outline:none}
+#boardwrap{position:relative;max-width:min(100%,calc((100vh - 110px)*0.82));margin:0 auto}
+#board{width:100%;height:auto;display:block;touch-action:none}
+.pc{cursor:pointer}
+.pc:hover{filter:drop-shadow(0 0 5px #ffd76a) drop-shadow(0 0 2px #ffd76a)}
+.pc.sel,.pc.sel:hover,.pc.drag{animation:thr 1.1s ease-in-out infinite}
+.pc.sel .in{animation:bob 1.1s ease-in-out infinite}
+@keyframes thr{0%,100%{filter:drop-shadow(0 0 4px #ffd76a) drop-shadow(0 0 2px #fff6c8)}50%{filter:drop-shadow(0 0 16px #ffd76a) drop-shadow(0 0 9px #ffe58a) drop-shadow(0 0 3px #fff)}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -4px}}
+.w{--pf:#f3ead2;--ps:#4a3b25;--pd:#cfc29f}
+.b{--pf:#26211c;--ps:#000;--pd:#4b443b}
+.glow{fill:#3fe0a2;opacity:.0}
+.glow.on{animation:gl 2.4s ease-in-out infinite;opacity:.6;filter:drop-shadow(0 0 8px #3fe0a2)}
+@keyframes gl{50%{opacity:.25}}
+.fallen{transition:transform .7s cubic-bezier(.5,0,.6,1.3),opacity .7s}
+#toast{position:absolute;left:50%;top:46%;transform:translateX(-50%);background:#000b;color:#f0e4c8;padding:8px 18px;border-radius:6px;font-style:italic;font-size:18px;pointer-events:none;opacity:0;transition:opacity .25s;white-space:nowrap;z-index:3}
+#toast.show{opacity:1}
+.in{transform-box:fill-box;transform-origin:50% 92%}
+.wob .in{animation:wob .6s ease-in-out}
+@keyframes wob{0%,100%{rotate:0deg}15%{rotate:-9deg}35%{rotate:8deg}55%{rotate:-5deg}75%{rotate:3deg}}
+</style></head><body>
+
+<div class="view" id="vBoard">
+ <div class="bar"><button id="back">&larr; Back</button><button id="reset">Reset</button></div>
+ <div id="boardwrap"><svg id="board" viewBox="0 -90 800 980"></svg><div id="toast">Wrong move</div></div>
+</div>
+
+<svg width="0" height="0" style="position:absolute"><defs>
+<g id="base"><path d="M24 90 H76 L73 78 H27Z"/></g>
+<symbol id="P" viewBox="0 0 100 100"><g stroke="var(--ps)" stroke-width="3" fill="var(--pf)" stroke-linejoin="round"><circle cx="50" cy="28" r="13"/><path d="M40 42 Q50 48 60 42 L67 76 H33Z"/><path d="M24 90 H76 L73 76 H27Z"/></g></symbol>
+<symbol id="R" viewBox="0 0 100 100"><g stroke="var(--ps)" stroke-width="3" fill="var(--pf)" stroke-linejoin="round"><path d="M28 14 H40 V22 H46 V14 H54 V22 H60 V14 H72 V36 H28Z"/><path d="M34 36 H66 L70 76 H30Z"/><path d="M24 90 H76 L73 76 H27Z"/></g></symbol>
+<symbol id="B" viewBox="0 0 100 100"><g stroke="var(--ps)" stroke-width="3" fill="var(--pf)" stroke-linejoin="round"><circle cx="50" cy="9" r="4.5"/><path d="M50 14 Q70 32 62 48 Q50 54 38 48 Q30 32 50 14Z"/><path d="M42 50 H58 L68 76 H32Z"/><path d="M24 90 H76 L73 76 H27Z"/><path d="M50 24 L56 34" fill="none"/></g></symbol>
+<symbol id="Q" viewBox="0 0 100 100"><g stroke="var(--ps)" stroke-width="3" fill="var(--pf)" stroke-linejoin="round"><path d="M31 54 L22 26 L37 40 L44 14 L50 38 L56 14 L63 40 L78 26 L69 54Z"/><circle cx="22" cy="23" r="4.5"/><circle cx="44" cy="11" r="4.5"/><circle cx="56" cy="11" r="4.5"/><circle cx="78" cy="23" r="4.5"/><path d="M33 54 H67 L62 66 H38Z"/><path d="M38 66 H62 L71 80 H29Z"/><path d="M23 90 H77 L74 80 H26Z"/></g></symbol>
+<symbol id="K" viewBox="0 0 100 100"><g stroke="var(--ps)" stroke-width="3" fill="var(--pf)" stroke-linejoin="round"><path d="M45 1 H55 V8 H62 V16 H55 V23 H45 V16 H38 V8 H45Z"/><path d="M30 50 Q28 28 50 24 Q72 28 70 50Z"/><path d="M50 24 V50 M39 29 Q37 40 39 50 M61 29 Q63 40 61 50" fill="none" stroke-width="2"/><path d="M26 50 H74 L76 60 H24Z"/><path d="M33 60 H67 L73 79 H27Z"/><path d="M21 90 H79 L76 79 H24Z"/></g></symbol>
+<symbol id="N" viewBox="0 0 100 100"><g stroke="var(--ps)" stroke-width="3" fill="var(--pf)" stroke-linejoin="round"><path d="M28 80 C28 62 38 58 42 46 C36 50 28 54 22 52 C14 50 14 42 20 36 L36 18 L38 8 L48 14 C60 14 76 28 78 52 C80 64 78 72 76 80Z"/><path d="M24 90 H76 L74 78 H26Z"/><circle cx="46" cy="28" r="3" fill="var(--ps)" stroke="none"/><path d="M52 18 C62 24 68 36 68 50" fill="none" stroke="var(--pd)" stroke-width="3"/><path d="M20 44 L28 44" fill="none"/></g></symbol>
+</defs></svg>
+
+<script>
+var NS="http://www.w3.org/2000/svg",KEY="chess-v1",S=90,O=40;
+var svg=document.getElementById("board");
+// start position: [id,type,color,square]
+var START=[
+["bR1","R","b","B8"],["bK","K","b","G8"],["bP1","P","b","C7"],["bP2","P","b","F7"],["bQ","Q","b","E6"],["bB","B","b","C5"],["bP3","P","b","B4"],["bP4","P","b","G4"],["bP6","P","b","H7"],["bR2","R","b","D8"],["bP7","P","b","G5"],["bN2","N","b","A3"],
+["wN1","N","w","E7"],["wB","B","w","H6"],["wR","R","w","A5"],["wP1","P","w","C4"],["wP5","P","w","F3"],["wR2","R","w","F1"],["wB2","B","w","E4"],["wP2","P","w","B2"],["wP3","P","w","D2"],["wP4","P","w","G2"],["wK","K","w","B1"],["wQ","Q","w","D1"]];
+var st={pos:{},fallen:{}};
+try{localStorage.removeItem(KEY)}catch(e){}   // every visit starts from the default position
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function sqXY(sq){var f=sq.charCodeAt(0)-65,r=+sq[1]-1;return{x:O+f*S,y:O+(7-r)*S}}
+function xySq(x,y){var f=Math.floor((x-O)/S),r=7-Math.floor((y-O)/S);if(f<0||f>7||r<0||r>7)return null;return String.fromCharCode(65+f)+(r+1)}
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+// board
+el("rect",{x:0,y:-90,width:800,height:980,rx:18,fill:"#d9d9d6"},svg);
+el("rect",{x:O-6,y:O-6,width:S*8+12,height:S*8+12,fill:"#3d4a47"},svg);
+for(var f=0;f<8;f++)for(var r=0;r<8;r++){el("rect",{x:O+f*S,y:O+r*S,width:S,height:S,fill:(f+r)%2==0?"#ebe6d8":"#56655f"},svg)}
+for(var i=0;i<8;i++){
+ var t=el("text",{x:O+i*S+S/2,y:O+S*8+27,"text-anchor":"middle","font-size":20,fill:"#4a4a46","font-family":"Georgia,serif"},svg);t.textContent=String.fromCharCode(65+i);
+ var t2=el("text",{x:20,y:O+(7-i)*S+S/2+7,"text-anchor":"middle","font-size":20,fill:"#4a4a46","font-family":"Georgia,serif"},svg);t2.textContent=i+1}
+var glowL=el("g",{},svg),pieces=el("g",{},svg);
+var P={}, sel=null;
+START.forEach(function(d){
+ var id=d[0],sq=st.pos[id]||d[3];
+ var g=el("g",{"class":"pc "+d[2],"data-id":id},pieces);
+ var inn=el("g",{"class":"in"},g);var u=el("use",{href:"#"+d[1],width:S,height:S},inn);
+ var s=sqXY(sq);g.setAttribute("transform","translate("+s.x+" "+s.y+")");
+ P[id]={id:id,t:d[1],c:d[2],sq:sq,g:g};
+});
+function king(c){return P[c+"K"]}
+var CAP=[["cb1","B","b",110,-78],["cb2","P","b",210,-78],["cb3","P","b",290,-78],["cb4","P","b",370,-78],["cb5","R","b",450,-78],["cb6","P","b",550,-78],
+["cw1","B","w",190,818],["cw2","P","w",290,818],["cw3","P","w",370,818],["cw4","R","w",450,818],["cw5","P","w",550,818],["cw6","P","w",630,818]];
+CAP.forEach(function(d){var g=el("g",{"class":"pc "+d[2],"data-id":d[0],transform:"translate("+d[3]+" "+d[4]+")"},pieces);
+ var inn=el("g",{"class":"in"},g);el("use",{href:"#"+d[1],width:68,height:68},inn);
+ P[d[0]]={id:d[0],t:d[1],c:d[2],sq:null,g:g,cap:true}});
+function glowAt(sq){var s=sqXY(sq);var r=el("rect",{x:s.x,y:s.y,width:S,height:S,"class":"glow on"},glowL);}
+function fall(k,instant){
+ var s=sqXY(k.sq);k.g.classList.add("fallen");k.fell=true;
+ k.g.style.pointerEvents="none";
+ var tr="translate("+(s.x+S/2)+" "+(s.y+S*0.9)+") rotate(86) scale(.7) translate("+(-S/2)+" "+(-S*0.5)+")";
+ if(instant){k.g.style.transition="none"}
+ k.g.setAttribute("transform",tr);k.g.style.opacity=.9;
+}
+START.forEach(function(d){if(d[1]=="N"&&st.pos[d[0]]&&st.fallen[st.pos[d[0]]]){P[d[0]].locked=true;place(P[d[0]],st.pos[d[0]]);P[d[0]].g.style.cursor="default"}});
+Object.keys(st.fallen).forEach(function(sq){var k=P.wK.sq==sq?P.wK:P.bK;k.fell=true;fall(k,true);glowAt(sq)});
+// pieces already moved onto a king square must sit above the fallen king
+function place(p,sq){p.sq=sq;var s=sqXY(sq),dy=(p.locked||st.fallen[sq]&&p.t=="N")?-12:0;p.g.setAttribute("transform","translate("+s.x+" "+(s.y+dy)+")")}
+var tt;function wrong(){var t=document.getElementById("toast");t.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("show")},1400)}
+function wobble(p){p.g.classList.remove("wob");void p.g.getBoundingClientRect();p.g.classList.add("wob");setTimeout(function(){p.g.classList.remove("wob")},700)}
+function clientToSvg(e){var pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())}
+function legal(p,sq){
+ var k=sq==king("w").sq?king("w"):sq==king("b").sq?king("b"):null;
+ if(!k||k.c==p.c||k.fell)return false;
+ var dx=Math.abs(sq.charCodeAt(0)-p.sq.charCodeAt(0)),dy=Math.abs(+sq[1]-+p.sq[1]);
+ return (dx==1&&dy==2)||(dx==2&&dy==1)}
+function slide(p,sq,ms){
+ var from=sqXY(p.sq),to=sqXY(sq),t0=null;
+ return new Promise(function(res){
+  p.g.style.translate="";
+  var cur=p.cur||from;
+  function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/ms),e=1-Math.pow(1-k,3);
+   p.g.setAttribute("transform","translate("+(cur.x+(to.x-cur.x)*e)+" "+(cur.y+(to.y-cur.y)*e)+")");
+   if(k<1)requestAnimationFrame(step);else res()}
+  requestAnimationFrame(step)})}
+function attempt(p,sq){
+ pieces.appendChild(p.g);
+ if(sq&&legal(p,sq)){
+  var k=sq==king("w").sq?king("w"):king("b");
+  slide(p,sq,250).then(function(){
+   p.cur=null;p.locked=true;place(p,sq);st.pos[p.id]=sq;st.fallen[sq]=1;save();try{localStorage.setItem("chessKnightKing1","1")}catch(e){}fall(k);glowAt(sq);p.g.classList.remove("sel");
+   pieces.appendChild(p.g);p.locked=true;p.g.style.cursor="default"});
+ }else{
+  var to=sq||p.sq;slide(p,p.sq,250).then(function(){p.cur=null;place(p,p.sq)});
+  setTimeout(function(){wobble(p)},260);wrong();
+ }
+ clearSel()}
+function clearSel(){if(sel){sel.g.classList.remove("sel");sel=null}}
+// interaction
+var drag=null;
+svg.addEventListener("pointerdown",function(e){
+ var g=e.target.closest&&e.target.closest(".pc");
+ var pt=clientToSvg(e),sq=xySq(pt.x,pt.y);
+ if(!g){ if(sel&&sq){attempt(sel,sq)} return }
+ var p=P[g.getAttribute("data-id")];
+ if(p.fell)return;
+ if(sel&&sel!==p){ attempt(sel,p.sq); return }       // tapping a piece with a knight selected = move there
+ if(p.t!="N"||p.locked){ wobble(p); return }
+ drag={p:p,x0:pt.x,y0:pt.y,moved:false,o:sqXY(p.sq)};
+ g.classList.add("drag");pieces.appendChild(g);try{svg.setPointerCapture(e.pointerId)}catch(_){}
+ e.preventDefault()});
+svg.addEventListener("pointermove",function(e){
+ if(!drag)return;var pt=clientToSvg(e),dx=pt.x-drag.x0,dy=pt.y-drag.y0;
+ if(!drag.moved&&Math.hypot(dx,dy)<10)return;drag.moved=true;
+ drag.p.cur={x:drag.o.x+dx,y:drag.o.y+dy};
+ drag.p.g.setAttribute("transform","translate("+drag.p.cur.x+" "+drag.p.cur.y+")")});
+svg.addEventListener("pointerup",function(e){
+ if(!drag)return;var d=drag;drag=null;var p=d.p,pt=clientToSvg(e);p.g.classList.remove("drag");
+ if(d.moved){var sq=xySq(pt.x,pt.y);if(sq===p.sq){p.cur=null;place(p,p.sq)}else attempt(p,sq)}
+ else{ if(sel===p){clearSel()}else{clearSel();sel=p;p.g.classList.add("sel")} }});
+svg.addEventListener("pointercancel",function(){if(drag){drag.p.g.classList.remove("drag");drag.p.cur=null;place(drag.p,drag.p.sq);drag=null}});
+// views
+document.getElementById("back").onclick=function(){location.href="index.html#top"};
+document.getElementById("reset").onclick=function(){st={pos:{},fallen:{}};save();location.reload()};
+</script><script src="../tilebank.js"></script>
+<script>/*UVPATCH:b1*/(function(){try{if(!(window.TileBank&&TileBank.uv))return;var sq="data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90'><rect x='3' y='3' width='84' height='84' rx='6' fill='#c9a0ff' fill-opacity='.6' stroke='#f2e6ff' stroke-width='4'/></svg>");
+var ov=["E7","A3","B1","G8"].map(function(s){var p=sqXY(s);return{href:sq,x:p.x,y:p.y,w:S,h:S}});
+TileBank.uv(document.getElementById("board"),{overlays:ov})}catch(e){}})();</script></body></html>

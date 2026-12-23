@@ -1,0 +1,118 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Right Side Wall</title>
+<meta name="claude:search" content="A wall of rough wood panels with six framed letters signed by Josiah Quincy, an engraved inscription between them, a thermostat with a skull sticker, and a side table with a Scrabble board.">
+<style>
+:root{--bg:#1b1410;--ink:#e9dcc3;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+button,a.roomlink{display:inline-block;background:none;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;border-radius:3px;text-decoration:none}
+.view{max-width:1200px;margin:0 auto;padding:12px 16px 40px}.hidden{display:none}
+.bar{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+svg.ph{width:100%;height:auto;display:block;margin:0 auto}
+.hot{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0;cursor:pointer;transition:all .2s;stroke-linejoin:round}
+.hot:hover,.hot:focus{fill:#ffd76a26;stroke-width:6;outline:none}
+#tip{position:fixed;z-index:5;pointer-events:none;background:#1b1410f2;border:1px solid var(--gold,#c9a45c);color:#e9dcc3;padding:7px 13px;border-radius:4px;font:italic 16px Georgia,serif;opacity:0;transition:opacity .15s}
+.sighit{fill:transparent;cursor:help;outline:none}.hl,.siglbl{opacity:0;transition:opacity .2s;pointer-events:none}.sighit:hover~.hl,.sighit:focus~.hl,.sighit:hover~.siglbl,.sighit:focus~.siglbl{opacity:1}.hl{fill:#ffe83a;fill-opacity:.55;mix-blend-mode:multiply}.siglbl rect{fill:#1b1410;stroke:#c9a45c;stroke-width:3;rx:6}.siglbl text{fill:#e9dcc3;font:italic 38px Georgia,serif}.siglbl line{stroke:#c9a45c;stroke-width:3}
+.nav{position:fixed;top:50%;transform:translateY(-50%);z-index:30;width:46px;height:78px;display:flex;align-items:center;justify-content:center;background:#1b1410d9;border:1px solid #c9a45c;border-radius:6px;color:#c9a45c;font:400 58px/1 Georgia,serif;padding-bottom:8px;text-decoration:none;box-shadow:0 4px 14px #000a;transition:background .2s,box-shadow .2s,color .2s}.nav:hover,.nav:focus-visible{outline:none;background:#2a1f15;color:#ffd76a;box-shadow:0 0 16px #ffd76a88}.nav.l{left:max(10px,env(safe-area-inset-left))}.nav.r{right:max(10px,env(safe-area-inset-right))}
+.arr{cursor:pointer;filter:drop-shadow(0 2px 3px #000c)}
+.arr:hover,.arr:focus{filter:drop-shadow(0 0 8px #f6e3aa) drop-shadow(0 2px 3px #000c);outline:none}
+.al{animation:nl 1.8s ease-in-out infinite}.ar{animation:nr 1.8s ease-in-out infinite}
+@keyframes nl{50%{transform:translateX(-14px)}}@keyframes nr{50%{transform:translateX(14px)}}
+@media (prefers-reduced-motion:reduce){.al,.ar{animation:none}}
+</style></head><body>
+<div class="view" id="v_main"><div class="bar"><a class="roomlink" href="../index.html#room">&larr; Back to the room</a></div>
+ <svg class="ph" viewBox="0 0 2576 1932" style="max-width:min(100%,calc((100vh - 70px)*1.333))"><image href="wall.jpg" width="2576" height="1932"/>
+  <polygon class="hot" id="h_f1" data-tip="historic document 2" data-v="exam" tabindex="0" role="button" aria-label="A framed letter" points="245,415 480,400 485,665 255,680"/>
+  <polygon class="hot" id="h_f2" data-tip="historic document 3" data-v="l1807" tabindex="0" role="button" aria-label="A framed letter" points="535,430 715,425 718,635 545,645"/>
+  <polygon class="hot" id="h_f3" data-tip="historic document 4" data-v="boston" tabindex="0" role="button" aria-label="A framed letter" points="770,440 980,432 985,625 780,640"/>
+  <polygon class="hot" id="h_f4" data-tip="historic document 5" data-v="hale" tabindex="0" role="button" aria-label="A framed certificate" points="1625,425 1840,418 1845,610 1630,620"/>
+  <polygon class="hot" id="h_f5" data-tip="historic document 6" data-v="corp" tabindex="0" role="button" aria-label="A framed letter" points="1880,385 2080,370 2085,625 1890,640"/>
+  <polygon class="hot" id="h_f6" data-tip="historic document 7" data-v="y1842" tabindex="0" role="button" aria-label="A framed letter" points="2105,375 2320,365 2325,630 2110,640"/>
+  <polygon class="hot" id="h_panel" data-v="panel" tabindex="0" role="button" aria-label="The engraved wood panel" points="1110,300 1490,285 1490,745 1115,755"/>
+  <polygon class="hot" id="h_thermo" data-v="thermo" tabindex="0" role="button" aria-label="The thermostat" points="600,655 685,655 690,755 605,760"/>
+  <polygon class="hot" id="h_wpanel" data-v="wpanel" tabindex="0" role="button" aria-label="The square panel in the wall" points="32,770 393,770 445,1170 110,1175"/>
+  <polygon class="hot" id="h_skulls" data-v="skulls" tabindex="0" role="button" aria-label="The skulls over the light switch" points="1878,898 2000,898 2000,966 1878,966"/>
+  <polygon class="hot" id="h_board" tabindex="0" role="button" aria-label="The welcome table" points="1550,1230 2015,1240 2180,1480 2178,1505 1695,1530 1560,1300"/>
+  <a href="../wt/index.html" aria-label="Welcome table"><text x="1815" y="1290" text-anchor="middle" style="font-family:Cinzel,Georgia,serif;font-weight:700;font-size:46px;letter-spacing:10px;fill:#f2dc9a;stroke:#0d0905;stroke-width:9px;paint-order:stroke;stroke-linejoin:round;pointer-events:auto;cursor:pointer">WELCOME</text></a>
+   
+  <a href="../kd/index.html"><g class="arr al" tabindex="0" role="link" aria-label="To the key door"><g transform="translate(520,1545) scale(-1.8,1.8)"><use href="#arrowShape"/></g></g></a>
+  <a href="../exit/index.html"><g class="arr ar" tabindex="0" role="link" aria-label="To the door"><g transform="translate(2030,1545) scale(1.8)"><use href="#arrowShape"/></g></g></a>
+ </svg>
+</div>
+<div class="view hidden" id="v_thermo"><div class="bar"><button class="back" type="button" data-to="main">&larr; Back</button></div><svg class="ph" id="thSvg" viewBox="0 0 2576 1932" style="max-width:min(100%,calc((100vh - 70px)*1.333))"><image id="thImg" href="thermo.jpg" width="2576" height="1932"/><polygon class="hot" id="h_thplate" tabindex="0" role="button" aria-label="The thermostat" points="722,320 1741,320 1741,1799 769,1799"/><polygon class="hot" id="h_thtile" tabindex="0" role="button" aria-label="A tile" points="953,408 1153,404 1153,559 949,562"/></svg></div>
+<div class="view hidden" id="v_exam"><div class="bar"><button class="back" type="button" data-to="main">&larr; Back</button></div><svg class="ph" viewBox="0 0 1659 2212" style="max-width:min(100%,calc((100vh - 70px)*0.750))"><image href="exam.jpg" width="1659" height="2212"/><polygon class="hot" data-v="sig_exam" tabindex="0" role="button" aria-label="Look closer at the signature on this letter" points="442,318 1416,318 1416,1186 442,1186"/></svg></div>
+<div class="view hidden" id="v_l1807"><div class="bar"><button class="back" type="button" data-to="main">&larr; Back</button></div><svg class="ph" viewBox="0 0 1659 1636" style="max-width:min(100%,calc((100vh - 70px)*1.014))"><image href="l1807.jpg" width="1659" height="1636"/><polygon class="hot" data-v="sig_l1807" tabindex="0" role="button" aria-label="Look closer at the signature on this letter" points="498,398 1221,398 1221,1168 498,1168"/></svg></div>
+<div class="view hidden" id="v_boston"><div class="bar"><button class="back" type="button" data-to="main">&larr; Back</button></div><svg class="ph" viewBox="0 0 1659 2212" style="max-width:min(100%,calc((100vh - 70px)*0.750))"><image href="boston.jpg" width="1659" height="2212"/><polygon class="hot" data-v="sig_boston" tabindex="0" role="button" aria-label="Look closer at the signature on this letter" points="398,385 1261,385 1261,964 398,964"/></svg></div>
+<div class="view hidden" id="v_hale"><div class="bar"><button class="back" type="button" data-to="main">&larr; Back</button></div><svg class="ph" viewBox="0 0 1659 2212" style="max-width:min(100%,calc((100vh - 70px)*0.750))"><image href="hale.jpg" width="1659" height="2212"/><polygon class="hot" data-v="sig_hale" tabindex="0" role="button" aria-label="Look closer at the signature on this letter" points="407,429 1283,429 1283,929 407,929"/></svg></div>
+<div class="view hidden" id="v_corp"><div class="bar"><button class="back" type="button" data-to="main">&larr; Back</button></div><svg class="ph" viewBox="0 0 1659 2212" style="max-width:min(100%,calc((100vh - 70px)*0.750))"><image href="corp.jpg" width="1659" height="2212"/><polygon class="hot" data-v="sig_corp" tabindex="0" role="button" aria-label="Look closer at the signature on this letter" points="420,345 1195,345 1195,1283 420,1283"/></svg></div>
+<div class="view hidden" id="v_y1842"><div class="bar"><button class="back" type="button" data-to="main">&larr; Back</button></div><svg class="ph" viewBox="0 0 1659 2212" style="max-width:min(100%,calc((100vh - 70px)*0.750))"><image href="y1842.jpg" width="1659" height="2212"/><polygon class="hot" data-v="sig_y1842" tabindex="0" role="button" aria-label="Look closer at the signature on this letter" points="407,310 1274,310 1274,1283 407,1283"/></svg></div>
+<div class="view hidden" id="v_sig_exam"><div class="bar"><button class="back" type="button" data-to="exam">&larr; Back</button></div><svg class="ph" viewBox="0 0 1659 2212" style="max-width:min(100%,calc((100vh - 70px)*0.750))"><image href="sig_exam.jpg" width="1659" height="2212"/><rect class="sighit" tabindex="0" aria-label="signature of Josiah Quincy III" x="310" y="845" width="1195" height="195" rx="18"/><rect class="hl" x="310" y="845" width="1195" height="195" rx="18"/><g class="siglbl"><line x1="350" y1="809" x2="350" y2="845"/><rect x="310" y="745" width="550" height="64"/><text x="330" y="789">signature of Josiah Quincy III</text></g></svg></div>
+<div class="view hidden" id="v_sig_l1807"><div class="bar"><button class="back" type="button" data-to="l1807">&larr; Back</button></div><svg class="ph" viewBox="0 0 1659 2212" style="max-width:min(100%,calc((100vh - 70px)*0.750))"><image href="sig_l1807.jpg" width="1659" height="2212"/><rect class="sighit" tabindex="0" aria-label="signature of Josiah Quincy III" x="398" y="885" width="841" height="212" rx="18"/><rect class="hl" x="398" y="885" width="841" height="212" rx="18"/><g class="siglbl"><line x1="438" y1="849" x2="438" y2="885"/><rect x="398" y="785" width="550" height="64"/><text x="418" y="829">signature of Josiah Quincy III</text></g></svg></div>
+<div class="view hidden" id="v_sig_boston"><div class="bar"><button class="back" type="button" data-to="boston">&larr; Back</button></div><svg class="ph" viewBox="0 0 1659 2212" style="max-width:min(100%,calc((100vh - 70px)*0.750))"><image href="sig_boston.jpg" width="1659" height="2212"/><rect class="sighit" tabindex="0" aria-label="signature of Josiah Quincy III" x="575" y="796" width="686" height="155" rx="18"/><rect class="hl" x="575" y="796" width="686" height="155" rx="18"/><g class="siglbl"><line x1="615" y1="760" x2="615" y2="796"/><rect x="575" y="696" width="550" height="64"/><text x="595" y="740">signature of Josiah Quincy III</text></g></svg></div>
+<div class="view hidden" id="v_sig_hale"><div class="bar"><button class="back" type="button" data-to="hale">&larr; Back</button></div><svg class="ph" viewBox="0 0 1659 2212" style="max-width:min(100%,calc((100vh - 70px)*0.750))"><image href="sig_hale.jpg" width="1659" height="2212"/><rect class="sighit" tabindex="0" aria-label="signature of Josiah Quincy III" x="199" y="774" width="1062" height="244" rx="18"/><rect class="hl" x="199" y="774" width="1062" height="244" rx="18"/><g class="siglbl"><line x1="239" y1="738" x2="239" y2="774"/><rect x="199" y="674" width="550" height="64"/><text x="219" y="718">signature of Josiah Quincy III</text></g></svg></div>
+<div class="view hidden" id="v_sig_corp"><div class="bar"><button class="back" type="button" data-to="corp">&larr; Back</button></div><svg class="ph" viewBox="0 0 1659 2212" style="max-width:min(100%,calc((100vh - 70px)*0.750))"><image href="sig_corp.jpg" width="1659" height="2212"/><rect class="sighit" tabindex="0" aria-label="signature of Josiah Quincy III" x="243" y="752" width="1106" height="243" rx="18"/><rect class="hl" x="243" y="752" width="1106" height="243" rx="18"/><g class="siglbl"><line x1="283" y1="716" x2="283" y2="752"/><rect x="243" y="652" width="550" height="64"/><text x="263" y="696">signature of Josiah Quincy III</text></g></svg></div>
+<div class="view hidden" id="v_sig_y1842"><div class="bar"><button class="back" type="button" data-to="y1842">&larr; Back</button></div><svg class="ph" viewBox="0 0 1659 2212" style="max-width:min(100%,calc((100vh - 70px)*0.750))"><image href="sig_y1842.jpg" width="1659" height="2212"/><rect class="sighit" tabindex="0" aria-label="signature of Josiah Quincy III" x="168" y="818" width="991" height="177" rx="18"/><rect class="hl" x="168" y="818" width="991" height="177" rx="18"/><g class="siglbl"><line x1="208" y1="782" x2="208" y2="818"/><rect x="168" y="718" width="550" height="64"/><text x="188" y="762">signature of Josiah Quincy III</text></g></svg></div>
+<div class="view hidden" id="v_panel"><div class="bar"><button class="back" type="button" data-to="main">&larr; Back</button></div><svg class="ph" viewBox="0 0 1659 2212" style="max-width:min(100%,calc((100vh - 70px)*0.750))"><image href="panel.jpg" width="1659" height="2212"/></svg></div>
+<div class="view hidden" id="v_wpanel"><div class="bar"><button class="back" type="button" data-to="main">&larr; Back</button></div><svg class="ph" viewBox="0 0 2212 1659"><image href="wpanel.jpg" width="2212" height="1659"/>
+ <polygon class="hot" id="h_wpdoor" tabindex="0" role="button" aria-label="The panel door" points="455,70 1975,80 1870,1650 530,1650"/></svg></div>
+<div class="view hidden" id="v_gordon"><div class="bar"><button class="back" type="button" data-to="main">&larr; Back</button></div><svg class="ph" viewBox="0 0 1659 2212" style="max-width:min(100%,calc((100vh - 70px)*0.750))"><image href="gordon.jpg" width="1659" height="2212"/><polygon class="hot" data-v="sig_gordon" tabindex="0" role="button" aria-label="Look closer at the signature on this letter" points="95,140 1545,135 1550,945 75,950"/></svg></div>
+<div class="view hidden" id="v_sig_gordon"><div class="bar"><button class="back" type="button" data-to="gordon">&larr; Back</button></div><svg class="ph" viewBox="0 0 1659 2212" style="max-width:min(100%,calc((100vh - 70px)*0.750))"><image href="sig_gordon.jpg" width="1659" height="2212"/><rect class="sighit" tabindex="0" aria-label="signature of Josiah Quincy III" x="130" y="850" width="1020" height="200" rx="18"/><rect class="hl" x="130" y="850" width="1020" height="200" rx="18"/><g class="siglbl"><line x1="170" y1="814" x2="170" y2="850"/><rect x="130" y="750" width="550" height="64"/><text x="150" y="794">signature of Josiah Quincy III</text></g></svg></div>
+<div class="view hidden" id="v_skulls"><div class="bar"><button class="back" type="button" data-to="main">&larr; Back</button></div><svg class="ph" viewBox="0 0 2212 1659"><image href="skull.jpg" width="2212" height="1659"/></svg></div>
+<div id="tip">Don't touch!</div>
+<script src="../tilebank.js"></script>
+<script>
+(function(){
+function show(v){if(v=="panel"){try{Quistory.earn(6)}catch(e){}}if("gordon exam l1807 boston hale corp y1842".split(" ").indexOf(v)>-1){try{TileBank.setFlag("docSeen")}catch(e){}try{Quistory.earn(7)}catch(e){}}[].forEach.call(document.querySelectorAll(".view"),function(e){e.classList.toggle("hidden",e.id!="v_"+v)});window.scrollTo(0,0);try{history.replaceState(null,"",v=="main"?location.pathname:location.search+"#"+v)}catch(e){}}
+function on(e,fn){e.addEventListener("click",fn);e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();fn()}})}
+[].forEach.call(document.querySelectorAll("[data-v]"),function(e){on(e,function(){show(e.getAttribute("data-v"))})});
+var fromKD=/[?&]from=kd/.test(location.search);
+[].forEach.call(document.querySelectorAll(".back"),function(b){b.onclick=function(){var t=b.getAttribute("data-to");if(fromKD&&t=="main"){location.href="../kd/index.html";return}show(t)}});
+
+on(document.getElementById("h_wpdoor"),function(){function go(){location.href="../chest/index.html"}var seen=false;try{seen=TileBank.flag("wallPanelOpened")}catch(e){}if(seen){go();return}TileBank.ask({title:"The panel",text:"Open panel in wall?",yes:"Open the panel",no:"Not now"},function(){try{TileBank.setFlag("wallPanelOpened",true)}catch(e){}go()})});
+on(document.getElementById("h_board"),function(){location.href="../wt/index.html"});
+var h=location.hash.slice(1);if(h&&document.getElementById("v_"+h))show(h);
+})();
+
+(function(){var t=document.getElementById("tip");[document.getElementById("h_thermo"),document.getElementById("h_skulls")].forEach(function(k){
+function pl(x,y){t.style.left=Math.max(8,Math.min(x,innerWidth-t.offsetWidth-8))+"px";t.style.top=y+"px"}
+k.addEventListener("mousemove",function(e){pl(e.clientX+14,e.clientY+16);t.style.opacity=1});
+k.addEventListener("mouseleave",function(){t.style.opacity=0});
+k.addEventListener("focus",function(){var r=k.getBoundingClientRect();pl(r.right+10,r.top);t.style.opacity=1});
+k.addEventListener("blur",function(){t.style.opacity=0});
+k.addEventListener("click",function(){t.style.opacity=0})})})();
+</script><script>
+(function(){var img=document.getElementById("thImg"),plate=document.getElementById("h_thplate"),tile=document.getElementById("h_thtile"),t=document.getElementById("tip");
+function ref(){var got=TileBank.has("thermo-tile");img.setAttribute("href",got?"thermo2.jpg":"thermo.jpg");tile.style.display=got?"none":"";plate.setAttribute("points",got?"821,245 1910,245 1910,1817 821,1817":"722,320 1741,320 1741,1799 769,1799")}
+ref();setInterval(ref,500);
+function go(){TileBank.offer("thermo-tile",TileBank.randLetter("thermo-tile"))}
+tile.addEventListener("click",go);tile.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();go()}});
+function pl(x,y){t.style.left=Math.max(8,Math.min(x,innerWidth-t.offsetWidth-8))+"px";t.style.top=y+"px"}
+plate.addEventListener("mousemove",function(e){t.textContent="If you're cold, try stoking the fire. (Budget cuts.)";pl(e.clientX+14,e.clientY+16);t.style.opacity=1});
+plate.addEventListener("mouseleave",function(){t.style.opacity=0;t.textContent="Don't touch!"});
+plate.addEventListener("focus",function(){t.textContent="If you're cold, try stoking the fire. (Budget cuts.)";var r=plate.getBoundingClientRect();pl(r.right+10,r.top);t.style.opacity=1});
+plate.addEventListener("blur",function(){t.style.opacity=0;t.textContent="Don't touch!"});
+})();
+</script>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d98c"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#8a6a26"/></linearGradient>
+<g id="arrowShape">
+ <rect x="-16" y="-40" width="256" height="80" fill="#fff" fill-opacity="0"/>
+ <g fill="none" stroke="#0d0905" stroke-linecap="round" opacity=".55"><path d="M18,0 H180" stroke-width="8"/><path d="M232,0 Q200,-7 172,-17 Q182,0 172,17 Q200,7 232,0Z" stroke-width="5" stroke-linejoin="round" fill="#0d0905"/></g>
+ <path d="M18,0 H180" stroke="#d9b45e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <path d="M34,-5.5 H166 M34,5.5 H166" stroke="#c9a24b" stroke-width=".9" fill="none" opacity=".85"/>
+ <path d="M232,0 Q200,-7 172,-17 Q182,0 172,17 Q200,7 232,0Z" fill="url(#gold)" stroke="#3a2a0c" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M226,0 Q200,-3 182,-9" stroke="#fff1c4" stroke-width=".8" fill="none" opacity=".6"/>
+ <g transform="translate(6 0) scale(1.05)"><path d="M0,-13 Q2,-2 13,0 Q2,2 0,13 Q-2,2 -13,0 Q-2,-2 0,-13Z" fill="#f6e3aa" stroke="#0d0905" stroke-width=".8" stroke-opacity=".6"/></g>
+</g>
+</defs></svg><div id="dTip" style="position:fixed;z-index:9999;pointer-events:none;display:none;background:#1a1208ee;color:#f1dca0;border:1px solid #c9a45c;border-radius:6px;padding:4px 10px;font:italic 14px Georgia,serif"></div>
+<script>(function(){var t=document.getElementById("dTip");document.addEventListener("mousemove",function(e){var a=e.target&&e.target.getAttribute&&e.target.getAttribute("data-tip");if(a&&a.indexOf("historic document")==0){var ok=false;try{ok=TileBank.flag("docSeen")}catch(x){}if(!ok)a=null}if(a){t.textContent=a;t.style.display="block";t.style.left=Math.min(e.clientX+14,innerWidth-t.offsetWidth-8)+"px";t.style.top=(e.clientY+16)+"px"}else t.style.display="none"})})();</script>
+<script>/*UVPATCH:b1*/(function(){function U(sel,o){var e=document.querySelector(sel);if(e&&window.TileBank&&TileBank.uv)TileBank.uv(e,o||{})}
+
+U("#v_main svg",{overlays:[{href:"globe_uv.png",x:1140,y:385,w:56,h:68}]});
+var SG={exam:[[860,1044,210,5,-2]],l1807:[[1055,1168,145,5,-2]],boston:[[1058,874,155,5,-3]],hale:[[878,847,190,5,-6]],corp:[[955,889,185,5,-4]],y1842:[[970,833,125,5,2]],gordon:[[1215,867,175,5,-4]]};
+Object.keys(SG).forEach(function(k){U("#v_"+k+" svg",{glows:SG[k],r:.12})});
+["sig_exam","sig_l1807","sig_boston","sig_hale","sig_corp","sig_y1842"].forEach(function(k){U("#v_"+k+" svg")});
+U("#v_panel svg",{overlays:[{href:"panel_uv.png",x:280,y:1255,w:1040,h:245}]});
+U("#v_wpanel svg",{overlays:[{href:"wpanel_uv.png",x:0,y:0,w:2212,h:1659}],r:.14});
+})();</script>
+</body></html>

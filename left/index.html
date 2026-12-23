@@ -1,0 +1,57 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Left Side of the Room</title>
+<meta name="claude:search" content="The left side of a dark-academia escape room: a glass wall onto a courtyard, a door, a tiny turtle on the floor, the puzzle table with a lamp, and a chess table with two armchairs. A gold arrow turns you around toward the back of the room.">
+<style>
+:root{--bg:#1b1410;--ink:#e9dcc3;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+a.roomlink{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font-size:12px;border-radius:3px;text-decoration:none}
+a.roomlink:hover{background:#c9a45c22}
+.view{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+.bar{display:flex;align-items:center;gap:14px;margin-bottom:10px;font-size:14px}
+svg.ph{width:100%;height:auto;display:block;margin:0 auto}
+.hot{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0;cursor:pointer;transition:all .2s;stroke-linejoin:round}
+.hot:hover,.hot:focus{fill:#ffd76a26;stroke-width:6;outline:none}
+.arr{cursor:pointer;filter:drop-shadow(0 2px 3px #000c)}
+.arr:hover,.arr:focus{filter:drop-shadow(0 0 8px #f6e3aa) drop-shadow(0 2px 3px #000c);outline:none}
+.al{animation:nl 1.8s ease-in-out infinite}
+@keyframes nl{50%{transform:translateX(-14px)}}
+@media (prefers-reduced-motion:reduce){.al,.ar{animation:none}}
+@keyframes nr{50%{transform:translateX(14px)}}
+.ar{animation:nr 1.8s ease-in-out infinite}
+</style></head><body>
+<div class="view">
+ <div class="bar"><a class="roomlink" href="../index.html#room">&larr; Back to the room</a></div>
+ <svg class="ph" id="leftSvg" viewBox="0 0 2576 1932"><image href="left.jpg" width="2576" height="1932"/>
+  <polygon class="hot" id="hTurtle" tabindex="0" role="button" aria-label="The tiny turtle" points="172,1628 195,1588 250,1566 305,1578 322,1616 300,1660 228,1674 185,1656"/>
+  <polygon class="hot" id="hPuzzle" tabindex="0" role="button" aria-label="The puzzle table" points="509,1165 687,1165 710,967 862,967 876,1246 891,1496 891,1747 864,1776 859,1549 582,1496 557,1584 443,1863 410,1877 378,1496 368,1479 443,1363 512,1281"/>
+  <polygon class="hot" id="hChess" tabindex="0" role="button" aria-label="The chess table and chairs" points="1083,1246 1223,1147 1304,1165 1619,1258 1654,1252 1910,1223 1997,1199 2021,1071 2492,1048 2533,1165 2504,1584 2131,1630 2114,1700 1863,1700 1712,1712 1607,1747 1316,1782 1165,1735 1095,1456"/>
+  <a href="far.html"><g class="arr al" tabindex="0" role="link" aria-label="Turn left"><g transform="translate(520,966) scale(-1.8,1.8)"><use href="#arrowShape"/></g></g></a>
+  <a href="../index.html#room"><g class="arr ar" tabindex="0" role="link" aria-label="Back to the main room"><g transform="translate(2030,966) scale(1.8)"><use href="#arrowShape"/></g></g></a>
+ </svg>
+ 
+</div>
+<script src="../tilebank.js"></script>
+<script>
+(function(){
+function on(id,fn){var e=document.getElementById(id);e.addEventListener("click",fn);e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();fn()}})}
+function soon(title){TileBank.ask({title:title,text:"A photo will go here.",yes:"OK",no:"Close"})}
+on("hPuzzle",function(){location.href="../puz/index.html"});
+on("hChess",function(){location.href="../chess/index.html"});
+on("hTurtle",function(){location.href="turtle.html"});
+
+})();
+</script>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d98c"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#8a6a26"/></linearGradient>
+<g id="arrowShape">
+ <rect x="-16" y="-40" width="256" height="80" fill="#fff" fill-opacity="0"/>
+ <g fill="none" stroke="#0d0905" stroke-linecap="round" opacity=".55"><path d="M18,0 H180" stroke-width="8"/><path d="M232,0 Q200,-7 172,-17 Q182,0 172,17 Q200,7 232,0Z" stroke-width="5" stroke-linejoin="round" fill="#0d0905"/></g>
+ <path d="M18,0 H180" stroke="#d9b45e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <path d="M34,-5.5 H166 M34,5.5 H166" stroke="#c9a24b" stroke-width=".9" fill="none" opacity=".85"/>
+ <path d="M232,0 Q200,-7 172,-17 Q182,0 172,17 Q200,7 232,0Z" fill="url(#gold)" stroke="#3a2a0c" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M226,0 Q200,-3 182,-9" stroke="#fff1c4" stroke-width=".8" fill="none" opacity=".6"/>
+ <g transform="translate(6 0) scale(1.05)"><path d="M0,-13 Q2,-2 13,0 Q2,2 0,13 Q-2,2 -13,0 Q-2,-2 0,-13Z" fill="#f6e3aa" stroke="#0d0905" stroke-width=".8" stroke-opacity=".6"/></g>
+</g>
+</defs></svg>
+</body></html>

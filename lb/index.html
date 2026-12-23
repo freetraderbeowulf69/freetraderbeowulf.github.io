@@ -1,0 +1,92 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Lightbox Chest</title>
+<style>
+:root{--bg:#1b1410;--ink:#e9dcc3;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+button{background:none;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;border-radius:3px}
+button:hover,a.roomlink:hover{background:#c9a45c22}a.roomlink{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font-size:12px;border-radius:3px;text-decoration:none}
+.view{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+.hidden{display:none}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px}
+svg.ph{width:100%;height:auto;display:block;margin:0 auto}
+.hot{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0;cursor:pointer;transition:all .2s;stroke-linejoin:round}
+.hot:hover,.hot:focus{fill:#ffd76a26;stroke-width:6;outline:none}
+#bcToast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:50;max-width:min(560px,90vw);background:#0a0604e0;border:2px solid #d1a94c;border-radius:12px;padding:14px 24px;font:italic 22px/1.3 Georgia,serif;color:#f2dc9a;text-align:center;opacity:0;pointer-events:none;transition:opacity .35s}#bcToast.on{opacity:1}
+
+.alwrap{display:flex;flex-direction:column;align-items:center;gap:18px;padding:36px 0}
+.alock{position:relative;width:min(92vw,360px);padding-top:70px}
+.shackle{position:absolute;left:50%;top:0;width:210px;height:110px;margin-left:-105px;border:20px solid #9c7a2c;border-bottom:none;border-radius:105px 105px 0 0;background:none;box-shadow:inset 0 3px 3px #f1d98c88,0 3px 6px #000a}
+.abody{position:relative;align-items:center;background:linear-gradient(#e7cf84,#b88f35 45%,#7d5c1a);border-radius:14px;padding:18px 16px;box-shadow:0 8px 20px #000a,inset 0 2px 3px #fff6;display:flex;gap:10px;justify-content:center}
+.awheels{display:flex;gap:10px}.abtn{align-self:center;margin-left:6px;width:58px;height:58px;border-radius:50%;border:3px solid #5a3f10;background:radial-gradient(circle at 35% 30%,#f6e3aa,#b88f35 60%,#6b4c14);box-shadow:0 4px 6px #0008,inset 0 2px 2px #fff8;color:#2a1a08;font:700 10px Georgia,serif;letter-spacing:1px;cursor:pointer;padding:0}.abtn:active{transform:translateY(2px);box-shadow:0 1px 2px #0008,inset 0 2px 4px #0006}.abtn:hover,.abtn:focus{box-shadow:0 0 14px #ffd76a,0 4px 6px #0008;outline:none}.aw{position:relative;width:76px;height:150px;overflow:hidden;border-radius:6px;background:linear-gradient(#3a2a10,#d9bf72 28%,#f1dc9a 50%,#d9bf72 72%,#3a2a10);box-shadow:inset 0 0 10px #000a;cursor:ns-resize;outline:none;touch-action:none}
+.aw:focus,.aw:hover{box-shadow:inset 0 0 0 1px #ffd76a,0 0 12px #ffd76a99,inset 0 0 12px #0008}
+.aw .g{position:absolute;left:0;right:0;text-align:center;font:700 44px Georgia,serif;color:#2a1a08}
+.aw .up{top:6px;opacity:.35;font-size:34px}.aw .cur{top:48px}.aw .dn{bottom:6px;opacity:.35;font-size:34px}
+.aw .t,.aw .b{position:absolute;left:0;right:0;height:40%;z-index:2}.aw .t{top:0}.aw .b{bottom:0}
+.amsg{min-height:28px;font-style:italic;color:#f1dca0;font-size:18px;text-align:center}
+.ahint{font-size:13px;opacity:.75;text-align:center}
+.aok .abody{animation:aglow 1s ease-in-out 2}@keyframes aglow{50%{box-shadow:0 0 30px #ffd76a,inset 0 2px 3px #fff6}}
+.aok .shackle{transform:translateY(-26px) rotate(0);transition:transform .8s}
+.openph{display:flex;align-items:center;justify-content:center;min-height:50vh;text-align:center;border:2px dashed var(--gold);border-radius:10px;padding:30px;opacity:.85}
+
+.aw{width:62px}.awheels{gap:6px}
+#lbBanner{position:absolute;left:50%;top:3%;transform:translateX(-50%);background:#0a0604dd;border:2px solid #d1a94c;border-radius:12px;padding:10px 26px;font:italic 26px Georgia,serif;color:#f2dc9a;pointer-events:none;animation:bn 5s forwards}
+@keyframes bn{0%{opacity:0}10%,75%{opacity:1}100%{opacity:0}}
+.stage{position:relative}
+#v_note{position:fixed;inset:0;max-width:none;margin:0;padding:0;z-index:40;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background-color:#1a0f08;background-image:radial-gradient(ellipse at 50% 0%,rgba(255,190,110,.20),transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.65),transparent 70%),radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.6) 100%),repeating-linear-gradient(90deg,rgba(0,0,0,.38) 0 2px,transparent 2px 92px),repeating-linear-gradient(90deg,#2b1810 0 46px,#3a2216 46px 92px)}#v_note.hidden{display:none}#v_note .bar{position:absolute;left:16px;top:12px;margin:0;z-index:3}
+#v_note .bar{position:absolute;left:16px;top:12px;margin:0;z-index:3}#v_note .candle{position:absolute;width:52vmax;height:52vmax;border-radius:50%;opacity:.8;animation:aflick 5.3s ease-in-out infinite;pointer-events:none;background:radial-gradient(circle,rgba(255,176,86,.24) 0%,rgba(255,150,60,.09) 38%,transparent 68%)}#v_note .c1{left:-20vmax;top:-22vmax}#v_note .c2{right:-20vmax;top:-22vmax;animation-duration:6.9s;animation-delay:-2.3s}#v_note .mote{position:absolute;bottom:-10px;border-radius:50%;background:#ffc77a;box-shadow:0 0 6px 1px rgba(255,170,70,.5);opacity:0;animation:amfloat linear infinite;pointer-events:none}@keyframes aflick{0%,100%{opacity:.78;transform:scale(1)}14%{opacity:.62;transform:scale(.98)}27%{opacity:.96;transform:scale(1.03)}55%{opacity:.88}68%{opacity:.6}83%{opacity:.93}}@keyframes amfloat{0%{transform:translate(0,0);opacity:0}12%{opacity:.45}50%{transform:translate(18px,-55vh)}100%{transform:translate(-14px,-112vh);opacity:0}}
+#v_note{background-color:#0b1017;background-image:radial-gradient(ellipse at 50% 0%,rgba(255,190,110,.18),transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.65),transparent 70%),repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 4px),linear-gradient(#111a26,#182333)}#v_note .lbsky{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}#v_note .ring{position:absolute;left:50%;top:50%;width:min(135vmax,1000px);height:min(135vmax,1000px);margin:calc(min(135vmax,1000px)/-2) 0 0 calc(min(135vmax,1000px)/-2);color:#c9a24b;opacity:.2;animation:lbspin 360s linear infinite}@keyframes lbspin{to{transform:rotate(360deg)}}#v_note .star{position:absolute;background:#f6e3aa;border-radius:50%;opacity:.3;animation:lbtw 4s ease-in-out infinite}@keyframes lbtw{0%,100%{opacity:.12;transform:scale(.8)}50%{opacity:.85;transform:scale(1.25)}}@media (prefers-reduced-motion:reduce){#v_note .ring,#v_note .star{animation:none}}
+#v_note .tag{position:relative;z-index:2;width:min(92vw,820px);padding:10px;border-radius:3px;background:#0e0804;box-shadow:0 0 0 1px #cdb98f,0 0 0 6px rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.75),0 0 60px rgba(255,170,70,.12)}#v_note .tag img{display:block;width:100%;height:auto}
+#v_note .reply{position:relative;z-index:2;max-width:min(92vw,760px);background:#0a0604dd;border:2px solid #d1a94c;border-radius:12px;padding:14px 26px;font:italic clamp(18px,2.6vw,26px)/1.3 Georgia,serif;color:#f2dc9a;text-align:center}
+</style></head><body>
+<div class="view" id="v_lock"><div class="bar"><a class="roomlink" href="../fc/index.html#lbclose" onclick="if(TileBank.chestBack()){return false}">&larr; Back</a></div>
+ <div class="alwrap"><div class="alock" id="alock"><div class="shackle"></div><div class="abody"><div class="awheels" id="awheels"></div><button type="button" class="abtn" id="abtn" aria-label="Press to test the lock"><span>PUSH</span></button></div></div>
+ <div class="amsg" id="amsg" aria-live="polite"></div><div class="ahint">The clear chest says: &ldquo;Opening me may prove a real puzzle!&rdquo; Set the five wheels, then press the button on the side to test the lock.</div></div></div>
+<div class="view hidden" id="v_open"><div class="bar"><a class="roomlink" href="../fc/index.html#lbclose" onclick="if(TileBank.chestBack()){return false}">&larr; Back</a></div>
+ <div class="stage"><div id="lbBanner" role="status">You&rsquo;ve opened the chest!</div>
+ <svg class="ph" style="max-width:min(100%,1000px)" viewBox="0 0 2000 1500"><image href="open2.jpg" width="2000" height="1500"/>
+  <polygon class="hot" id="hNote2" data-hov="The note" tabindex="0" role="button" aria-label="Read the note inside the chest" points="590,800 800,785 1100,790 1290,810 1330,900 1335,1040 1300,1030 1250,900 1000,900 700,900 640,990 590,1020 570,960"/>
+  <polygon class="hot" id="hLight2" data-hov="A flashlight!" tabindex="0" role="button" aria-label="A flashlight" points="620,1000 700,930 900,930 1050,990 1230,1050 1250,1130 1200,1250 1100,1210 900,1080 760,1100 680,1090"/></svg></div></div>
+<div class="view hidden" id="v_light"><div class="bar"><button class="back" data-to="open">&larr; Back</button></div>
+ <svg class="ph" style="max-width:min(100%,1000px)" viewBox="0 0 2000 1500"><image href="open1.jpg" width="2000" height="1500"/>
+  <polygon class="hot" id="hNote1" data-hov="The note" tabindex="0" role="button" aria-label="Read the note inside the chest" points="610,800 800,785 1100,790 1260,810 1295,880 1310,985 1280,975 1240,890 960,890 700,890 650,930 600,935"/>
+  <polygon class="hot" id="hTiles" tabindex="0" role="button" aria-label="Two wooden tiles" points="1120,1050 1250,1040 1290,1130 1265,1150 1290,1170 1275,1230 1160,1260 1140,1180 1150,1160 1125,1100"/>
+  <polygon class="hot" id="hLight" tabindex="0" role="button" aria-label="The UV flashlight" points="445,1050 560,970 760,910 940,905 960,1000 930,1080 840,1130 700,1200 630,1190 560,1210 470,1190"/></svg></div>
+<div class="view hidden" id="v_note"><div class="lbsky" aria-hidden="true" id="lbsky"><svg class="ring" viewBox="0 0 600 600" fill="none" stroke="currentColor"><circle cx="300" cy="300" r="292" stroke-width="1.5"/><circle cx="300" cy="300" r="262" stroke-width="1.5"/><circle cx="300" cy="300" r="277" stroke-width="16" stroke-dasharray="1.4 10.33" opacity=".8"/><circle cx="300" cy="300" r="205" stroke-width="1" stroke-dasharray="3 7"/><circle cx="300" cy="300" r="140" stroke-width="1"/><ellipse cx="300" cy="300" rx="262" ry="104" stroke-width="1.2" transform="rotate(-23.5 300 300)"/><ellipse cx="300" cy="300" rx="262" ry="205" stroke-width="1" transform="rotate(40 300 300)"/><line x1="300" y1="8" x2="300" y2="592" stroke-width="1"/><line x1="8" y1="300" x2="592" y2="300" stroke-width="1"/><g fill="currentColor" stroke="none"><defs><path id="lbsp" d="M0,-13 Q2,-2 13,0 Q2,2 0,13 Q-2,2 -13,0 Q-2,-2 0,-13Z"/></defs><use href="#lbsp" transform="translate(300 22)"/><use href="#lbsp" transform="translate(300 578)"/><use href="#lbsp" transform="translate(22 300)"/><use href="#lbsp" transform="translate(578 300)"/><use href="#lbsp" transform="translate(300 300) scale(.5)"/></g></svg></div><div class="bar"><button id="noteBack">&larr; Back</button></div>
+ <div class="tag"><img src="../fc/lb_note.png" alt="Opening me may prove a real puzzle!"></div></div>
+<div id="bcToast"></div>
+<script>(function(){var s=document.getElementById("lbsky");for(var i=0;i<115;i++){var e=document.createElement("i");e.className="star";var z=1+Math.random()*2;e.style.cssText="left:"+(Math.random()*100)+"%;top:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;animation-delay:"+(Math.random()*6).toFixed(2)+"s;animation-duration:"+(3+Math.random()*4).toFixed(2)+"s";s.appendChild(e)}})();</script>
+<script>
+var cur="lock";function $(i){return document.getElementById(i)}
+function show(v){[].forEach.call(document.querySelectorAll(".view"),function(e){e.classList.add("hidden")});$("v_"+v).classList.remove("hidden");cur=v;window.scrollTo(0,0)}
+[].forEach.call(document.querySelectorAll(".back"),function(b){b.addEventListener("click",function(){show(b.getAttribute("data-to"))})});
+function on(id,f){var e=$(id);e.addEventListener("click",f);e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();f()}})}
+</script>
+<script src="../tilebank.js"></script>
+<script>
+(function(){var SU=TileBank.lbSetup(),WH=SU.wheels,CODE=SU.code,AV=[0,0,0,0,0],els=[],wrap=$("awheels"),msg=$("amsg"),done=false;
+function draw(){els.forEach(function(o,i){var v=AV[i];o.cur.textContent=WH[i][v];o.up.textContent=WH[i][(v+3)%4];o.dn.textContent=WH[i][(v+1)%4]})}
+var LK="escapeLbLock1";function lsave(){try{localStorage.setItem(LK,AV.join(","))}catch(e){}}function lload(){try{if(/resetbank/.test(location.hash))localStorage.removeItem(LK);var a=(localStorage.getItem(LK)||"").split(",").map(Number);if(a.length==5&&a.every(function(n){return n>=0&&n<4&&n%1==0}))AV=a}catch(e){}}
+function turn(i,d){if(done)return;AV[i]=(AV[i]+d+4)%4;lsave();draw();msg.textContent=""}
+function code(){return AV.map(function(v,i){return WH[i][v]}).join("")}
+function opened(){return TileBank.flag("lightboxOpen")}
+function check(){if(code()==CODE){done=true;TileBank.setFlag("lightboxOpen",true);$("alock").classList.add("aok");msg.textContent="Click! The lock springs open.";setTimeout(function(){show("open")},1500)}else msg.textContent="The lock does not give. Try another sequence."}
+for(let i=0;i<5;i++){var c=document.createElement("div");c.className="aw";c.tabIndex=0;c.setAttribute("role","spinbutton");c.setAttribute("aria-label","Wheel "+(i+1));
+ c.innerHTML='<div class="g up"></div><div class="g cur"></div><div class="g dn"></div><div class="t"></div><div class="b"></div>';wrap.appendChild(c);
+ els.push({cur:c.querySelector(".cur"),up:c.querySelector(".up"),dn:c.querySelector(".dn")});
+ c.querySelector(".t").addEventListener("click",function(){turn(i,-1)});c.querySelector(".b").addEventListener("click",function(){turn(i,1)});
+ c.addEventListener("wheel",function(e){e.preventDefault();turn(i,e.deltaY>0?1:-1)},{passive:false});
+ c.addEventListener("keydown",function(e){if(e.key=="ArrowUp"){e.preventDefault();turn(i,-1)}else if(e.key=="ArrowDown"){e.preventDefault();turn(i,1)}})}
+$("abtn").addEventListener("click",function(){if(!done)check()});
+lload();draw();
+if(opened()){AV=CODE.split("").map(function(c,i){return WH[i].indexOf(c)});draw();done=true;show("open");$("lbBanner").style.display="none"}
+function tiles(){var a="lightbox-tile-a",b="lightbox-tile-b";
+ if(TileBank.has(a)&&TileBank.has(b)){TileBank.offer(a,TileBank.randLetter(a));return}
+ TileBank.ask({title:"Two wooden tiles",text:"Two Scrabble tiles lie in the chest. Bank both of them?",yes:"Bank both",no:"Leave them"},function(){TileBank.add(a,TileBank.randLetter(a));TileBank.add(b,TileBank.randLetter(b))})}
+function light(){TileBank.offerItem("uv-light","UV light","the UV light","",{act:"Shine it on the star chart, globe, lunar chart, posters and more"})}
+var noteFrom="open",leaving=false;on("hTiles",tiles);on("hLight2",function(){show("light")});on("hLight",light);
+on("hNote1",function(){noteFrom="light";show("note")});on("hNote2",function(){noteFrom="open";show("note")});$("noteBack").addEventListener("click",function(){show(noteFrom)});
+function both(){try{return TileBank.has("lightbox-tile-a")&&TileBank.has("lightbox-tile-b")&&TileBank.hasItem("uv-light")}catch(e){return false}}
+var bothAtLoad=both();if(!bothAtLoad)setInterval(function(){if(!bothAtLoad&&both()&&!leaving){leaving=true;setTimeout(function(){location.href="../fc/index.html"},1300)}},400);
+})();
+</script></body></html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Lounge</title>
+<meta name="claude:search" content="The seating area of a dark-academia escape room: leather armchairs around a low table with a Go and backgammon board, the hearth, and a small white fluffball named Lucifer P. Bones.">
+<style>
+:root{--bg:#1b1410;--ink:#e9dcc3;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+a.roomlink{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font-size:12px;border-radius:3px;text-decoration:none}
+a.roomlink:hover{background:#c9a45c22}
+.view{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+.bar{display:flex;align-items:center;gap:14px;margin-bottom:10px;font-size:14px}
+svg.ph{width:100%;height:auto;display:block;margin:0 auto}
+.hot{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0;cursor:pointer;transition:all .2s;stroke-linejoin:round}
+.hot:hover,.hot:focus{fill:#ffd76a26;stroke-width:2.3;outline:none}
+.arr{cursor:pointer;filter:drop-shadow(0 2px 3px #000c)}
+.arr:hover,.arr:focus{filter:drop-shadow(0 0 8px #f6e3aa) drop-shadow(0 2px 3px #000c);outline:none}
+.al{animation:nl 1.8s ease-in-out infinite}
+@keyframes nl{50%{transform:translateX(-14px)}}
+@media (prefers-reduced-motion:reduce){.al,.ar{animation:none}}
+@keyframes nr{50%{transform:translateX(14px)}}
+.ar{animation:nr 1.8s ease-in-out infinite}
+.cap{position:absolute}
+.wrap{position:relative}
+.sad{position:absolute;left:0;right:0;bottom:7%;text-align:center;color:#fff;font-size:clamp(18px,3.4vw,34px);font-style:italic;text-shadow:0 2px 8px #000,0 0 18px #000;pointer-events:none}
+.hidden{display:none!important}
+</style></head><body>
+<div class="view">
+ <div class="bar"><a class="roomlink" id="back" href="../corner/index.html#wide">&larr; Back</a></div>
+ <div class="wrap">
+ <svg class="ph" id="sMain" viewBox="0 0 1000 750"><image id="mainImg" href="plain.jpg" width="1000" height="750"/>
+ <g id="g_plain" class="hidden">
+  <polygon class="hot" data-h="table" tabindex="0" role="link" aria-label="The Go and backgammon table" points="385,285 480,262 560,312 640,385 636,416 526,532 514,500 410,362 390,346"/>
+  <polygon class="hot" data-h="hearth" tabindex="0" role="link" aria-label="The fireplace and star chart" points="700,50 1000,45 1000,250 870,236 805,286 740,272 700,240"/>
+  <polygon class="hot" data-h="cab" tabindex="0" role="link" aria-label="The cabinet, lectern and painting" points="598,0 718,0 702,70 692,232 665,252 600,172"/>
+  <polygon class="hot" data-h="luci" data-tip="You found Lucifer P. Bones!" tabindex="0" role="button" aria-label="Luci (Lucifer P. Bones)" points="48,326 100,320 136,350 126,396 86,402 54,376"/>
+ </g>
+ <g id="g_flipped" class="hidden">
+  <polygon class="hot" data-h="table" tabindex="0" role="link" aria-label="The Go and backgammon table" points="408,300 500,292 560,335 640,425 665,442 650,470 545,562 535,520 478,432 420,388"/>
+  <polygon class="hot" data-h="hearth" tabindex="0" role="link" aria-label="The fireplace and star chart" points="720,60 1000,50 1000,255 880,262 800,312 740,296 715,262"/>
+  <polygon class="hot" data-h="cab" tabindex="0" role="link" aria-label="The cabinet, lectern and painting" points="620,0 745,0 738,100 700,250 680,262 618,196"/>
+  <polygon class="hot" data-h="luci" data-tip="You found Lucifer P. Bones!" tabindex="0" role="button" aria-label="Luci (Lucifer P. Bones)" points="366,300 426,284 432,322 412,372 374,366"/>
+ </g>
+  <a href="../corner/index.html#wide"><g class="arr ar" tabindex="0" role="link" aria-label="Turn right"><g transform="translate(780,700) scale(.75)"><use href="#arrowShape"/></g></g></a>
+ </svg>
+ <svg class="ph hidden" id="sOpen" viewBox="0 0 750 1000" style="max-width:min(100%,calc((100vh - 70px)*.75))"><image href="dog_open.jpg" width="750" height="1000"/></svg>
+ <div id="sClosed" class="hidden" style="position:relative;max-width:min(100%,calc((100vh - 70px)*.75));margin:0 auto"><svg class="ph" viewBox="0 0 750 1000"><image href="dog_closed.jpg" width="750" height="1000"/></svg><div class="sad">Shame! You've made Luci sad!</div></div>
+ <div id="sPet" class="hidden" style="position:relative;max-width:min(100%,calc((100vh - 70px)*.75));margin:0 auto;cursor:pointer"><svg class="ph" viewBox="0 0 750 1000"><image href="luci_pet.jpg" width="750" height="1000"/></svg><div class="sad" style="font-size:clamp(16px,2.8vw,26px);padding:0 6%">Congrats! You've made Luci happy!<br><span style="font-size:.7em">(This isn't part of the game, but thank you for petting her.)</span></div></div>
+ </div>
+</div>
+<script src="../tilebank.js"></script>
+<script>(function(){try{var s=document.getElementById("sMain"),P=[TileBank.zicon(s,434,255,50),TileBank.zicon(s,827,214,50)],F=[TileBank.zicon(s,466,280,50),TileBank.zicon(s,859,230,50)];function sy(){var f=/flipped/.test(document.getElementById("mainImg").getAttribute("href")||"");P.forEach(function(g){g.style.display=f?"none":""});F.forEach(function(g){g.style.display=f?"":"none"})}sy();setInterval(sy,300)}catch(e){}})();</script>
+<script>
+(function(){
+var flipped=false;try{flipped=!!TileBank.flag("bgn:flipped")}catch(e){}
+var main=document.getElementById("sMain"),op=document.getElementById("sOpen"),cl=document.getElementById("sClosed"),pt=document.getElementById("sPet");
+document.getElementById("mainImg").setAttribute("href",flipped?"flipped.jpg":"plain.jpg");
+document.getElementById("g_"+(flipped?"flipped":"plain")).classList.remove("hidden");
+var timers=[];
+function hideLuci(){Array.prototype.forEach.call(document.querySelectorAll('[data-h="luci"]'),function(e){e.style.display="none"})}
+try{if(TileBank.flag("luciPetted"))hideLuci()}catch(e){}
+function show(v){main.classList.toggle("hidden",v!=="main");op.classList.toggle("hidden",v!=="open");cl.classList.toggle("hidden",v!=="closed");pt.classList.toggle("hidden",v!=="pet")}
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+var dest={table:"../bgn/index.html",hearth:"../fw/index.html",cab:"../p1n/index.html"};
+function act(h){
+ if(h==="luci"){TileBank.ask({title:"Lucifer P. Bones",text:"Pet Luci?",yes:"Yes",no:"No",equal:true},
+   function(){try{TileBank.setFlag("luciPetted",true)}catch(e){}show("pet");var back=function(){clearTimeout(pt._t);pt.onclick=null;hideLuci();show("main")};pt.onclick=back;pt._t=setTimeout(back,7000)},
+   function(){show("open");later(function(){show("closed");later(function(){show("main")},3800)},1800)})}
+ else location.href=dest[h]}
+Array.prototype.forEach.call(document.querySelectorAll("[data-h]"),function(e){var h=e.getAttribute("data-h");
+ e.addEventListener("click",function(){act(h)});e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();act(h)}})});
+var tip=document.createElement("div");tip.style.cssText="position:fixed;z-index:50;pointer-events:none;background:#1b1410ee;color:#e9dcc3;border:1px solid #c9a45c;padding:5px 10px;font:13px Georgia,serif;border-radius:3px;display:none";document.body.appendChild(tip);
+document.addEventListener("mousemove",function(ev){var t=ev.target&&ev.target.getAttribute&&ev.target.getAttribute("data-tip");if(t){tip.textContent=t;tip.style.display="block";tip.style.left=(ev.clientX+14)+"px";tip.style.top=(ev.clientY+16)+"px"}else tip.style.display="none"});
+})();
+</script>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d98c"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#8a6a26"/></linearGradient>
+<g id="arrowShape">
+ <rect x="-16" y="-40" width="256" height="80" fill="#fff" fill-opacity="0"/>
+ <g fill="none" stroke="#0d0905" stroke-linecap="round" opacity=".55"><path d="M18,0 H180" stroke-width="8"/><path d="M232,0 Q200,-7 172,-17 Q182,0 172,17 Q200,7 232,0Z" stroke-width="5" stroke-linejoin="round" fill="#0d0905"/></g>
+ <path d="M18,0 H180" stroke="#d9b45e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <path d="M34,-5.5 H166 M34,5.5 H166" stroke="#c9a24b" stroke-width=".9" fill="none" opacity=".85"/>
+ <path d="M232,0 Q200,-7 172,-17 Q182,0 172,17 Q200,7 232,0Z" fill="url(#gold)" stroke="#3a2a0c" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M226,0 Q200,-3 182,-9" stroke="#fff1c4" stroke-width=".8" fill="none" opacity=".6"/>
+ <g transform="translate(6 0) scale(1.05)"><path d="M0,-13 Q2,-2 13,0 Q2,2 0,13 Q-2,2 -13,0 Q-2,-2 0,-13Z" fill="#f6e3aa" stroke="#0d0905" stroke-width=".8" stroke-opacity=".6"/></g>
+</g>
+</defs></svg>
+<script>/*UVPATCH:b1*/(function(){function U(sel,o){var e=document.querySelector(sel);if(e&&window.TileBank&&TileBank.uv)TileBank.uv(e,o||{})}
+var s=document.getElementById("sMain");if(s&&window.TileBank&&TileBank.uv){TileBank.uv(s,{overlays:[{href:"luci_p.png",x:0,y:0,w:1000,h:750},{href:"luci_f.png",x:0,y:0,w:1000,h:750}]});
+function sync(){var f=/flipped/.test(document.getElementById("mainImg").getAttribute("href")||"");[].forEach.call(s.querySelectorAll("image"),function(i){var h=i.getAttribute("href")||"";if(h==="luci_p.png")i.style.display=f?"none":"";if(h==="luci_f.png")i.style.display=f?"":"none"})}
+sync();setInterval(sync,200)}
+})();</script>
+</body></html>

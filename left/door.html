@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Door</title>
+<meta name="claude:search" content="A dark door beside a glass wall onto a courtyard, with a small skull sticker above the lock and an old brass knob. Hovering over the skull and knob reveals: Going somewhere? Sorry. No way out but the way you came in.">
+<style>
+:root{--bg:#1b1410;--ink:#e9dcc3;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+button,a.roomlink{display:inline-block;background:none;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;border-radius:3px;text-decoration:none}
+.view{max-width:1100px;margin:0 auto;padding:12px 16px 40px}.hidden{display:none}
+.bar{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+svg.ph{width:100%;height:auto;display:block;margin:0 auto;max-width:min(100%,calc((100vh - 70px)*.75))}
+.hot{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0;cursor:pointer;transition:all .2s;stroke-linejoin:round}
+.hot:hover,.hot:focus{fill:#ffd76a26;stroke-width:6;outline:none}
+#tip{position:fixed;z-index:5;pointer-events:none;background:#1b1410f2;border:1px solid var(--gold);color:var(--ink);padding:7px 13px;border-radius:4px;font:italic 15px Georgia,serif;opacity:0;transition:opacity .15s;max-width:min(340px,80vw);line-height:1.35}
+</style></head><body>
+<div class="view" id="vWide">
+ <div class="bar"><a class="roomlink" href="far.html">&larr; Back to the room</a></div>
+ <svg class="ph" viewBox="0 0 1659 2212"><image href="door_wide.jpg" width="1659" height="2212"/>
+  <polygon class="hot" id="hKnob" tabindex="0" role="button" aria-label="Going somewhere? Sorry. No way out but the way you came in." points="1135,1262 1205,1262 1212,1440 1205,1480 1140,1480 1130,1440"/></svg>
+</div>
+<div class="view hidden" id="vClose">
+ <div class="bar"><button id="back" type="button">&larr; Back</button></div>
+ <svg class="ph" viewBox="0 0 1659 2212"><image href="door_close.jpg" width="1659" height="2212"/></svg>
+</div>
+<div id="tip">Going somewhere? Sorry. No way out but the way you came in.</div>
+<script src="../tilebank.js"></script>
+<script>
+(function(){
+var tip=document.getElementById("tip"),k=document.getElementById("hKnob");
+function show(c){document.getElementById("vWide").classList.toggle("hidden",c);document.getElementById("vClose").classList.toggle("hidden",!c);tip.style.opacity=0;window.scrollTo(0,0);try{history.replaceState(null,"",c?"#close":location.pathname)}catch(e){}}
+function place(x,y){var w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(x,innerWidth-w-8))+"px";tip.style.top=y+"px"}
+k.addEventListener("mousemove",function(e){place(e.clientX+14,e.clientY+16);tip.style.opacity=1});
+k.addEventListener("mouseleave",function(){tip.style.opacity=0});
+k.addEventListener("focus",function(){var r=k.getBoundingClientRect();place(r.left-tip.offsetWidth-10,r.top);tip.style.opacity=1});
+k.addEventListener("blur",function(){tip.style.opacity=0});
+function go(){show(true)}
+k.addEventListener("click",go);k.addEventListener("keydown",function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();go()}});
+document.getElementById("back").addEventListener("click",function(){show(false)});
+
+if(location.hash=="#close")show(true);
+})();
+</script>
+<script>/*UVPATCH:b1*/(function(){function U(sel,o){var e=document.querySelector(sel);if(e&&window.TileBank&&TileBank.uv)TileBank.uv(e,o||{})}
+var s=document.querySelectorAll("svg.ph");TileBank.uv(s[0],{overlays:[{href:"skull_uv.png",x:0,y:0,w:1659,h:2212}]});TileBank.uv(s[1],{});
+})();</script>
+</body></html>

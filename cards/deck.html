@@ -1,0 +1,221 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The deck</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a45c;--fell:"IM Fell English","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 40%,#0f6b3f,#06301c 80%);min-height:100vh;color:#e9dcc3;font-family:Georgia,serif;overflow:hidden}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-size:14px;position:relative;z-index:5}
+a.roomlink,button.b{display:inline-block;background:#0007;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font:12px Georgia,serif;border-radius:3px;text-decoration:none;cursor:pointer}
+a.roomlink:hover,button.b:hover{background:#c9a45c33}
+h1{text-align:center;font:italic 400 28px var(--fell);margin:6px 0 0}
+.sub{text-align:center;font-size:14px;opacity:.75;margin:4px 0 0}
+#fan{position:absolute;left:0;right:0;bottom:70px;height:min(76vh,660px);margin:0 auto;max-width:1500px;width:96vw}
+.c{position:absolute;left:50%;bottom:var(--by,60px);width:var(--w);height:calc(var(--w)*1.4);margin-left:calc(var(--w)/-2);transform-origin:50% var(--oy,250%);transform:rotate(var(--r));border-radius:7px;cursor:pointer;
+ background:#f4f0e6;border:1px solid #bbb;box-shadow:0 1px 4px #0006;transition:transform .2s,box-shadow .2s;padding:0}
+.c::before{content:"";position:absolute;inset:5px;border-radius:4px;background:repeating-linear-gradient(45deg,#b3173a 0 5px,#d23a5b 5px 10px);border:1px solid #fff}
+.c i{display:none;position:absolute;left:6px;top:5px;font:600 calc(var(--w)*.15)/1 Georgia,serif;font-style:normal;text-align:center}
+.c.up::before{display:none}
+.pips{position:absolute;inset:0;pointer-events:none}
+.pips b{position:absolute;font:400 var(--ps)/1 Georgia,serif;transform:translate(-50%,-50%)}
+.pips b.dn{transform:translate(-50%,-50%) rotate(180deg)}
+.pips b.fc{font-size:calc(var(--ps)*2.2);font-family:var(--fell);font-weight:400}
+.c .pips{display:none;--ps:calc(var(--w)*.2)}
+.c.up:hover .pips,.c.up:focus-visible .pips,.c.up:last-child .pips{display:block}
+.c.up.red .pips{color:#b3173a}.c.up.blk .pips{color:#1a1a1a}
+.c.up i{display:block}
+.c i.t{letter-spacing:-.14em;left:4px}
+.c.up.red i{color:#b3173a}.c.up.blk i{color:#1a1a1a}
+.c.flip{animation:flipin .55s both;animation-delay:var(--d)}
+@keyframes flipin{from{transform:rotate(var(--r)) rotateY(90deg)}to{transform:rotate(var(--r)) rotateY(0)}}
+.c:hover,.c:focus-visible{outline:none;transform:rotate(var(--r)) translateY(-38px);box-shadow:0 0 14px 4px #ffd76acc;z-index:99!important}
+#face{position:fixed;inset:0;display:none;align-items:center;justify-content:flex-start;padding-top:calc(37vh - 133px);flex-direction:column;gap:18px;background:#0007;z-index:200}
+#face.on{display:flex}
+.card{width:190px;height:266px;background:#fbf8ef;border-radius:12px;border:1px solid #999;position:relative;box-shadow:0 12px 40px #000;font:600 44px Georgia,serif;animation:flip .6s}
+.card i{position:absolute;font-style:normal;line-height:1;text-align:center}
+.card .tl{left:14px;top:12px}.card .br{right:14px;bottom:12px;transform:rotate(180deg)}
+.card{--ps:31px}.card .tl,.card .br{font-size:34px}
+.red{color:#b3173a}.blk{color:#1a1a1a}
+@keyframes flip{from{transform:rotateY(90deg) scale(.8)}to{transform:none}}
+.row{display:flex;gap:12px}
+#msg{font:italic 28px var(--fell);color:#f1e3c0;min-height:36px;opacity:0;transition:opacity .6s;text-shadow:0 2px 8px #000}
+#msg.on{opacity:1}
+.card.burning{-webkit-mask-image:linear-gradient(to top,transparent var(--b,0%),#000 calc(var(--b,0%) + 7%));mask-image:linear-gradient(to top,transparent var(--b,0%),#000 calc(var(--b,0%) + 7%))}
+.card.burning::after{content:"";position:absolute;inset:0;border-radius:12px;pointer-events:none;background:linear-gradient(to top,rgba(255,170,60,.95) var(--b,0%),rgba(255,110,20,.85) calc(var(--b,0%) + 1.5%),rgba(55,20,5,.88) calc(var(--b,0%) + 6%),rgba(30,10,2,0) calc(var(--b,0%) + 22%))}
+canvas.fire{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:300}
+#clue{position:absolute;top:58px;left:0;right:0;margin:0 auto;max-width:780px;text-align:center;font:400 28px/1.4 var(--fell);font-style:italic;display:none;opacity:0;transition:opacity 1.6s;color:#f1e3c0;text-shadow:0 2px 10px #0008;z-index:4}
+#clue.on{opacity:1}
+#clue .sig{display:block;margin-top:4px;text-align:right;padding-right:6%;font:500 26px/1.3 "Cinzel","Trajan Pro","Palatino Linotype",serif;font-style:normal;letter-spacing:.12em}
+#clue .ask{display:block;margin-top:12px;font-size:32px;color:#ffe9b0;font-style:italic}
+#clue em{font-style:normal}
+#clue span{text-wrap:balance}
+#clue u{text-decoration-thickness:1.5px;text-underline-offset:.2em}
+#hand{position:absolute;left:0;right:0;top:300px;display:flex;justify-content:center;gap:12px;z-index:3;pointer-events:none}
+.slot{width:76px;height:106px;border:0;border-radius:6px;position:relative}
+.slot .card{zoom:.4;position:absolute;left:0;top:0;animation:pop .7s;box-shadow:0 4px 18px #000a}
+@keyframes pop{from{transform:scale(1.6);opacity:0}to{transform:none;opacity:1}}
+#another{display:none;position:absolute;left:0;right:0;bottom:18px;text-align:center;font:italic 26px var(--fell);color:#f1e3c0;opacity:0;transition:opacity 1.6s;text-shadow:0 2px 10px #000;pointer-events:none;z-index:4}
+#another.on{opacity:1}
+#fan{transition:opacity 1.3s}#fan.gone{opacity:0;pointer-events:none}
+#hand{transition:opacity 1s}#hand.gone{opacity:0}
+#fin{position:fixed;inset:0;z-index:6;display:none;pointer-events:none}
+#fin.on{display:block}
+#grand{position:absolute;top:9vh;left:0;right:0;text-align:center;font:italic 400 clamp(34px,8.45vw,98px)/1.05 var(--fell);color:#ffe9b0;text-shadow:0 0 34px #ffd76a99,0 4px 22px #000;opacity:0;transform:scale(.7);transition:opacity 1.4s,transform 1.8s cubic-bezier(.2,.8,.2,1)}
+#grand.on{opacity:1;transform:none}
+#finHand{position:absolute;left:50%;top:26vh;width:0;height:0}
+#finHand .card{position:absolute;left:-95px;top:0;animation:none;transform-origin:50% 160%;transform:rotate(0deg) scale(.4);opacity:0;transition:transform 1.9s cubic-bezier(.2,.9,.25,1),opacity 1s;box-shadow:0 10px 30px #000c}
+#finHand{transition:transform 1.8s cubic-bezier(.3,.7,.2,1)}#finHand.rise{transform:translateY(-96px)}
+#finHand.in .card{opacity:1}
+#finHand.rise .card{transform:rotate(0deg) scale(var(--s,1))}
+#finHand.spread .card{transform:rotate(var(--a)) scale(var(--s,1));transition:transform 1.5s cubic-bezier(.2,.9,.3,1.12) calc(var(--i)*130ms),opacity 1s}
+#fin.still *{transition:none!important}
+#goSeals{position:absolute;left:50%;bottom:9vh;transform:translateX(-50%);pointer-events:auto;opacity:0;visibility:hidden;transition:opacity 1.2s;background:#1b1410e6;color:#ffe9b0;border:1px solid #c9a45c;border-radius:4px;padding:10px 22px;font:italic 20px var(--fell);text-decoration:none;letter-spacing:.04em;box-shadow:0 0 22px #ffd76a55}#goSeals.on{opacity:1;visibility:visible}#goSeals:hover{background:#2a1f15}
+#lockmsg{display:none;position:absolute;left:0;right:0;bottom:18px;text-align:center;font:italic 26px var(--fell);color:#f1e3c0;text-shadow:0 2px 10px #000;pointer-events:none;z-index:4}
+body.locked #lockmsg{display:block}body.locked #another{opacity:0!important}body.locked #fan{opacity:.35;pointer-events:none}
+</style></head><body>
+<div class="bar"><a class="roomlink" href="index.html">&larr; Back to the table</a></div>
+<div id="head"><h1>Pick a card, any card&hellip;</h1>
+<p class="sub" id="sub">Move across the deck, then click the card you want.</p></div>
+<div id="clue"><div id="clueText"></div><span class="sig">&mdash; J.Q. III</span><span class="ask">Which card am I thinking of?</span></div>
+<div id="hand"></div>
+<div id="fin"><div id="grand">Full House!</div><div id="finHand"></div></div>
+<div id="fan"></div>
+<div id="another">Pick the card <u>Josiah Quincy III</u> is thinking of</div>
+<div id="lockmsg"></div>
+<div id="face"><div class="card" id="cardface"></div><div id="msg"></div><div class="row"><button class="b" id="pick">Pick this card?</button><button class="b" id="again">Put it back</button></div></div>
+<script>
+var SU=["♠","♥","♦","♣"],RK=["A","2","3","4","5","6","7","8","9","10","J","Q","K"],deck=[];
+SU.forEach(function(s){RK.forEach(function(r){deck.push({r:r,s:s})})});
+for(var i=deck.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=deck[i];deck[i]=deck[j];deck[j]=t}
+var fan=document.getElementById("fan"),N=deck.length,btns=[];
+/* one wide arc of all 52 cards: a generous sweep so each corner index stays readable and easy to pick */
+function size(){var W=fan.clientWidth,w=Math.max(58,Math.min(112,W/11)),act=btns.filter(Boolean),per=Math.max(2,act.length),h,deg,th,s,R,sag,
+  /* the arc must stay below the hand and clue in the middle of the screen: its top edge is never higher than 440px */
+  avail=Math.max(150,innerHeight-fan.getBoundingClientRect().bottom*0-70-440);
+ for(;;w-=4){h=w*1.4;s=Math.min((W-w-30)/(per-1),w*.62);
+  for(deg=50;deg>=20;deg-=2){th=deg*Math.PI/180;R=(per-1)*s/(2*Math.sin(th));sag=R*(1-Math.cos(th));if(sag+h*1.08<=avail)break}
+  if(deg>=20||w<=58)break}
+ if(deg<20)deg=20,th=deg*Math.PI/180,R=(per-1)*s/(2*Math.sin(th)),sag=R*(1-Math.cos(th));
+ var oy=(50+R/h*100)+"%";
+ fan.style.setProperty("--w",w+"px");
+ act.forEach(function(b,i){b.style.setProperty("--r",(-deg+2*deg*i/(per-1))+"deg");b.style.setProperty("--oy",oy);b.style.setProperty("--by",(sag+12)+"px")})}
+var L=34,C=50,R=66,LAY={A:[[C,50]],2:[[C,24],[C,76]],3:[[C,24],[C,50],[C,76]],4:[[L,24],[R,24],[L,76],[R,76]],5:[[L,24],[R,24],[C,50],[L,76],[R,76]],
+6:[[L,24],[R,24],[L,50],[R,50],[L,76],[R,76]],7:[[L,24],[R,24],[C,37],[L,50],[R,50],[L,76],[R,76]],8:[[L,24],[R,24],[C,37],[L,50],[R,50],[C,63],[L,76],[R,76]],
+9:[[L,24],[R,24],[L,41.3],[R,41.3],[C,50],[L,58.7],[R,58.7],[L,76],[R,76]],10:[[L,24],[R,24],[C,32.5],[L,41.3],[R,41.3],[L,58.7],[R,58.7],[C,67.5],[L,76],[R,76]]};
+function pipsHTML(d){var h='<span class="pips">';if("JQK".indexOf(d.r)>=0){h+='<b class="fc" style="left:50%;top:45%">'+d.r+'</b><b style="left:50%;top:72%">'+d.s+'</b>'}
+ else(LAY[d.r]||[]).forEach(function(p){h+='<b'+(p[1]>50?' class="dn"':'')+' style="left:'+p[0]+'%;top:'+p[1]+'%">'+d.s+'</b>'});return h+'</span>'}
+function isRed(d){return d.s=="♥"||d.s=="♦"}
+deck.forEach(function(d,i){var b=document.createElement("button");b.className="c";b.setAttribute("aria-label","Card "+(i+1));
+ b.style.setProperty("--d",(i*14)+"ms");b.style.zIndex=i;
+ b.innerHTML="<i"+(d.r=="10"?' class="t"':"")+">"+d.r+"<br>"+d.s+"</i>"+pipsHTML(d);
+ b.addEventListener("click",function(){if(!done&&!busy){submit(d);return}show(d)});fan.appendChild(b);btns.push(b)});
+function takeOut(c){for(var i=0;i<deck.length;i++){if(deck[i].r==c.r&&deck[i].s==c.s&&btns[i]){var b=btns[i];btns[i]=null;b.style.transition="opacity .5s";b.style.opacity="0";b.style.pointerEvents="none";(function(b){setTimeout(function(){if(b.parentNode)b.parentNode.removeChild(b);size()},520)})(b);break}}}
+/* cards already placed in the hand are gone from the pack */
+size();addEventListener("resize",size);
+var CORRECT=[{"r": "7", "s": "♦", "w": "Nice draw. Let's play again.", "c": "Diamonds may suit a shield of arms, but they are not my greatest treasure.\nTo open my chest, find the key to my _heart_.\nIt _lives on in more branches_ than one—but how many?"}, {"r": "7", "s": "♥", "w": "Lucky sevens! But will they be enough for a winning hand?", "c": "I see you’re a fan of history. So few young scholars today are.\nBut while a father can only raise so many children, a university shapes generations.\nI wonder: _how many young hearts today beat for history—and history alone?_"}, {"r": "2", "s": "♥", "w": "Let's build a winning hand, shall we? But what game are we playing, I wonder?", "c": "This year’s graduates are certainly a special _club_.\nBut they’re not the only ones to leave their mark on these walls.\nYou’ve already followed my heart; now follow my hand.\nFor while my children carry my name in part, here I’ve inked it _in full_—but how many times? Answer that, and *my* hand may improve your own."}, {"r": "7", "s": "♣", "w": "Good thing we’re not playing blackjack!\nSo, what hand *are* we playing?", "c": "Every game of Hearts begins the same way,\nbut do you know how this one ends?\nYou came here seeking my treasure, and found my heart instead.\nI’ve left it in family, in heraldry, and the halls of this house.\nNo heart could be fuller—but perhaps your hand could.\nPick your final card."}, {"r": "2", "s": "♣", "w": "", "c": ""}];
+var LVKEY="deckLv1",lv=0;try{lv=Math.min(5,+localStorage.getItem(LVKEY)||0)}catch(e){}
+function richInto(p,t){t.split(/(\*[^*]+\*|_[^_]+_)/).forEach(function(x){if(!x)return;var n=x.slice(1,-1);
+ if(x.charAt(0)=="*"&&x.length>2){var e=document.createElement("em");e.textContent=n;p.appendChild(e)}else if(x.charAt(0)=="_"&&x.length>2){var u=document.createElement("u");u.textContent=n;p.appendChild(u)}else p.appendChild(document.createTextNode(x))})}
+var hand=document.getElementById("hand");for(var q=0;q<5;q++){var sl=document.createElement("div");sl.className="slot";hand.appendChild(sl)}
+function cardEl(d){var f=document.createElement("div");f.className="card "+(isRed(d)?"red":"blk");f.innerHTML='<i class="tl">'+d.r+'<br>'+d.s+'</i><i class="br">'+d.r+'<br>'+d.s+'</i>'+pipsHTML(d);return f}
+function fillHand(){[].forEach.call(hand.children,function(sl,i){sl.innerHTML="";if(i<lv)sl.appendChild(cardEl(CORRECT[i]))})}
+for(var q0=0;q0<lv;q0++)takeOut(CORRECT[q0]);
+try{if(localStorage.getItem("deckFirst1")=="1"){takeOut({r:"A",s:"\u2660"});JSON.parse(localStorage.getItem("deckPicks1")||"[]").forEach(function(p){if(!CORRECT.some(function(k){return k.r==p.r&&k.s==p.s}))takeOut(p)})}}catch(e){}
+function setClue(){var ct=document.getElementById("clueText"),c=document.getElementById("clue"),sig=c.querySelector(".sig"),ask=c.querySelector(".ask");
+ ct.textContent="";var lines;
+ if(lv==0){lines=["Some people keep a card up their sleeve.","I prefer to keep mine on my _coat\u2026 of arms_."];ask.style.display="";sig.style.display=""}
+ else{var k=CORRECT[lv-1];ask.style.display="none";if(k.c){lines=k.c.split("\n");sig.style.display=""}else{lines=[k.w.replace(/\n/g," ")];sig.style.display="none"}}
+ lines.forEach(function(t){var sp=document.createElement("span");sp.style.display="block";richInto(sp,t);ct.appendChild(sp)});
+ if(lv>=5)document.getElementById("another").classList.remove("on");
+ var fs=28;c.style.fontSize=fs+"px";while(fs>15&&c.getBoundingClientRect().bottom>300){fs-=1;c.style.fontSize=fs+"px"}
+ c.querySelector(".ask").style.fontSize="";}
+function swapClue(){var c=document.getElementById("clue");c.classList.remove("on");setTimeout(function(){setClue();void c.offsetWidth;c.classList.add("on")},1700)}
+var KEY="deckFirst1",done=false,busy=false;try{done=localStorage.getItem(KEY)=="1"}catch(e){}
+function flipUp(animate){btns.forEach(function(b,i){if(!b)return;b.classList.add("up",isRed(deck[i])?"red":"blk");if(animate){b.classList.add("flip");setTimeout(function(){b.classList.remove("flip")},700+i*14)}})}
+function reveal(animate){var c=document.getElementById("clue");document.getElementById("head").style.display="none";c.style.display="block";void c.offsetWidth;c.classList.add("on");
+ if(animate){setTimeout(function(){var a=document.getElementById("another");a.classList.add("on");setTimeout(function(){flipUp(true)},1200)},2200)}
+ else{document.getElementById("another").classList.add("on");flipUp(false)}}
+if(done){setClue();fillHand();reveal(false);if(lv>=5)document.getElementById("another").classList.remove("on");if(lv>=5)finale(false)}
+function paint(d){var f=document.getElementById("cardface");f.className="card "+(isRed(d)?"red":"blk");
+ f.innerHTML='<i class="tl">'+d.r+'<br>'+d.s+'</i><i class="br">'+d.r+'<br>'+d.s+'</i>'+pipsHTML(d)}
+// the burn, ported from the message-in-a-bottle scroll: a burning line climbs the card, flames and embers rise from it
+function burn(card,cb){var r=card.getBoundingClientRect(),cv=document.createElement("canvas");cv.className="fire";document.body.appendChild(cv);
+ var dpr=Math.min(window.devicePixelRatio||1,2),W=innerWidth,H=innerHeight;cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);var ctx=cv.getContext("2d");ctx.scale(dpr,dpr);
+ var HEAT=[[255,236,170],[255,205,95],[255,150,40],[232,92,18],[176,48,10],[100,26,8]];
+ var sprites=HEAT.map(function(c){var s=document.createElement("canvas");s.width=s.height=64;var g=s.getContext("2d"),gr=g.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,"rgba("+c.join(",")+",1)");gr.addColorStop(.35,"rgba("+c.join(",")+",.55)");gr.addColorStop(1,"rgba("+c.join(",")+",0)");g.fillStyle=gr;g.fillRect(0,0,64,64);return s});
+ var DUR=3000,t0=performance.now(),last=t0,flames=[],embers=[],gone=false,perFrame=Math.max(3,Math.round(r.width/70));
+ card.classList.add("burning");
+ function rnd(a,b){return a+Math.random()*(b-a)}
+ function frame(now){var dt=Math.min(48,now-last),k=dt/16;last=now;var el=now-t0,p=Math.min(1,el/DUR),e=p*p*(3-2*p),line=r.bottom-e*r.height*1.03;
+  card.style.setProperty("--b",(e*112)+"%");var i;
+  if(p<1){var n=Math.round(perFrame*k);
+   for(i=0;i<n;i++)flames.push({x:rnd(r.left,r.right),y:line+rnd(-8,6),vx:rnd(-.35,.35),vy:-rnd(1.6,3.8),age:0,life:rnd(500,1100),size:rnd(18,42),ph:rnd(0,6.28)});
+   if(Math.random()<.55)flames.push({x:rnd(r.left,r.right),y:line+rnd(-6,6),vx:rnd(-.3,.3),vy:-rnd(2.8,5.4),age:0,life:rnd(800,1400),size:rnd(40,74),ph:rnd(0,6.28)});
+   for(i=0;i<2;i++)embers.push({x:rnd(r.left,r.right),y:line,vx:rnd(-.6,.6),vy:-rnd(1,3.4),age:0,life:rnd(1200,2800),size:rnd(2,4.5),ph:rnd(0,6.28)});
+  }else if(!gone){gone=true;card.style.visibility="hidden";cb&&cb()}
+  ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation="lighter";
+  if(p<1){ctx.save();ctx.translate(r.left+r.width/2,line);ctx.scale((r.width/2+60)/60,1);var gl=ctx.createRadialGradient(0,-14,0,0,-14,60),ga=.30*Math.sin(Math.PI*Math.min(1,p*1.05));
+   gl.addColorStop(0,"rgba(255,150,45,"+ga+")");gl.addColorStop(1,"rgba(255,120,30,0)");ctx.fillStyle=gl;ctx.fillRect(-60,-74,120,120);ctx.restore()}
+  var alive=0,f,a,idx,s;
+  for(i=0;i<flames.length;i++){f=flames[i];f.age+=dt;if(f.age>=f.life){flames[i]=flames[flames.length-1];flames.pop();i--;continue}
+   f.x+=(f.vx+Math.sin(f.age*.012+f.ph)*.55)*k;f.y+=f.vy*k;f.vy*=Math.pow(.992,k);a=1-f.age/f.life;idx=Math.min(5,Math.floor((f.age/f.life)*6));s=f.size*(.55+.45*a);
+   ctx.globalAlpha=Math.min(1,a*1.15)*.30;ctx.drawImage(sprites[idx],f.x-s/2,f.y-s*1.2,s,s*2.1);alive++}
+  for(i=0;i<embers.length;i++){var m=embers[i];m.age+=dt;if(m.age>=m.life){embers[i]=embers[embers.length-1];embers.pop();i--;continue}
+   m.x+=(m.vx+Math.sin(m.age*.006+m.ph)*.5)*k;m.y+=m.vy*k;m.vy*=Math.pow(.998,k);a=(1-m.age/m.life)*(.55+.45*Math.sin(m.age*.03+m.ph));
+   ctx.globalAlpha=Math.max(0,a);s=m.size*5;ctx.drawImage(sprites[1],m.x-s/2,m.y-s/2,s,s);alive++}
+  ctx.globalAlpha=1;
+  if(p<1||alive>0)requestAnimationFrame(frame);else if(cv.parentNode)cv.parentNode.removeChild(cv)}
+ requestAnimationFrame(function(now){t0=last=now;frame(now)})}
+function finale(animate){var fin=document.getElementById("fin"),fh=document.getElementById("finHand"),g=document.getElementById("grand"),T=function(f,t){animate?setTimeout(f,t):f()};
+ fh.innerHTML="";fh.style.setProperty("--s",Math.max(.39,Math.min(.845,innerWidth/1260,innerHeight/985)));
+ CORRECT.forEach(function(d,i){var c=cardEl(d);c.style.setProperty("--a",((i-2)*13)+"deg");c.style.setProperty("--i",i);c.style.zIndex=i;fh.appendChild(c)});
+ if(!animate)fin.classList.add("still");
+ document.getElementById("fan").classList.add("gone");document.getElementById("clue").classList.remove("on");document.getElementById("another").classList.remove("on");document.getElementById("head").style.display="none";
+ T(function(){document.getElementById("hand").classList.add("gone");fin.classList.add("on");void fh.offsetWidth;fh.classList.add("in")},animate?1200:0);
+ T(function(){fh.classList.add("rise")},animate?1500:0);
+ T(function(){fh.classList.add("spread")},animate?3300:0);
+ T(function(){g.classList.add("on")},animate?4300:0);
+ T(function(){document.documentElement.style.background="#0d0907";document.body.style.transition="opacity 1.8s ease";document.body.style.opacity="0"},animate?8200:2600);   /* the page dissolves, then the seal is revealed */
+ setTimeout(function(){location.href="../gr/index.html#restore-1-e0550a63507b"},animate?10300:4700)}
+/* a wrong card in the five-part sequence: two free per clue, then 5 min, 5 min, then 10 min each (kept between visits) */
+var LKEY="deckLock1",WKEY="deckWrong1",lockTimer=null;
+function lockUntil(){try{return +localStorage.getItem(LKEY)||0}catch(e){return 0}}
+function locked(){return lockUntil()>Date.now()}
+function tickLock(){var left=lockUntil()-Date.now(),lm=document.getElementById("lockmsg");
+ if(left>0&&lv<5){var t=Math.ceil(left/1000),m=Math.floor(t/60),s=t%60;var lmsg="The deck needs a rest.";try{lmsg=localStorage.getItem("deckLockMsg1")||lmsg}catch(e){}lm.textContent=lmsg+" Try again in "+m+":"+(s<10?"0":"")+s+".";document.body.classList.add("locked");if(!lockTimer)lockTimer=setInterval(tickLock,500)}
+ else{document.body.classList.remove("locked");if(lockTimer){clearInterval(lockTimer);lockTimer=null}}}
+function wrongHit(d){try{var pk=JSON.parse(localStorage.getItem("deckPicks1")||"[]");pk.push({lv:lv,r:d.r,s:d.s});localStorage.setItem("deckPicks1",JSON.stringify(pk))}catch(e){}
+ try{localStorage.setItem(WKEY,(+localStorage.getItem(WKEY)||0)+1)}catch(e){}
+ /* per clue: two free wrong cards; the 3rd and 4th wrong lock the deck for 5 min, every one after for 10 min; the count starts over at each new clue */
+ var sw={},w=0;try{sw=JSON.parse(localStorage.getItem("deckStageW1")||"{}")}catch(e){}w=(sw[lv]||0)+1;sw[lv]=w;try{localStorage.setItem("deckStageW1",JSON.stringify(sw))}catch(e){}
+ if(w<=2)return;
+ var n=1;try{n=(+localStorage.getItem("deckLocks1")||0)+1;localStorage.setItem("deckLocks1",n)}catch(e){}
+ /* the lock lines, in order, starting over after the last */
+ var MSGS=["The deck needs a rest.","Don\u2019t push your luck.","Time to fold for a while.","Deck is on ice for now.","Busted. Deck is locked up."],pm=MSGS[(n-1)%MSGS.length];try{localStorage.setItem("deckLockMsg1",pm)}catch(e){}
+ var mins=w<=4?5:10;try{localStorage.setItem(LKEY,Date.now()+mins*60000+2600)}catch(e){}}
+tickLock();
+var pendingCard=null;
+function show(d){if(busy)return;if(done&&locked()){tickLock();return}var face=document.getElementById("face"),row=face.querySelector(".row"),pk=document.getElementById("pick"),msg=document.getElementById("msg"),cf=document.getElementById("cardface");
+ msg.className="";msg.textContent="";cf.style.visibility="";cf.classList.remove("burning");cf.style.removeProperty("--b");
+ paint(d);row.style.display="";pk.style.display=(done&&lv>=5)?"none":"";face.classList.add("on");pendingCard=(done&&lv>=5)?null:d}
+function submit(d){var face=document.getElementById("face"),row=face.querySelector(".row"),msg=document.getElementById("msg"),cf=document.getElementById("cardface");
+ msg.className="";msg.textContent="";cf.style.visibility="";cf.classList.remove("burning");cf.style.removeProperty("--b");
+ function close(){face.classList.remove("on");cf.style.visibility="";cf.classList.remove("burning");row.style.display=""}
+ if(!done){busy=true;paint({r:"A",s:"\u2660"});row.style.display="none";face.classList.add("on");
+  setTimeout(function(){msg.textContent="Sorry, wrong card.";msg.className="on"},1100);
+  setTimeout(function(){burn(cf,function(){msg.className="";
+    setTimeout(function(){close();takeOut({r:"A",s:"\u2660"});done=true;try{localStorage.setItem(KEY,"1")}catch(e){}busy=false;setClue();reveal(true)},700)})},2500);return}
+ if(lv>=5){paint(d);row.style.display="";face.classList.add("on");return}
+ var want=CORRECT[lv];
+ if(d.r==want.r&&d.s==want.s){busy=true;paint(d);row.style.display="none";face.classList.add("on");
+  msg.innerHTML="";want.w.split("\n").forEach(function(t,i){if(i)msg.appendChild(document.createElement("br"));richInto(msg,t)});
+  setTimeout(function(){msg.className="on"},700);
+  setTimeout(function(){close();lv++;try{localStorage.setItem(LVKEY,lv)}catch(e){}takeOut(want);fillHand();if(lv>=5){finale(true);busy=false}else{swapClue();busy=false}},lv==4?1300:3200);return}
+ busy=true;paint(d);row.style.display="none";face.classList.add("on");
+ wrongHit(d);setTimeout(function(){msg.textContent="Not that one.";msg.className="on"},800);
+ setTimeout(function(){burn(cf,function(){msg.className="";if(!CORRECT.some(function(k){return k.r==d.r&&k.s==d.s}))takeOut(d);setTimeout(function(){close();busy=false;tickLock()},500)})},1900)}
+document.getElementById("again").onclick=function(){if(!busy){pendingCard=null;document.getElementById("face").classList.remove("on")}};
+document.getElementById("pick").onclick=function(){var d=pendingCard;if(!d||busy)return;pendingCard=null;submit(d)};
+</script><script src="../tilebank.js"></script></body></html>

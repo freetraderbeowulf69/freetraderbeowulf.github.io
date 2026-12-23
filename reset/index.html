@@ -1,0 +1,10 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Reset the game</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#17110d;color:#e6d6ae;font:18px/1.5 Georgia,serif;text-align:center}
+.c{max-width:440px;padding:28px}h1{font-weight:400;letter-spacing:.08em;font-size:24px}button{background:#2a1c10;color:#e6d6ae;border:1px solid #8a6a35;padding:12px 26px;font:inherit;letter-spacing:.06em;cursor:pointer;border-radius:4px;margin:6px}button:hover{background:#3a2814}small{display:block;margin-top:14px;opacity:.7}</style></head><body>
+<div class="c" id="c"><h1>Reset the whole game?</h1><p>This empties the Tile Bank, items, chests, bookmarks, notebook and every puzzle and lock on <em>this</em> device, and returns to the very beginning.</p>
+<button id="go">Reset everything</button><button id="no">Cancel</button><small>Facilitator tool. It only affects the browser you open it in.</small></div>
+<script>
+document.getElementById("go").onclick=function(){try{localStorage.clear()}catch(e){}try{sessionStorage.clear()}catch(e){}
+document.getElementById("c").innerHTML="<h1>Game reset.</h1><p>Returning to the start&hellip;</p>";setTimeout(function(){location.replace("../index.html")},900)};
+document.getElementById("no").onclick=function(){history.length>1?history.back():location.replace("../index.html")};
+</script></body></html>

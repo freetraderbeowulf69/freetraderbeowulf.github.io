@@ -1,0 +1,62 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Treasure</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9a45c}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:#0b0705;color:#f1dca0;font-family:Georgia,serif;overflow:hidden}
+#stage{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;
+ background:radial-gradient(ellipse at 50% 0%,rgba(255,190,110,.28),transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.7),transparent 70%),linear-gradient(#1a0f08,#0b0705)}
+h1{position:relative;z-index:3;margin:0;font:900 clamp(40px,9vw,128px)/1.05 Cinzel,Georgia,serif;letter-spacing:.04em;color:#f6d77a;text-shadow:0 0 18px #ffb82e,0 0 48px #c9822b,0 4px 0 #6d4a17,0 10px 24px #000}
+#coinRowT{--big:min(clamp(150px,34vh,300px),38vw);display:flex;align-items:center;justify-content:center;gap:clamp(4px,5vw,80px);margin:clamp(10px,3vh,30px) auto 0;position:relative;z-index:3}
+#pile{--s:var(--big);margin:0;position:relative;z-index:3}
+.sidec{--s:calc(var(--big)*.595);margin:0}
+.tcoin.sidec .cfb{background-image:url(../coin/back2.webp)}
+.sidec .ci{animation-delay:-2.2s}.sidec.r .ci{animation-delay:-4.1s}
+#warn{position:relative;z-index:3;margin:clamp(6px,1.4vh,14px) auto 0;max-width:min(900px,90vw);font:italic clamp(18px,2.8vw,32px)/1.35 Georgia,serif;color:#f2dc9a;text-shadow:0 2px 10px #000;opacity:0;transition:opacity 1.6s ease}
+#warn.on{opacity:1}
+#alive{position:relative;z-index:3;margin:clamp(14px,3.4vh,34px) auto 0;font:italic 700 clamp(22px,3.6vw,44px)/1.2 Georgia,serif;color:#f6d77a;text-shadow:0 0 14px #ffb82e,0 2px 10px #000;opacity:0;transform:translateY(8px);transition:opacity 2s ease,transform 2s ease}#alive.on{opacity:1;transform:none}
+#back{position:fixed;left:16px;top:12px;z-index:5;display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font-size:12px;border-radius:3px;text-decoration:none;background:#1b1410cc}
+#back:hover{background:#2a1f15}
+.coin{position:absolute;top:-70px;pointer-events:none;z-index:2;perspective:300px;animation:fall linear infinite;filter:drop-shadow(0 0 7px rgba(255,200,80,.5))}
+.coin i{position:absolute;inset:0;border-radius:50%;display:block}
+.coin .sp{transform-style:preserve-3d;animation:cspin2 linear infinite}
+.coin .f1,.coin .f2{background-size:100% 100%;backface-visibility:hidden}
+.coin .f1{background-image:url(../coin/front.webp);transform:translateZ(1px)}
+.coin .f2{background-image:url(../coin/back2.webp);transform:rotateY(180deg) translateZ(1px)}
+.coin .ed{background:#b78a22;transform:translateZ(0)}
+@keyframes cspin2{to{transform:rotateY(360deg)}}
+@keyframes fall{0%{transform:translateY(0) rotateZ(var(--r0,-10deg))}100%{transform:translateY(118vh) rotateZ(var(--r1,25deg))}}
+@media (prefers-reduced-motion:reduce){.coin,.coin .sp{animation-duration:30s!important}}
+</style>
+<link rel="stylesheet" href="../coin/coin.css"><style>
+#pile .cs{background:linear-gradient(135deg,#f9e08a 0,#e6bc3e 50%,#b98d22 100%);filter:drop-shadow(0 0 3px #ffc93a)}
+.stk{display:block;pointer-events:none;transform:translateY(calc(var(--big)*.2));filter:drop-shadow(0 8px 12px rgba(0,0,0,.7));flex:0 0 auto}#coinRowT{width:100%;max-width:calc(var(--big)*3.5)}.stk{flex:1 1 0;min-width:0;display:flex;align-items:center}#stkL{justify-content:flex-end}#stkR{justify-content:flex-start}.stk img{display:block;height:auto;width:auto;max-height:calc(var(--big)*.8);max-width:100%;object-fit:contain}#pile{flex:0 0 auto}
+@media(max-width:560px){#coinRowT{gap:0}.stk img{height:calc(var(--big)*.55)}}
+</style></head><body>
+<a id="back" href="../index.html#room">&larr; Back to the room</a>
+<div id="stage">
+ <h1>YOU FOUND THE TREASURE!</h1>
+ <div id="coinRowT"><div class="stk" id="stkL"><img src="../exit/stackL.webp" alt=""></div> <button type="button" class="tcoin live" id="pile" aria-label="The treasure: a golden coin. Bank it?"><span class="cs cs1"></span><span class="cs cs2"></span><span class="cs cs3"></span><span class="cs cs4"></span><span class="cs cs5"></span><span class="ci"><span class="cd d1"></span><span class="cd d2"></span><span class="cd d3"></span><span class="cd d4"></span><span class="cd d5"></span><span class="cd d6"></span><span class="cf cfa"></span><span class="cf cfb"></span></span></button><div class="stk" id="stkR"><img src="../exit/stackR.webp" alt=""></div>
+</div>
+ <div id="alive">Now to get out of here alive!</div>
+ <div id="warn">Decipher the passcode or face the deadly laser mice!</div>
+</div>
+<script src="../tilebank.js"></script>
+<script>(function(){var p=document.getElementById("pile");function f(){try{TileBank.offerItem("treasure","The Treasure!","the treasure",new URL("pile.png",location.href).href,{haveText:"You\u2019ve already bagged the treasure--now to get out of here with it! Preferably, alive!"})}catch(e){}}p.addEventListener("click",f);p.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();f()}})})();</script>
+<script>
+(function(){
+ var st=document.getElementById("stage");
+ for(var i=0;i<34;i++){var c=document.createElement("i");c.className="coin";var z=24+Math.random()*30;
+  c.style.cssText="left:"+(Math.random()*98)+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(5+Math.random()*6).toFixed(2)+"s;animation-delay:-"+(Math.random()*10).toFixed(2)+"s;--r0:"+(Math.random()*40-20).toFixed(0)+"deg;--r1:"+(Math.random()*60-30).toFixed(0)+"deg";
+  c.innerHTML='<i class="sp" style="animation-duration:'+(1.6+Math.random()*2.6).toFixed(2)+'s;animation-delay:-'+(Math.random()*3).toFixed(2)+'s"><i class="ed"></i><i class="f1"></i><i class="f2"></i></i>';
+  st.appendChild(c)}
+try{TileBank.setFlag("treasureFound",true)}catch(e){}
+ (function(){var a=document.getElementById("alive"),shown=false;function chk(){var h=false;try{h=TileBank.hasItem("treasure")}catch(e){}if(h&&!shown){shown=true;a.style.display="block";void a.offsetWidth;setTimeout(function(){a.classList.add("on")},60)}}chk();setInterval(chk,400)})();
+ var done=false;try{done=!!TileBank.flag("passcodeDeciphered")}catch(e){}
+ var w=document.getElementById("warn");
+ if(done){w.style.display="none"}else setTimeout(function(){w.classList.add("on")},1800);
+})();
+</script>
+</body></html>

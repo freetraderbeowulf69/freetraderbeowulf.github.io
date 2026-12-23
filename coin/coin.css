@@ -1,0 +1,17 @@
+/* the spinning gold coin: Quincy House on the front, JQ III and the penguin on the back */
+.tcoin{--s:clamp(120px,24vh,210px);position:relative;display:block;width:var(--s);height:var(--s);background:none;border:0;padding:0;margin:0 auto;perspective:800px;cursor:default;pointer-events:none;filter:drop-shadow(0 0 14px rgba(255,200,80,.55));-webkit-tap-highlight-color:transparent}
+.tcoin.live{cursor:pointer;pointer-events:auto}
+.tcoin:focus{outline:none}
+.tcoin.live:hover,.tcoin.live:focus{filter:drop-shadow(0 0 26px #ffd35a)}
+.tcoin .ci{position:absolute;inset:0;transform-style:preserve-3d;animation:cspin 6s linear infinite}
+@keyframes cspin{to{transform:rotateY(360deg)}}
+.tcoin .cf,.tcoin .cd{position:absolute;inset:0;border-radius:50%}
+.tcoin .cf{backface-visibility:hidden;background-size:100% 100%;background-repeat:no-repeat}
+.tcoin .cfa{background-image:url(front.webp);transform:translateZ(5px)}
+.tcoin .cfb{background-image:url(back.webp);transform:rotateY(180deg) translateZ(5px)}
+.tcoin .cd{background:#b78a22;box-shadow:inset 0 0 0 2px #e2b84a}
+.tcoin .d1{transform:translateZ(4px)}.tcoin .d2{transform:translateZ(2.5px)}.tcoin .d3{transform:translateZ(1px)}.tcoin .d4{transform:translateZ(-1px)}.tcoin .d5{transform:translateZ(-2.5px)}.tcoin .d6{transform:translateZ(-4px)}
+.tcoin .cs{position:absolute;width:13%;height:13%;background:#fff6c8;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:twk 2.4s ease-in-out infinite;pointer-events:none;z-index:2}
+.tcoin .cs1{left:8%;top:12%}.tcoin .cs2{right:4%;top:28%;animation-delay:.6s;width:10%;height:10%}.tcoin .cs3{left:46%;top:-4%;animation-delay:1.2s}.tcoin .cs4{right:14%;bottom:4%;animation-delay:1.8s;width:11%;height:11%}.tcoin .cs5{left:-2%;bottom:26%;animation-delay:.3s;width:9%;height:9%}
+@keyframes twk{0%,100%{opacity:0;transform:scale(.3) rotate(0)}45%{opacity:1;transform:scale(1.2) rotate(40deg)}70%{opacity:0;transform:scale(.4) rotate(70deg)}}
+@media (prefers-reduced-motion:reduce){.tcoin .ci,.tcoin .cs{animation-duration:16s}}

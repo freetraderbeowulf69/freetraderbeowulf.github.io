@@ -1,0 +1,213 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Graduation Scroll</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Herr+Von+Muellerhoff&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Homemade+Apple&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kristi&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nothing+You+Could+Do&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Over+the+Rainbow&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zeyada&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cedarville+Cursive&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yellowtail&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Waiting+for+the+Sunrise&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Dancing+Script:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&display=swap">
+<style>
+:root{--bg:#1b1410;--ink:#e9dcc3;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+button{background:none;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;border-radius:3px}
+a.roomlink{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font-size:12px;border-radius:3px;text-decoration:none}
+.view{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+.hidden{display:none}
+.bar{display:flex;margin-bottom:10px;gap:10px}
+svg.ph{width:100%;height:auto;display:block;margin:0 auto;max-width:min(100%,calc((100vh - 70px)*.75))}
+svg.wideimg{max-width:min(100%,calc((100vh - 70px)*1.33))}
+.hot{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0;cursor:pointer;transition:all .2s;stroke-linejoin:round}
+.hot:hover,.hot:focus{fill:#ffd76a26;stroke-width:6;outline:none}
+/* ---- the unrolling scroll, on wood paneling with a graduation robe beside it ---- */
+#vUnroll{max-width:none;padding:0;min-height:100vh;position:relative;--accent:#c9a24b;--accent-deep:#7a5a1e;--ink2:#2a1a0d;--serif:"IM Fell English","Palatino Linotype",Palatino,Georgia,serif}
+#vUnroll .wood{position:fixed;inset:0;z-index:0;background:#2b1810 url(wood_wide.jpg) center/cover no-repeat}
+#vUnroll .wood::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(255,190,110,.18),transparent 60%),radial-gradient(ellipse at center,transparent 38%,rgba(0,0,0,.62) 100%),linear-gradient(rgba(20,8,2,.18),rgba(20,8,2,.18))}
+#vUnroll .robe{position:fixed;top:0;right:0;bottom:0;width:min(34vw,420px);z-index:0;pointer-events:none;background:url(robe.jpg) left top/cover no-repeat;-webkit-mask-image:linear-gradient(90deg,transparent,#000 38%);mask-image:linear-gradient(90deg,transparent,#000 38%);opacity:.95}
+#vUnroll .topbar{position:fixed;left:12px;top:12px;z-index:30}
+#vUnroll .stage{position:relative;z-index:1;display:flex;justify-content:center;padding:56px 12px 70px}
+#vUnroll .scroll { position: relative; z-index: 1; box-sizing: content-box; width: min(80vw, 420px); padding: 0 34px; }
+#vUnroll .scroll-in { filter: drop-shadow(0 24px 34px rgba(0,0,0,.65)); }
+#vUnroll .sheet { position: relative; margin: 0 6.6%; overflow: hidden; }
+#vUnroll .sheet::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 84px; pointer-events: none;
+    background: linear-gradient(180deg, transparent, rgba(58,32,8,.18) 55%, rgba(58,32,8,.62)); }
+#vUnroll .paper-body { --shift: clamp(10px, 3.4vh, 32px); position: relative; padding: calc(clamp(56px, 11vh, 118px) + var(--shift)) clamp(20px, 5.5vw, 34px) calc(clamp(56px, 11vh, 118px) - var(--shift)); color: var(--ink);
+    clip-path: polygon(0.48% 0.0%, 0.63% 2.9%, 0.19% 5.9%, 0.00% 8.8%, 0.17% 11.8%, 0.22% 14.7%, 0.00% 17.6%, 0.00% 20.6%, 0.00% 23.5%, 0.00% 26.5%, 0.00% 29.4%, 0.74% 32.4%, 0.68% 35.3%, 0.31% 38.2%, 0.72% 41.2%, 0.65% 44.1%, 0.48% 47.1%, 0.17% 50.0%, 0.00% 52.9%, 0.28% 55.9%, 0.21% 58.8%, 0.19% 61.8%, 0.00% 64.7%, 0.42% 67.6%, 0.57% 70.6%, 0.44% 73.5%, 0.60% 76.5%, 0.36% 79.4%, 0.37% 82.4%, 1.18% 85.3%, 0.31% 88.2%, 0.06% 91.2%, 0.00% 94.1%, 0.00% 97.1%, 0.00% 100.0%, 98.70% 100.0%, 98.70% 97.1%, 98.77% 94.1%, 98.70% 91.2%, 98.70% 88.2%, 98.70% 85.3%, 98.93% 82.4%, 98.70% 79.4%, 99.00% 76.5%, 99.18% 73.5%, 98.96% 70.6%, 98.70% 67.6%, 98.70% 64.7%, 98.90% 61.8%, 99.24% 58.8%, 98.94% 55.9%, 99.34% 52.9%, 99.45% 50.0%, 99.48% 47.1%, 99.60% 44.1%, 99.86% 41.2%, 99.43% 38.2%, 99.88% 35.3%, 99.57% 32.4%, 99.76% 29.4%, 100.00% 26.5%, 99.78% 23.5%, 100.00% 20.6%, 100.00% 17.6%, 100.00% 14.7%, 100.00% 11.8%, 100.00% 8.8%, 100.00% 5.9%, 100.00% 2.9%, 99.92% 0.0%);
+    background:
+      linear-gradient(180deg, rgba(58,32,8,.62), rgba(58,32,8,.18) 38px, transparent 84px),
+      linear-gradient(90deg, rgba(95,58,16,.55), rgba(95,58,16,.16) 7%, transparent 20%, transparent 80%, rgba(95,58,16,.16) 93%, rgba(95,58,16,.55)),
+      radial-gradient(ellipse at 30% 22%, rgba(150,100,40,.20), transparent 42%),
+      radial-gradient(ellipse at 74% 63%, rgba(150,100,40,.18), transparent 40%),
+      radial-gradient(ellipse at 50% 100%, rgba(120,80,25,.26), transparent 52%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .08  0 0 0 .24 0'/></filter><rect width='260' height='260' filter='url(%23p)'/></svg>"),
+      linear-gradient(#ecdfbc, #dfcda2); }
+#vUnroll .roll { position: relative; height: 44px; z-index: 2; }
+#vUnroll .roll.top { margin-bottom: -22px; }
+#vUnroll .roll.bot { margin-top: -22px; }
+#vUnroll .roll .paper { z-index: 1; position: absolute; left: 22px; right: 22px; top: 0; bottom: 0; border-radius: 10px / 22px;
+    background:
+      linear-gradient(90deg, rgba(58,32,8,.55), transparent 7%, transparent 93%, rgba(58,32,8,.55)),
+      linear-gradient(180deg, #5f4322 0%, #b99a5f 14%, #ecdcae 40%, #f4e8c4 52%, #d2b980 74%, #6b4d26 100%);
+    box-shadow: 0 0 0 1px rgba(50,28,8,.55), inset 0 0 14px rgba(90,58,20,.35); }
+#vUnroll .roll .paper::before, #vUnroll .roll .paper::after { content: ""; position: absolute; top: -1px; width: 17px; height: 46px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(50,28,8,.75);
+    background: radial-gradient(ellipse at 50% 50%, #3d2812 0 7%, transparent 8%), repeating-radial-gradient(ellipse at 50% 50%, #f0e2b6 0 1.7px, #8a6834 1.7px 2.7px); }
+#vUnroll .roll .paper::before { left: -8.5px; }
+#vUnroll .roll .paper::after { right: -8.5px; }
+#vUnroll .rod { z-index: 2; position: absolute; top: 15px; height: 14px; width: 38px; background: linear-gradient(180deg, #2f1b0d, #8d5f33 38%, #a9743f 52%, #3b2412); box-shadow: 0 2px 4px rgba(0,0,0,.5); }
+#vUnroll .rod.l { left: -16px; border-radius: 7px 0 0 7px; }
+#vUnroll .rod.r { right: -16px; border-radius: 0 7px 7px 0; }
+#vUnroll .rod::after { content: ""; position: absolute; top: -4px; width: 22px; height: 22px; border-radius: 50%;
+    background: radial-gradient(circle at 36% 30%, #d49a5c, #7a4e26 55%, #2b180a); box-shadow: 0 2px 5px rgba(0,0,0,.55); }
+#vUnroll .rod.l::after { left: -11px; }
+#vUnroll .rod.r::after { right: -11px; }
+
+#vUnroll .scroll{width:min(calc(100vw - 56px),540px);padding:0 20px}
+#vUnroll .sheet{margin:0 3%}
+#vUnroll .paper-body{padding:50px clamp(14px,4.5vw,30px) 62px;color:var(--ink2)}
+#vUnroll .title{font-family:"UnifrakturCook","UnifrakturMaguntia","Old English Text MT","Luminari",fantasy;font-weight:700;font-size:clamp(2.7rem,12vw,4.5rem);white-space:nowrap;width:max-content;line-height:1.02;text-align:center;margin:0 auto .28em;color:#1d1710;text-shadow:0 1px 0 rgba(255,245,215,.5)}
+#vUnroll .sub{font-family:"Pinyon Script","Snell Roundhand","Brush Script MT",cursive;font-size:clamp(1.35rem,5.4vw,1.9rem);text-align:center;margin:0 0 .9em;color:#2a1c10}
+#vUnroll .row{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;column-gap:12px;padding:3px 2px 2px;border-bottom:1px dotted rgba(90,60,20,.28)}
+#vUnroll .sig{line-height:1.05;display:inline-block;transform-origin:left center;overflow-wrap:anywhere}
+#vUnroll .maj{font-family:"Patrick Hand","Segoe Print","Comic Sans MS",cursive;font-size:clamp(.78rem,3.1vw,.98rem);line-height:1.15;color:#3a2a18}
+#vUnroll .ln{opacity:0;filter:blur(6px);transform:translateY(10px);transition:opacity 1.1s ease-out,filter 1.1s ease-out,transform 1.1s ease-out}
+#vUnroll .ln.in{opacity:1;filter:blur(0);transform:none}
+@media (prefers-reduced-motion:reduce){#vUnroll .ln{transition-duration:.01s}}
+</style></head><body>
+<div class="view" id="vWall">
+ <div class="bar"><a class="roomlink" href="../side/index.html#scroll">&larr; Back</a></div>
+ <svg class="ph" viewBox="0 0 1932 2576" role="img" aria-label="A graduation scroll hanging on the paneled wall beside the robes"><image href="scroll_wall.jpg" width="1932" height="2576"/>
+  <polygon class="hot" id="hScroll" tabindex="0" role="button" aria-label="Look closer at the scroll" points="443,279 1380,279 1380,349 1220,349 1213,1048 1182,1747 1170,2329 1258,2341 1258,2411 629,2475 623,2416 722,2329 687,1630 652,1048 608,349 443,349"/>
+ </svg>
+</div>
+<div class="view hidden" id="vTop">
+ <div class="bar"><button class="back" data-to="wall">&larr; Back</button></div>
+ <svg class="ph wideimg" viewBox="0 0 2576 1932" role="img" aria-label="The top of the scroll: We the Class of 2027, solemnly declare our concentrations in"><image href="scroll_top.jpg" width="2576" height="1932"/>
+  <polygon class="hot" id="hTop" tabindex="0" role="button" aria-label="Unroll the scroll" points="0,454 2576,454 2576,699 2283,699 2283,1932 472,1932 472,699 0,699"/>
+ </svg>
+</div>
+<div class="view hidden" id="vUnroll">
+ <div class="wood" aria-hidden="true"></div><div class="robe" aria-hidden="true"></div>
+ <div class="topbar"><button class="back" data-to="top">&larr; Back</button></div>
+ <div class="stage"><main class="scroll" id="card"><div class="scroll-in">
+  <div class="roll top" aria-hidden="true"><i class="rod l"></i><i class="paper"></i><i class="rod r"></i></div>
+  <div class="sheet" id="sheet"><div class="paper-body" id="pbody">
+   <h1 class="title ln">We the Class of 2027</h1>
+   <p class="sub ln">solemnly declare our concentrations in&hellip;</p>
+   <div id="rows">
+<div class="row ln"><span class="sig" style="font-family:'Zeyada',cursive;font-size:1.62rem;color:#222018;transform:rotate(0.6deg)">Tomás Herrera</span><span class="maj">Computer Science</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Nothing You Could Do',cursive;font-size:1.05rem;color:#14213d;transform:rotate(1.8deg)">Paul Luka Macedon Smallson</span><span class="maj">History</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Herr Von Muellerhoff',cursive;font-size:1.88rem;color:#2b1d2d;transform:rotate(-0.8deg)">Amara Nwosu</span><span class="maj">Government</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Great Vibes',cursive;font-size:1.50rem;color:#1d1a2e;transform:rotate(-2.2deg)">Priya Raghunathan</span><span class="maj">Economics</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Caveat',cursive;font-size:1.50rem;color:#1f2a44;transform:rotate(-1.5deg)">Yuki Tanabe</span><span class="maj">Molecular &amp; Cellular Biology</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Kristi',cursive;font-size:1.69rem;color:#2a1a0d;transform:rotate(1.4deg)">Marcus Whitfield</span><span class="maj">Economics</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Yellowtail',cursive;font-size:1.44rem;color:#3b2a1a;transform:rotate(-1.0deg)">Leila Haddad</span><span class="maj">Statistics</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Homemade Apple',cursive;font-size:1.00rem;color:#1d1a2e;transform:rotate(2.0deg)">Dana Silva</span><span class="maj">Social Studies</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Covered By Your Grace',cursive;font-size:1.31rem;color:#222018;transform:rotate(-2.2deg)">Jun-ho Baek</span><span class="maj">Computer Science</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Allura',cursive;font-size:1.62rem;color:#2b1d2d;transform:rotate(0.6deg)">Fatima Al-Sayed</span><span class="maj">Government and Economics</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Over the Rainbow',cursive;font-size:1.25rem;color:#14213d;transform:rotate(-0.8deg)">Caleb Thornton</span><span class="maj">Classics</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Mrs Saint Delafield',cursive;font-size:2.19rem;color:#1f2a44;transform:rotate(1.8deg)">Mei-Ling Chou</span><span class="maj">Applied Mathematics</span></div>
+<div class="row ln"><span class="sig" style="font-family:'La Belle Aurore',cursive;font-size:1.31rem;color:#2a1a0d;transform:rotate(-1.5deg)">Rafael Quintero</span><span class="maj">Economics</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Waiting for the Sunrise',cursive;font-size:1.38rem;color:#3b2a1a;transform:rotate(1.4deg)">Ngozi Adeyemi</span><span class="maj">History of Science &amp; Neuroscience</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Reenie Beanie',cursive;font-size:1.69rem;color:#1d1a2e;transform:rotate(-1.0deg)">Isaac Bernstein</span><span class="maj">Physics</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Cedarville Cursive',cursive;font-size:1.25rem;color:#222018;transform:rotate(2.0deg)">Sofia Marchetti</span><span class="maj">History of Art &amp; Architecture and Economics</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Great Vibes',cursive;font-size:1.50rem;color:#2b1d2d;transform:rotate(-2.2deg)">Kwame Mensah</span><span class="maj">Government</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Zeyada',cursive;font-size:1.62rem;color:#14213d;transform:rotate(0.6deg)">Richardo Garchia</span><span class="maj">Art, Film &amp; Visual Studies</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Herr Von Muellerhoff',cursive;font-size:1.88rem;color:#1f2a44;transform:rotate(-0.8deg)">Dmitri Volkov</span><span class="maj">Computer Science</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Nothing You Could Do',cursive;font-size:1.25rem;color:#2a1a0d;transform:rotate(1.8deg)">Aaliyah Brooks</span><span class="maj">Sociology</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Caveat',cursive;font-size:1.50rem;color:#3b2a1a;transform:rotate(-1.5deg)">Mateo Delgado</span><span class="maj">Economics</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Kristi',cursive;font-size:1.69rem;color:#1d1a2e;transform:rotate(1.4deg)">Anjali Menon</span><span class="maj">Statistics and Applied Mathematics</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Yellowtail',cursive;font-size:1.44rem;color:#222018;transform:rotate(-1.0deg)">Owen Lindqvist</span><span class="maj">Earth &amp; Planetary Sciences</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Homemade Apple',cursive;font-size:1.00rem;color:#2b1d2d;transform:rotate(2.0deg)">Zainab Chaudhry</span><span class="maj">Molecular &amp; Cellular Biology</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Covered By Your Grace',cursive;font-size:1.31rem;color:#14213d;transform:rotate(-2.2deg)">Elias Moreau</span><span class="maj">Folklore &amp; Mythology</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Allura',cursive;font-size:1.62rem;color:#1f2a44;transform:rotate(0.6deg)">Thuy Nguyen</span><span class="maj">Applied Math and Psychology</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Over the Rainbow',cursive;font-size:1.25rem;color:#2a1a0d;transform:rotate(-0.8deg)">Jamal Washington</span><span class="maj">Economics</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Mrs Saint Delafield',cursive;font-size:2.19rem;color:#3b2a1a;transform:rotate(1.8deg)">Nadia Rossi</span><span class="maj">Chemistry and Physics</span></div>
+<div class="row ln"><span class="sig" style="font-family:'La Belle Aurore',cursive;font-size:1.31rem;color:#1d1a2e;transform:rotate(-1.5deg)">Kenji Morimoto</span><span class="maj">Theater, Dance, and Media</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Waiting for the Sunrise',cursive;font-size:1.38rem;color:#222018;transform:rotate(1.4deg)">Camila Restrepo</span><span class="maj">Government and Computer Science</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Reenie Beanie',cursive;font-size:1.69rem;color:#2b1d2d;transform:rotate(-1.0deg)">Sione Taufa</span><span class="maj">Computer Science</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Cedarville Cursive',cursive;font-size:1.25rem;color:#14213d;transform:rotate(2.0deg)">Rebecca Adler</span><span class="maj">Social Studies</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Great Vibes',cursive;font-size:1.50rem;color:#1f2a44;transform:rotate(-2.2deg)">Arjun Kapoor</span><span class="maj">Economics</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Zeyada',cursive;font-size:1.62rem;color:#2a1a0d;transform:rotate(0.6deg)">Grace Oyelaran</span><span class="maj">History</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Herr Von Muellerhoff',cursive;font-size:1.88rem;color:#3b2a1a;transform:rotate(-0.8deg)">Lucas Ferreira</span><span class="maj">Government</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Nothing You Could Do',cursive;font-size:1.25rem;color:#1d1a2e;transform:rotate(1.8deg)">Soo-jin Han</span><span class="maj">Physics and Neuroscience</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Caveat',cursive;font-size:1.50rem;color:#222018;transform:rotate(-1.5deg)">Theo Papadakis</span><span class="maj">Economics</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Kristi',cursive;font-size:1.69rem;color:#2b1d2d;transform:rotate(1.4deg)">Maya Kim</span><span class="maj">Statistics</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Yellowtail',cursive;font-size:1.44rem;color:#14213d;transform:rotate(-1.0deg)">Ibrahim Diallo</span><span class="maj">Astrophysics</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Homemade Apple',cursive;font-size:1.00rem;color:#1f2a44;transform:rotate(2.0deg)">Hannah Goldfarb</span><span class="maj">Government</span></div>
+<div class="row ln"><span class="sig" style="font-family:'Covered By Your Grace',cursive;font-size:1.31rem;color:#2a1a0d;transform:rotate(-2.2deg)">Mariam Bakr</span><span class="maj">Computer Science</span></div>
+   </div>
+  </div></div>
+  <div class="roll bot" aria-hidden="true"><i class="rod l"></i><i class="paper"></i><i class="rod r"></i></div>
+ </div></main></div>
+</div>
+<script src="../tilebank.js"></script>
+<script>
+var V={wall:"vWall",top:"vTop",unroll:"vUnroll"},cur="wall",run=0;
+var quick=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var sheet=document.getElementById("sheet"),pbody=document.getElementById("pbody"),card=document.getElementById("card"),scrollIn=card.querySelector(".scroll-in"),lines=[].slice.call(document.querySelectorAll("#vUnroll .ln"));
+function show(v){cur=v;if(v=="top"){try{Quistory.earn(1)}catch(e){}}for(var k in V)document.getElementById(V[k]).classList.toggle("hidden",k!=v);window.scrollTo(0,0);try{history.replaceState(null,"","#"+(v=="wall"?"":v))}catch(e){}
+ run++;if(v=="unroll")play();else reset()}
+function reset(){sheet.style.height="";card.style.minHeight="";lines.forEach(function(l){l.classList.remove("in")})}
+function wire(id,v){var e=document.getElementById(id);function go(){show(v)}e.addEventListener("click",go);e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();go()}})}
+wire("hScroll","top");wire("hTop","unroll");
+[].forEach.call(document.querySelectorAll("button.back"),function(b){b.onclick=function(){show(b.getAttribute("data-to"))}});
+var follow=true;["wheel","touchstart","keydown","mousedown"].forEach(function(ev){window.addEventListener(ev,function(){follow=false},{passive:true})});
+/* the scroll starts closed and unrolls in one gentle motion; each line appears as the edge of the paper reaches it */
+function unroll(H,lineTops,my){
+ var V0=215,LEAD=26,sm=function(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+ var cum=[0],acc=0,y,Z=Math.max(40,lineTops[0]-LEAD);
+ for(y=1;y<=Math.ceil(H);y++){var yy=y-.5,m=(.35+.65*sm(yy/30))*(1+1.1*(1-sm(yy/Z)))*(.4+.6*sm((H-yy)/110));acc+=1/m;cum.push(acc)}
+ var k=1000/V0,shown=0,nextOk=0;
+ return new Promise(function(resolve){var t0=performance.now();
+  function tick(now){if(my!=run){resolve();return}
+   var u=(now-t0)/k,lo=0,hi=cum.length-1;
+   if(u>=cum[hi]){y=H}else{while(hi-lo>1){var mid=(lo+hi)>>1;if(cum[mid]<=u)lo=mid;else hi=mid}y=lo+(u-cum[lo])/(cum[hi]-cum[lo])}
+   sheet.style.height=y+"px";
+   while(shown<lines.length&&y>=lineTops[shown]-LEAD&&now>=nextOk){lines[shown].classList.add("in");nextOk=now+(shown<2?900:0);shown++;if(shown<=2)break}
+   if(follow){var r=scrollIn.getBoundingClientRect(),over=r.bottom-(innerHeight-70);if(over>0)window.scrollBy(0,over)}
+   if(y<H||shown<lines.length)requestAnimationFrame(tick);else resolve()}
+  requestAnimationFrame(tick)})}
+async function play(){
+ var my=run;follow=true;
+ try{await Promise.race([document.fonts.ready,new Promise(function(r){setTimeout(r,2500)})])}catch(e){}
+ if(my!=run)return;
+ if(quick){lines.forEach(function(l){l.classList.add("in")});sheet.style.height="auto";return}
+ card.style.minHeight=scrollIn.offsetHeight+"px";
+ var H=pbody.offsetHeight;sheet.style.height="0px";
+ var tops=lines.map(function(l){return l.offsetTop});
+ await new Promise(function(r){setTimeout(r,450)});if(my!=run)return;
+ await unroll(H,tops,my);if(my!=run)return;
+ sheet.style.height="auto";card.style.minHeight=""}
+var h=location.hash.slice(1);if(V[h])show(h);
+</script><script>
+(function(){var t=document.querySelector("#vUnroll .title");if(!t)return;
+function fit(){t.style.fontSize="";var cs=getComputedStyle(t.parentNode),w=t.parentNode.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);if(!w)return;var fs=parseFloat(getComputedStyle(t).fontSize),n=0;
+ while(t.offsetWidth>w-4&&fs>16&&n++<80){fs-=2;t.style.fontSize=fs+"px"}}
+window.addEventListener("resize",fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);window.addEventListener("load",fit);
+var v=document.getElementById("vUnroll");if(v&&window.MutationObserver)new MutationObserver(fit).observe(v,{attributes:true,attributeFilter:["class"]});fit()})();
+</script>
+<script>/*UVPATCH:b1*/(function(){function U(sel,o){var e=document.querySelector(sel);if(e&&window.TileBank&&TileBank.uv)TileBank.uv(e,o||{})}
+
+(function(){function hasUv(){try{var o=JSON.parse(localStorage.getItem("escapeItems1")||"{}");return (o.items||[]).some(function(i){return i.id=="uv-light"})}catch(e){return false}}var V=document.getElementById("vUnroll"),bar=V&&V.querySelector(".topbar");if(!bar)return;
+[].forEach.call(V.querySelectorAll(".row"),function(r){var m=r.querySelector(".maj");if(m&&m.textContent.trim()=="History")r.classList.add("uvhist")});
+var st=document.createElement("style");st.textContent="#vUnroll.uvon .sheet .title,#vUnroll.uvon .sheet .sub,#vUnroll.uvon .row:not(.uvhist){opacity:.5;filter:saturate(.5)}#vUnroll.uvon .sheet{box-shadow:inset 0 0 0 9999px rgba(30,0,80,.4)}#vUnroll.uvon .row.uvhist{position:relative;z-index:3;background:linear-gradient(90deg,#a65cff55,#d6b3ffaa,#a65cff55);box-shadow:0 0 18px #a65cff,0 0 36px #7a2cff;border-radius:4px}#vUnroll.uvon .row.uvhist .sig,#vUnroll.uvon .row.uvhist .maj{color:#fff!important;text-shadow:0 0 8px #b57cff,0 0 16px #7a2cff}";document.head.appendChild(st);
+var b=document.createElement("button");b.type="button";b.className="uvb2";b.innerHTML="&#9788; UV light";b.style.cssText="display:none;position:fixed;top:12px;right:12px;margin:0;z-index:31";document.body.appendChild(b);
+b.onclick=function(){var on=!V.classList.contains("uvon");V.classList.toggle("uvon",on);b.classList.toggle("on",on)};
+function vis(){var h=false;try{h=hasUv()}catch(e){}b.style.display=(h&&!V.classList.contains("hidden"))?"":"none";if(!h&&V.classList.contains("uvon")){V.classList.remove("uvon");b.classList.remove("on")}}
+vis();setInterval(vis,700)})();
+})();</script>
+</body></html>

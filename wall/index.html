@@ -1,0 +1,215 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Back Wall</title>
+<meta name="claude:search" content="A close photograph of a green wall hung with framed antique board-game prints, a clock and a lunar calendar above a bookshelf on a cabinet. Hover or tap objects to examine them.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=IM+Fell+English:ital@0;1&family=Inter:wght@400;500&display=swap">
+<style>
+/* Layout: one illustrated wall fills the width; hotspots glow on hover; a tile tray sticks to the bottom. Single dark look by choice. */
+:root {
+  --bg: #0d1311; --panel: #16201c; --ink: #efe6cf; --muted: #a79f88;
+  --brass: #d1a94c; --crimson: #9b2330; --line: #2c3a33;
+  --display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--body); margin: 0;
+  padding-block: 18px 0; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1320px; margin: 0 auto; }
+header { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+h1 { font: 700 28px/1.1 var(--display); letter-spacing: .02em; margin: 0; }
+header p { margin: 0; color: var(--muted); min-width: 0; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+button { font: 500 13px var(--body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+button:hover { border-color: var(--brass); }
+button:focus-visible, .hs:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+#wall { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 4px; background: #000; }
+/* hotspots: the rest of the photo dims and the chosen object gets a brass outline */
+.hs { cursor: pointer; outline: none; }
+.hs .shape { fill: rgba(255, 224, 140, 0); stroke: rgba(209, 169, 76, 0); stroke-width: 4; stroke-linejoin: round; transition: fill .18s, stroke .18s; }
+.hs:hover .shape, .hs:focus-visible .shape { fill: rgba(255, 224, 140, .10); stroke: var(--brass); filter: drop-shadow(0 0 12px rgba(255, 214, 120, .95)); }
+.show .hs .shape { stroke: rgba(209, 169, 76, .9); animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { fill: rgba(255, 224, 140, .16); } }
+#dim { fill: rgba(0, 0, 0, .42); fill-rule: evenodd; pointer-events: none; opacity: 0; transition: opacity .18s; }
+.tile { cursor: pointer; outline: none; transition: transform .25s, opacity .25s; }
+.tile:hover, .tile:focus-visible { filter: drop-shadow(0 0 10px rgba(255, 214, 120, .95)); }
+.tile.gone { opacity: 0; pointer-events: none; }
+#warn { opacity: 0; pointer-events: none; transition: opacity .35s; }
+#warn.on { opacity: 1; }
+#warn text { font-family: "IM Fell English", "Iowan Old Style", Georgia, serif; font-style: italic; font-weight: 400; fill: #f3e6bf; text-anchor: middle; font-size: 42px; letter-spacing: .02em; }
+#tip { position: fixed; z-index: 5; pointer-events: none; background: rgba(13, 19, 17, .94); border: 1px solid var(--brass); color: var(--ink);
+  padding: 5px 10px; border-radius: 4px; font-size: 13px; opacity: 0; transition: opacity .12s; white-space: nowrap; }
+/* tray */
+#tray { display:none !important; position: sticky; bottom: 0; z-index: 4; margin-top: 12px; background: var(--panel); border: 1px solid var(--line); border-bottom: 0; border-radius: 8px 8px 0 0;
+  padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px)); display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+#tray b { font: 700 18px var(--display); letter-spacing: .04em; }
+#slots { display: flex; flex-wrap: wrap; gap: 6px; min-height: 44px; align-items: center; }
+.slot { width: 40px; height: 44px; border-radius: 5px; border: 1px dashed var(--line); }
+.chip { width: 40px; height: 44px; border-radius: 5px; background: linear-gradient(#ecd49a, #d5b26a); box-shadow: 0 3px 0 #8d6a2c; color: #3a230f;
+  font: 700 25px/44px var(--display); text-align: center; animation: pop .3s; }
+@keyframes pop { from { transform: scale(.4); } }
+#count { color: var(--muted); margin-left: auto; }
+/* detail view */
+#detail { position: fixed; inset: 0; z-index: 10; background: rgba(8, 12, 10, .97); display: none; flex-direction: column; gap: 12px; align-items: center;
+  padding-block: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-bottom, 0px)); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); overflow: auto; }
+#detail.on { display: flex; }
+#detail h2 { font: 700 26px var(--display); margin: 0; }
+#dsvg { width: min(100%, 980px); max-height: 66vh; height: auto; border: 1px solid var(--line); background: #000; }
+#sheets { display: none; flex-direction: column; align-items: center; gap: 12px; width: min(100%, 980px); }
+#sheets.on { display: flex; }
+#tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+#tabs button[aria-pressed="true"] { border-color: var(--brass); background: #22302a; color: var(--brass); }
+#sheetimg { display: block; width: auto; max-width: 100%; max-height: 68vh; border: 1px solid var(--line); cursor: zoom-in; }
+#sheetimg.zoom { width: 100%; max-height: none; cursor: zoom-out; }
+#detail p { color: var(--muted); margin: 0; max-width: 60ch; text-align: center; }
+@media (prefers-reduced-motion: reduce) { .show .hs .shape, .chip { animation: none; } .hs .shape, #dim, .tile { transition: none; } }
+#back{position:fixed;top:14px;left:16px;z-index:12;background:none;border:1px solid #c9a45c;color:#c9a45c;padding:5px 12px;font:12px Georgia,serif;border-radius:3px;cursor:pointer}#back:hover{background:#c9a45c22}
+a.roomlink{display:inline-block;border:1px solid var(--brass);color:var(--brass);padding:6px 12px;font-size:13px;border-radius:4px;text-decoration:none}
+</style>
+<div class="wrap">
+  <header>
+    <a class="roomlink" href="../back/index.html">&larr; Back</a>
+  </header>
+  <svg id="wall" viewBox="0 0 2212 1659" role="img" aria-label="Photograph of a green wall with framed game boards, a clock, a lunar calendar and a row of books on a cabinet">
+    <defs><image id="photo" href="wall.jpg" width="2212" height="1659"/></defs>
+    <use href="#photo"/>
+    <path id="dim"/>
+    <g id="spots"></g>
+    <g id="warn" role="status" aria-live="polite"><rect x="412" y="1450" width="1412" height="131" rx="10" fill="rgba(10,6,4,.88)" stroke="#d1a94c" stroke-width="4"/><text x="1118" y="1505">Remember the rules of the room:</text><text x="1118" y="1555">a skull means certain doom. No touching!</text></g>
+    <g id="tiles"></g>
+  </svg>
+  <div id="tray" aria-live="polite"><b>Tiles</b><div id="slots"></div><span id="count"></span><button id="reset" type="button">Reset tiles</button></div>
+</div>
+<div id="tip" role="tooltip"></div>
+<div id="detail" role="dialog" aria-modal="true" aria-labelledby="dtitle">
+  <h2 id="dtitle"></h2><svg id="dsvg"></svg>
+  <div id="sheets"><div id="tabs" role="tablist" aria-label="Reference sheets"></div><img id="sheetimg" alt="" title="Tap to enlarge"></div>
+  <p id="dnote">Your close-up photograph of this item will go here. This view zooms into the room photo for now.</p>
+  <button id="back" type="button">&larr; Back to wall</button>
+</div>
+<script>
+(function () {
+  var NS = "http://www.w3.org/2000/svg";
+  function el(n, a, p) { var e = document.createElementNS(NS, n); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  function circle(cx, cy, r) { var p = []; for (var i = 0; i < 24; i++) { var a = i / 24 * 6.2832; p.push([Math.round(cx + r * Math.cos(a)), Math.round(cy + r * Math.sin(a))]); } return p; }
+  /* outlines drawn on the photo, drawn first to last; later ones sit on top */
+  var SPOTS = [
+    { id: "look-cabinet", label: "", aria: "Cabinet", p: [[333,1440],[1960,1440],[1970,1659],[333,1659]],warn: true },
+    { id: "look-cottage", label: "", aria: "Framed print", p: [[508,45],[888,40],[890,512],[512,517]], img: "cottage.jpg", iw: 1932, ih: 2576 },
+    { id: "look-goose", label: "", aria: "Framed print", p: [[1025,70],[1245,68],[1243,398],[1027,400]], img: "goose.jpg", iw: 1932, ih: 2576 },
+    { id: "look-rail", label: "", aria: "Framed print", p: [[1317,190],[1795,185],[1793,570],[1315,572]], img: "rail.jpg", iw: 2576, ih: 1932 },
+    { id: "look-clock", label: "", aria: "Wall clock", p: [[2115,507],[2112,531],[2103,554],[2088,573],[2068,588],[2046,597],[2022,600],[1998,597],[1975,588],[1956,573],[1941,553],[1932,531],[1929,507],[1932,483],[1941,460],[1956,441],[1976,426],[1998,417],[2022,414],[2046,417],[2069,426],[2088,441],[2103,461],[2112,483]],href: "../clock/index.html" },
+    { id: "look-fruit", label: "", aria: "Framed print", p: [[465,615],[940,620],[940,990],[470,995]],img: "fruit.jpg", iw: 2576, ih: 1932 },
+    { id: "look-lunar", label: "Lunar Chart", aria: "Lunar Chart", p: [[1050,502],[1235,502],[1232,1042],[1052,1042]], href: "lunar.html" },
+    { id: "look-hare", label: "", aria: "The Tortoise & the Hare", p: [[1350,648],[1828,640],[1832,1020],[1352,1025]], img: "hare.jpg", iw: 2576, ih: 1932 },
+    { id: "look-print", label: "Alchemical Tree", aria: "Alchemical Tree", p: [[1890,660],[2112,655],[2125,988],[1895,992]], href: "tree.html" },
+    { id: "look-ref", label: "reference book", aria: "Reference book", p: [[525,1090],[738,1088],[740,1345],[520,1345]],href: "../ref/index.html" },
+    { id: "look-books", label: "", aria: "Books", p: [[790,1140],[1640,1150],[1648,1385],[790,1370]],href: "../shelf/index.html" },
+    { id: "look-cluster", label: "", aria: "Elephant and tic-tac-toe box", p: [[1650,1255],[1700,1240],[1770,1240],[1792,1300],[1860,1340],[1862,1405],[1640,1410],[1638,1340],[1650,1300]],href: "../shelf/index.html#table" }
+  ];
+  var TITLES = { "look-cabinet": "Cabinet", "look-cottage": "Framed print", "look-goose": "Framed print", "look-rail": "Framed print", "look-clock": "Wall clock", "look-fruit": "Framed print", "look-fruit-bird": "Framed print", "look-lunar": "Lunar Chart", "look-hare": "The Tortoise & the Hare", "look-print": "Alchemical Tree", "look-ref": "Reference book" };
+  function bbox(p) { var x = p.map(function (q) { return q[0]; }), y = p.map(function (q) { return q[1]; }); return { x: Math.min.apply(0, x), y: Math.min.apply(0, y), w: Math.max.apply(0, x) - Math.min.apply(0, x), h: Math.max.apply(0, y) - Math.min.apply(0, y) }; }
+  function pts(p) { return p.map(function (q) { return q.join(","); }).join(" "); }
+  function dpath(p) { return "M" + p.map(function (q) { return q.join(" "); }).join("L") + "Z"; }
+  var warn = document.getElementById("warn"), warnT = 0;
+  function showWarn() { warn.classList.add("on"); try { warn.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (e) {} clearTimeout(warnT); warnT = setTimeout(hideWarn, 3500); }
+  function hideWarn() { warn.classList.remove("on"); clearTimeout(warnT); }
+  var spots = document.getElementById("spots"), tip = document.getElementById("tip"), dim = document.getElementById("dim");
+  function dimOn(p) { dim.setAttribute("d", "M0 0H2212V1659H0Z" + dpath(p)); dim.style.opacity = 1; }
+  function dimOff() { dim.style.opacity = 0; }
+  SPOTS.forEach(function (s) {
+    var g = el("g", { "class": "hs", tabindex: 0, role: "button", "aria-label": s.aria || s.label }, spots);
+    el("polygon", { "class": "shape", points: pts(s.p) }, g);
+    g.addEventListener("click", function () { if (s.warn) showWarn(); else if (s.href) { location.href = s.href; } else { hideWarn(); location.hash = s.id; } });
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (s.warn) showWarn(); else if (s.href) { location.href = s.href; } else { hideWarn(); location.hash = s.id; } } });
+    g.addEventListener("mouseenter", function () { dimOn(s.p); });
+    g.addEventListener("focus", function () { dimOn(s.p); });
+    g.addEventListener("blur", dimOff);
+    g.addEventListener("mousemove", function (e) { if (!s.label) { tip.style.opacity = 0; return; } tip.textContent = s.label; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 16) + "px"; tip.style.opacity = 1; });
+    g.addEventListener("mouseleave", function () { tip.style.opacity = 0; dimOff(); });
+  });
+  var TILES = []; /* tiles will be revealed inside the close-ups later */
+  var KEY = "vroom-photo-test-v1", got = [];
+  try { got = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { got = []; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(got)); } catch (e) {} }
+  var tilesG = document.getElementById("tiles"), slots = document.getElementById("slots"), count = document.getElementById("count");
+  TILES.forEach(function (t) {
+    var g = el("g", { "class": "tile" + (got.indexOf(t.id) >= 0 ? " gone" : ""), tabindex: 0, role: "button", "aria-label": "Lettered tile, collect it", "data-id": t.id, transform: "translate(" + t.x + " " + t.y + ") rotate(" + (t.id === "t2" ? -6 : 4) + ")" }, tilesG);
+    el("rect", { x: -29, y: -24, width: 58, height: 58, rx: 7, fill: "#8d6a2c" }, g);
+    el("rect", { x: -29, y: -29, width: 58, height: 58, rx: 7, fill: "#ecd49a", stroke: "#b8923a", "stroke-width": 2 }, g);
+    var tx = el("text", { x: 0, y: 12, "text-anchor": "middle", "font-size": 40, "font-weight": 700, "font-family": "Cormorant Garamond,Georgia,serif", fill: "#3a230f" }, g); tx.textContent = t.letter;
+    function take() { if (got.indexOf(t.id) < 0) { got.push(t.id); save(); g.setAttribute("class", "tile gone"); draw(); } }
+    g.addEventListener("click", take);
+    g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); take(); } });
+  });
+  function draw() {
+    slots.innerHTML = "";
+    got.forEach(function (id) { var t = TILES.filter(function (q) { return q.id === id; })[0]; if (!t) return; var c = document.createElement("div"); c.className = "chip"; c.textContent = t.letter; slots.appendChild(c); });
+    for (var i = got.length; i < TILES.length; i++) { var s = document.createElement("div"); s.className = "slot"; slots.appendChild(s); }
+    count.textContent = got.length ? got.length + " collected" : "No tiles yet";
+  }
+  document.getElementById("reset").addEventListener("click", function () { got = []; save(); draw(); [].forEach.call(document.querySelectorAll(".tile"), function (g) { g.setAttribute("class", "tile"); }); });
+  draw();
+  var hint = document.getElementById("hint"), wall = document.getElementById("wall");
+  if (hint) hint.addEventListener("click", function () { var on = !wall.classList.contains("show"); wall.classList.toggle("show", on); hint.setAttribute("aria-pressed", on); hint.textContent = on ? "Hide the hints" : "Show what I can click"; });
+  var detail = document.getElementById("detail"), dsvg = document.getElementById("dsvg");
+  var SHEETS = [["Mahjong", "sheets/mahjong.jpg"], ["Hearts", "sheets/hearts.jpg"], ["Constellations", "sheets/constellations.jpg"], ["Alchemy", "sheets/alchemy.jpg"], ["Chinese Zodiac", "sheets/zodiac.jpg"]];
+  var sheetsEl = document.getElementById("sheets"), tabs = document.getElementById("tabs"), sheetimg = document.getElementById("sheetimg"), curSheet = 0;
+  function buildTabs() {
+    SHEETS.forEach(function (t, i) {
+      var b = document.createElement("button"); b.type = "button"; b.setAttribute("role", "tab"); b.textContent = t[0];
+      b.addEventListener("click", function () { showSheet(i); }); tabs.appendChild(b);
+    });
+  }
+  function showSheet(i) {
+    curSheet = i; sheetimg.classList.remove("zoom"); sheetimg.src = SHEETS[i][1]; sheetimg.alt = SHEETS[i][0] + " reference sheet";
+    [].forEach.call(tabs.children, function (b, k) { b.setAttribute("aria-pressed", k === i); b.setAttribute("aria-selected", k === i); });
+  }
+  sheetimg.addEventListener("click", function () { sheetimg.classList.toggle("zoom"); });
+  /* the bullfinch: a hot spot on the bird in the print close-up (hover "A Bullfinch"), leading only to a close-up of the bird (hover "A Eurasian Bullfinch, specifically") */
+  var BIRD = [[595,85],[700,70],[790,66],[825,100],[820,140],[808,200],[812,290],[780,370],[700,415],[620,430],[600,480],[540,520],[470,480],[430,440],[330,410],[225,455],[210,445],[300,390],[100,330],[55,310],[55,280],[170,268],[340,232],[480,170],[560,120]];
+  function bird(id) {
+    var off = id === "look-fruit" ? [520, 340] : [0, 0], txt = id === "look-fruit" ? "Bird" : "A Eurasian Bullfinch, specifically", seenB = function () { try { return localStorage.getItem("escapeBirdSeen1") === "1"; } catch (e) { return false; } };
+    var g = el("polygon", { points: BIRD.map(function (q) { return (q[0] + off[0]) + "," + (q[1] + off[1]); }).join(" "), tabindex: 0, role: id === "look-fruit" ? "button" : "img", "aria-label": txt, style: "fill:rgba(255,215,106,0);cursor:" + (id === "look-fruit" ? "pointer" : "default") + ";transition:fill .2s" }, dsvg);
+    function mv(e) { tip.textContent = (id === "look-fruit" && seenB()) ? "Eurasian Bullfinch" : txt; tip.style.zIndex = 99999; tip.style.left = (e.clientX + 14) + "px"; tip.style.top = (e.clientY + 16) + "px"; tip.style.opacity = 1; }
+    g.addEventListener("mouseenter", function (e) { if (id === "look-fruit") g.style.fill = "rgba(255,215,106,.16)"; mv(e); });
+    g.addEventListener("mousemove", mv);
+    g.addEventListener("mouseleave", function () { g.style.fill = "rgba(255,215,106,0)"; tip.style.opacity = 0; });
+    if (id === "look-fruit") { var go = function () { tip.style.opacity = 0; try { localStorage.setItem("escapeBirdSeen1", "1"); } catch (e) {} location.hash = "look-fruit-bird"; }; g.addEventListener("click", go); g.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } }); }
+  }
+  function route() {
+    var id = location.hash.slice(1), s = SPOTS.filter(function (q) { return q.id === id; })[0];
+    if (id === "look-fruit-bird") s = { id: id, p: [[0,0],[860,0],[860,640],[0,640]], img: "fruit_bird.jpg", iw: 860, ih: 640 };
+    if (!s) { detail.classList.remove("on"); return; }
+    var isSheets = !!s.sheets;
+    dsvg.style.display = isSheets ? "none" : ""; sheetsEl.classList.toggle("on", isSheets);
+    document.getElementById("dnote").style.display = isSheets ? "none" : "";
+    if (isSheets) { if (!tabs.children.length) buildTabs(); showSheet(curSheet); }
+    var b = bbox(s.p), m = 24;
+    if (s.img) { dsvg.setAttribute("viewBox", "0 0 " + s.iw + " " + s.ih); dsvg.innerHTML = '<image href="' + s.img + '" width="' + s.iw + '" height="' + s.ih + '"/>'; document.getElementById("dnote").style.display = "none"; if (s.id === "look-fruit" || s.id === "look-fruit-bird") bird(s.id); if (s.id === "look-hare") { try { TileBank.zhl(dsvg, ["596,108 768,108 768,170 596,170"], null, "rabbit"); } catch (e) {} } }
+    else {
+    dsvg.setAttribute("viewBox", (b.x - m) + " " + (b.y - m) + " " + (b.w + 2 * m) + " " + (b.h + 2 * m));
+    dsvg.innerHTML = '<use href="#photo"/>'; }
+    document.getElementById("dtitle").textContent = TITLES[id]; document.getElementById("back").innerHTML = id === "look-fruit-bird" ? "&larr; Back" : "&larr; Back to wall";
+    detail.classList.add("on"); tip.style.opacity = 0; dimOff(); detail.scrollTop = 0;
+  }
+  window.addEventListener("hashchange", route);
+  function goBack() { location.hash = location.hash === "#look-fruit-bird" ? "look-fruit" : ""; }
+  document.getElementById("back").addEventListener("click", goBack);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && location.hash) goBack(); });
+  route();
+})();
+</script>
+<script src="../tilebank.js"></script>
+<script>try{var _w=document.getElementById("wall");TileBank.zicon(_w,1590,725,100);TileBank.zicon(_w,1850,1315,100)}catch(e){}</script>
+<script>try{window.dispatchEvent(new HashChangeEvent("hashchange"))}catch(e){}</script>
+
+<script>/*UVPATCH:b1*/(function(){function U(sel,o){var e=document.querySelector(sel);if(e&&window.TileBank&&TileBank.uv)TileBank.uv(e,o||{})}
+
+(function(){var dsvg=document.getElementById("dsvg");
+function arm(){var id=location.hash.slice(1);if(!dsvg||!/^look-hare$/.test(id))return;var vb=dsvg.viewBox.baseVal;if(!vb||!vb.width)return;
+ var o={};if(id=="look-hare"){o.overlays=[{href:"hare_uv.png",x:0,y:0,w:2576,h:1932}];o.glows=[[682,168,82,5,-1.8],[1326,147,170,5,-1.8]]}o.r=.32;TileBank.uv(dsvg,o)}
+window.addEventListener("hashchange",function(){setTimeout(arm,0)});setTimeout(arm,50)})();
+})();</script>
+</body></html>

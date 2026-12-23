@@ -1,0 +1,234 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fireplace Wall</title>
+<style>
+:root{--bg:#1b1410;--ink:#e9dcc3;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+button{background:none;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;border-radius:3px}
+.view{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+.hidden{display:none}
+a.roomlink{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font-size:12px;border-radius:3px;text-decoration:none}
+a.roomlink:hover{background:#c9a45c22}
+.bar{display:flex;margin-bottom:10px}
+svg.ph{width:100%;height:auto;display:block;margin:0 auto;max-width:min(100%,calc((100vh - 70px)*1.333))}
+svg.tall{max-width:min(100%,calc((100vh - 24px)*.75))}
+.bar{gap:10px;flex-wrap:wrap;align-items:center}
+.lv{display:flex;gap:4px}.lv button.on,#uvBtn.on{background:var(--gold);color:#1b1410}
+#uvBtn{margin-left:auto}#uvBtn.on{box-shadow:0 0 14px #9a5cffcc;background:#b99bff;border-color:#b99bff}
+#chSvg.uv,svg.uv{cursor:crosshair;touch-action:none}.uvb{background:none;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;border-radius:3px;margin-left:auto}.uvb.on{box-shadow:0 0 14px #9a5cffcc;background:#b99bff;border-color:#b99bff;color:#1b1410}
+.uvhot{fill:#fff0;stroke:none;pointer-events:none;cursor:pointer}
+#chSvg.uv .uvhot{pointer-events:all}
+.hot{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0;cursor:pointer;transition:all .2s;stroke-linejoin:round}
+.hot:hover,.hot:focus{fill:#ffd76a26;stroke-width:6;outline:none}
+.arr{cursor:pointer;filter:drop-shadow(0 2px 3px #000c)}
+.arr:hover,.arr:focus{filter:drop-shadow(0 0 8px #f6e3aa) drop-shadow(0 2px 3px #000c);outline:none}
+.al{animation:nl 1.8s ease-in-out infinite}.ar{animation:nr 1.8s ease-in-out infinite}
+@keyframes nl{50%{transform:translateX(-14px)}}@keyframes nr{50%{transform:translateX(14px)}}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d98c"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#8a6a26"/></linearGradient>
+<g id="arrowShape">
+ <rect x="-16" y="-40" width="256" height="80" fill="#fff" fill-opacity="0"/>
+ <g fill="none" stroke="#0d0905" stroke-linecap="round" opacity=".55"><path d="M18,0 H180" stroke-width="8"/><path d="M232,0 Q200,-7 172,-17 Q182,0 172,17 Q200,7 232,0Z" stroke-width="5" stroke-linejoin="round" fill="#0d0905"/></g>
+ <path d="M18,0 H180" stroke="#d9b45e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <path d="M34,-5.5 H166 M34,5.5 H166" stroke="#c9a24b" stroke-width=".9" fill="none" opacity=".85"/>
+ <path d="M232,0 Q200,-7 172,-17 Q182,0 172,17 Q200,7 232,0Z" fill="url(#gold)" stroke="#3a2a0c" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M226,0 Q200,-3 182,-9" stroke="#fff1c4" stroke-width=".8" fill="none" opacity=".6"/>
+ <g transform="translate(6 0) scale(1.05)"><path d="M0,-13 Q2,-2 13,0 Q2,2 0,13 Q-2,2 -13,0 Q-2,-2 0,-13Z" fill="#f6e3aa" stroke="#0d0905" stroke-width=".8" stroke-opacity=".6"/></g>
+</g>
+</defs></svg>
+<div class="view" id="vBase">
+ <div class="bar"><a class="roomlink" href="../index.html#room">&larr; Back to the room</a></div>
+
+ <svg class="ph tall" viewBox="0 0 1659 2212"><image id="baseImg" href="base.jpg" width="1659" height="2212"/>
+  <polygon class="hot" id="h_mantle" tabindex="0" role="button" aria-label="Look at the star chart and mantle" points="0,0 1659,0 1659,1190 0,1190"/>
+  <polygon class="hot" id="h_stoke" tabindex="0" role="button" aria-label="Stoke the fire" points="1185,1500 1515,1500 1515,2090 1185,2090"/>
+<a href="../p1n/index.html"><g class="arr al" tabindex="0" role="link" aria-label="Turn left towards the first painting"><g transform="translate(430,1250) scale(-1.4,1.4)"><use href="#arrowShape"/></g></g></a>
+<a href="../fc/index.html"><g class="arr ar" tabindex="0" role="link" aria-label="Turn right towards the oval painting"><g transform="translate(1330,1250) scale(1.4,1.4)"><use href="#arrowShape"/></g></g></a>
+ </svg>
+</div>
+<div class="view hidden" id="vPortrait"><div class="bar"><button class="back" data-to="mantle">&larr; Back to the wall</button></div>
+ <svg class="ph" viewBox="0 0 2576 1932" style="max-width:min(100%,1000px)"><image href="portrait.jpg" width="2576" height="1932"/>
+  <polygon class="hot" id="h_pic" tabindex="0" role="img" aria-label="portrait" points="340,1630 350,1050 400,850 525,710 745,630 980,646 1085,722 1120,885 1135,1165 1150,1550 1110,1654" style="cursor:default"/>
+  <polygon class="hot" id="h_pside" tabindex="0" role="button" aria-label="Inspect the portrait from the side" points="1212,700 1305,760 1318,1250 1298,1640 1235,1655 1218,1000"/></svg></div>
+<div class="view hidden" id="vPortraitSide"><div class="bar"><button class="back" data-to="portrait">&larr; Back</button></div>
+ <svg class="ph tall" viewBox="0 0 1659 2212"><image href="portrait_side.jpg" width="1659" height="2212"/>
+  <polygon class="hot" id="h_ptile" tabindex="0" role="button" aria-label="Scrabble tile" points="518,1550 550,1500 650,1490 702,1545 705,1565 590,1618 540,1590"/></svg></div>
+<div class="view hidden" id="vCandR"><div class="bar"><button class="back" data-to="mantle">&larr; Back to the wall</button></div>
+ <svg class="ph" viewBox="0 0 2576 1932" style="max-width:min(100%,1000px)"><image id="candRImg" href="candR.jpg" width="2576" height="1932"/>
+  <polygon class="hot" id="h_cportrait" tabindex="0" role="button" aria-label="Look at the portrait of the woman" points="80,600 280,380 352,336 460,480 560,700 540,1000 448,1520 340,1720 0,1540 0,1000"/>
+  <polygon class="hot" id="h_ctR" tabindex="0" role="button" aria-label="Scrabble tile" points="2022,1334 2136,1366 2126,1486 2008,1456"/></svg></div>
+<div class="view hidden" id="vCandL"><div class="bar"><button class="back" data-to="mantle">&larr; Back to the wall</button></div>
+ <svg class="ph" viewBox="0 0 2576 1932" style="max-width:min(100%,1000px)"><image id="candLImg" href="candL.jpg" width="2576" height="1932"/>
+  <polygon class="hot" id="h_ctL" tabindex="0" role="button" aria-label="Scrabble tile" points="1110,1496 1244,1491 1246,1580 1108,1582"/></svg></div>
+<div class="view hidden" id="vFire"><div class="bar"><button class="back" data-to="base">&larr; Back to the wall</button></div>
+ <svg class="ph" viewBox="0 0 1500 2000"><image href="fire1.jpg" width="1500" height="2000"/>
+  <polygon class="hot" id="h_f1" tabindex="0" role="button" aria-label="Look at the fire" points="640,905 760,872 900,900 1040,990 1085,1075 960,1090 940,1250 950,1360 880,1470 740,1440 570,1350 480,1200 500,1040 590,1010"/></svg></div>
+<div class="view hidden" id="vFire2"><div class="bar"><button class="back" data-to="base">&larr; Back</button></div>
+ <svg class="ph" viewBox="0 0 1659 2212"><image href="fire2.jpg" width="1659" height="2212"/>
+  <polygon class="hot" id="h_f2" tabindex="0" role="button" aria-label="Look closer at the fire" points="360,960 560,990 690,880 840,880 1040,1030 1200,1140 1180,1390 1000,1450 900,1330 860,1500 740,1600 600,1500 560,1350 440,1270 380,1090"/></svg></div>
+<div class="view hidden" id="vFireE"><div class="bar"><button class="back" data-to="base">&larr; Back</button></div>
+ <svg class="ph" viewBox="0 0 2576 1932" style="max-width:min(100%,1000px)"><image href="fire_empty.jpg" width="2576" height="1932"/>
+  <polygon class="hot" id="h_fireE" tabindex="0" role="button" aria-label="The fire" points="0,0 2576,0 2576,1932 0,1932"/></svg></div>
+<div class="view hidden" id="vFire3"><div class="bar"><button class="back" data-to="fire2">&larr; Back</button></div>
+ <svg class="ph" viewBox="0 0 1500 2000"><image href="fire3.jpg" width="1500" height="2000"/>
+  <polygon class="hot" id="h_letter" tabindex="0" role="button" aria-label="Read the letter in the fire" points="595,835 650,760 740,700 800,640 880,625 960,690 1050,760 1150,885 1160,990 1100,1100 1030,1175 900,1180 810,1110 690,1010"/></svg></div>
+<div class="view hidden" id="vLetter"><div class="bar"><button class="back" data-to="fire3">&larr; Back</button></div>
+ <svg class="ph" viewBox="0 0 1659 2212" style="max-width:min(100%,calc((100vh - 70px)*0.750))"><image href="letter.jpg" width="1659" height="2212"/></svg></div>
+<div class="view hidden" id="vNoteC"><div class="bar"><button class="back" data-to="mantle">&larr; Back to the wall</button></div>
+ <svg class="ph" viewBox="0 0 2576 1932"><image id="candImg" href="cand_note.jpg" width="2576" height="1932"/>
+  <polygon class="hot" id="h_noteC" tabindex="0" role="button" aria-label="Read the note" points="772,220 2100,180 2048,768 812,780"/>
+  <polygon class="hot" id="h_ntile" tabindex="0" role="button" aria-label="A Scrabble tile on the floor" points="1205,1682 1335,1680 1337,1822 1195,1818"/></svg></div>
+<div class="view hidden" id="vNote"><div class="bar"><button class="back" data-to="noteC">&larr; Back</button></div>
+ <svg class="ph" viewBox="0 0 2000 1500"><image href="note.jpg" width="2000" height="1500"/></svg></div>
+<div class="view hidden" id="vChart"><div class="bar"><button class="back" data-to="chartfull">&larr; Back</button>
+ <button id="uvBtn" aria-pressed="false" title="UV light">&#9788; UV light</button></div>
+ <svg class="ph" id="chSvg" viewBox="0 0 2000 1500">
+  <defs>
+   <radialGradient id="tgW"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+   <radialGradient id="tgB"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient>
+   <radialGradient id="tgV"><stop offset="0" stop-color="#9a5cff" stop-opacity=".30"/><stop offset=".6" stop-color="#7a3cff" stop-opacity=".16"/><stop offset="1" stop-color="#7a3cff" stop-opacity="0"/></radialGradient>
+   <mask id="mShow" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="1500"><rect width="2000" height="1500" fill="#000"/><circle class="tc" r="350" fill="url(#tgW)"/></mask>
+   <mask id="mDark" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="1500"><rect width="2000" height="1500" fill="#fff"/><circle class="tc" r="350" fill="url(#tgB)"/></mask>
+  </defs>
+  <image id="chImg" href="c1.jpg" width="2000" height="1500"/>
+  <g id="uvLayer" class="hidden">
+   <rect width="2000" height="1500" fill="#07001f" opacity=".72" mask="url(#mDark)"/>
+   <circle class="tc" r="350" fill="url(#tgV)"/>
+   <g id="sex" mask="url(#mShow)"></g>
+  </g>
+  <polygon id="uvHot" class="uvhot" tabindex="-1" role="button" aria-label="Look closer at Sextans" points="945,700 1050,700 1092,775 1088,818 1035,818 948,768"/>
+ </svg></div>
+<div class="view hidden" id="vSex"><div class="bar"><button class="back" data-to="chart">&larr; Back to the chart</button></div>
+ <svg class="ph" viewBox="0 0 2000 1500">
+  <image id="sexImg" href="c2.jpg" width="2000" height="1500"/>
+  <rect width="2000" height="1500" fill="#07001f" opacity=".7"/>
+  <rect width="2000" height="1500" fill="#7a3cff" opacity=".12"/>
+  <g id="sexBig"></g>
+  <g id="sexName"><text x="930" y="632" text-anchor="middle" textLength="300" lengthAdjust="spacingAndGlyphs" font-family="Georgia,serif" font-weight="700" font-size="50" fill="#b98cff" stroke="#b98cff" stroke-width="14" stroke-opacity=".35" stroke-linejoin="round">SEXTANS</text>
+  <text x="930" y="632" text-anchor="middle" textLength="300" lengthAdjust="spacingAndGlyphs" font-family="Georgia,serif" font-weight="700" font-size="50" fill="#f6efff">SEXTANS</text></g>
+ </svg></div>
+<div class="view hidden" id="vMantle"><div class="bar"><button class="back" data-to="base">&larr; Back to the wall</button><button class="uvb" aria-pressed="false" title="UV light">&#9788; UV light</button></div>
+ <svg class="ph" id="svMantle" viewBox="0 0 2576 1932"><image id="mantleImg" href="mantle.jpg" width="2576" height="1932"/>
+  <polygon class="hot" id="h_chart" tabindex="0" role="button" aria-label="Look at the star chart" points="588,215 2020,210 2102,1409 503,1409"/>
+  <polygon class="hot" id="h_candL" tabindex="0" role="button" aria-label="Look at the candles on the left" points="0,1467 513,1467 513,1852 0,1852"/>
+  <polygon class="hot" id="h_note" tabindex="0" role="button" aria-label="Look at the candles and the note" points="1164,1450 1454,1450 1454,1578 1255,1665 1252,1834 1048,1834 1048,1607 1164,1578"/>
+  <polygon class="hot" id="h_frame" tabindex="0" role="button" aria-label="Look at the framed portrait" points="1922,1531 2131,1531 2131,1863 1922,1863"/>
+  <polygon class="hot" id="h_candR" tabindex="0" role="button" aria-label="Look at the candles on the right" points="2189,1462 2576,1462 2576,1875 2189,1875"/></svg></div>
+<div class="view hidden" id="vChartFull"><div class="bar"><button class="back" data-to="mantle">&larr; Back</button><button class="uvb" aria-pressed="false" title="UV light">&#9788; UV light</button></div>
+ <svg class="ph" id="svChartFull" viewBox="0 0 2576 1932"><image href="chartfull.jpg" width="2576" height="1932"/>
+  <polygon class="hot" id="h_rect" tabindex="0" role="button" aria-label="Look at the star chart" points="320,413 2242,413 2242,1112 320,1112"/>
+  <polygon class="hot" id="h_north" tabindex="0" role="button" aria-label="Look at the northern polar stars" points="591,1190 880,1250 880,1700 591,1765 303,1700 303,1250"/>
+  <polygon class="hot" id="h_south" tabindex="0" role="button" aria-label="Look at the southern polar stars" points="1971,1215 2260,1280 2260,1720 1971,1790 1683,1720 1683,1280"/></svg></div>
+<div class="view hidden" id="vNorth"><div class="bar"><button class="back" data-to="chartfull">&larr; Back</button><button class="uvb" aria-pressed="false" title="UV light">&#9788; UV light</button></div>
+ <svg class="ph tall" id="svNorth" viewBox="0 0 1932 2576" style="max-width:min(100%,calc((100vh - 70px)*0.75))"><image href="north.jpg" width="1932" height="2576"/></svg></div>
+<div class="view hidden" id="vSouth"><div class="bar"><button class="back" data-to="chartfull">&larr; Back</button><button class="uvb" aria-pressed="false" title="UV light">&#9788; UV light</button></div>
+ <svg class="ph tall" id="svSouth" viewBox="0 0 1932 2576" style="max-width:min(100%,calc((100vh - 70px)*0.75))"><image href="south.jpg" width="1932" height="2576"/></svg></div>
+<div id="tip" style="position:fixed;z-index:5;pointer-events:none;background:#1b1410ee;border:1px solid #c9a45c;color:#e9dcc3;padding:4px 10px;border-radius:3px;font:13px Georgia,serif;opacity:0;transition:opacity .12s;white-space:nowrap"></div>
+<script src="../tilebank.js"></script>
+<script>try{TileBank.zicon(document.querySelector("#vBase svg"),830,1520,110)}catch(e){}</script>
+<script>
+var VIEWS={base:"vBase",portrait:"vPortrait",portraitside:"vPortraitSide",fire:"vFire",fire2:"vFire2",fire3:"vFire3",fireE:"vFireE",letter:"vLetter",note:"vNote",noteC:"vNoteC",chart:"vChart",sextans:"vSex",candR:"vCandR",candL:"vCandL",mantle:"vMantle",chartfull:"vChartFull",north:"vNorth",south:"vSouth"};
+function show(v){if(v=="letter")try{TileBank.setFlag("sawFireLetter",true)}catch(e){}for(var k in VIEWS)document.getElementById(VIEWS[k]).classList.toggle("hidden",k!=v);window.scrollTo(0,0);try{history.replaceState(null,"","#"+(v=="base"?"":v))}catch(e){}}
+function stoke(){if(TileBank.hasItem("fire-letter"))show("fireE");else show("fire2")}
+function wireStoke(){var e=document.getElementById("h_stoke");function go(){stoke()}try{var tp=document.getElementById("tip");function seen(){try{return TileBank.flag("sawFireLetter")||TileBank.hasItem("fire-letter")}catch(_){return false}}e.addEventListener("mousemove",function(ev){if(seen()){tp.style.opacity=0;return}tp.textContent="Stoke fire?";tp.style.left=(ev.clientX+12)+"px";tp.style.top=(ev.clientY+14)+"px";tp.style.opacity=1});e.addEventListener("mouseleave",function(){tp.style.opacity=0});e.addEventListener("focus",function(){if(seen())return;var r=e.getBoundingClientRect();tp.textContent="Stoke fire?";tp.style.left=(r.left+r.width/2-50)+"px";tp.style.top=(r.top-32)+"px";tp.style.opacity=1});e.addEventListener("blur",function(){tp.style.opacity=0})}catch(_){}e.addEventListener("click",go);e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();go()}})}
+function wireTo(id,v){var e=document.getElementById(id);e.addEventListener("click",function(){show(v)});e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();show(v)}})}
+wireStoke();wireTo("h_f1","fire2");wireTo("h_f2","fire3");wireTo("h_letter","letter");document.getElementById("h_letter").addEventListener("click",function(){setTimeout(function(){TileBank.offerItem("fire-letter","Letter to daughter","the letter","")},150)});
+[].forEach.call(document.querySelectorAll(".back"),function(b){b.onclick=function(){show(b.getAttribute("data-to")||"base")}});
+
+var LV=[{img:"c1.jpg",k:.6},{img:"c2.jpg",k:1},{img:"c3.jpg",k:2.4}],SEX={"1": {"a": [1025, 734], "b": [978, 733], "d": [977, 747], "g": [1057, 789]}, "2": {"a": [943, 687], "b": [857, 678], "d": [855, 704], "g": [1008, 779]}, "3": {"a": [847, 637], "b": [633, 638], "d": [627, 698], "g": [990, 867]}},LINES=[["g","a"],["a","b"],["b","d"]];
+var chSvg=document.getElementById("chSvg"),chImg=document.getElementById("chImg"),uvLayer=document.getElementById("uvLayer"),sexG=document.getElementById("sex"),uvBtn=document.getElementById("uvBtn"),uvOn=false,curLv=1,NS="http://www.w3.org/2000/svg";
+function el(n,at){var e=document.createElementNS(NS,n);for(var k in at)e.setAttribute(k,at[k]);return e}
+function setLv(i){curLv=i;var L=LV[i],P=SEX[i+1],k=Math.max(.7,Math.min(1.6,Math.pow(L.k,.5)));chImg.setAttribute("href",L.img);if(L.tf){chImg.setAttribute("width",2576);chImg.setAttribute("height",1932);chImg.setAttribute("transform",L.tf)}sexG.textContent="";
+ LINES.forEach(function(l){var a=P[l[0]],b=P[l[1]];[[18*k,.22],[7*k,.5],[3*k,1]].forEach(function(w,j){sexG.appendChild(el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:j==2?"#f4eaff":"#b98cff","stroke-opacity":w[1],"stroke-width":w[0],"stroke-linecap":"round"}))})});
+ for(var n in P){var p=P[n];sexG.appendChild(el("circle",{cx:p[0],cy:p[1],r:26*k,fill:"#b98cff","fill-opacity":.2}));sexG.appendChild(el("circle",{cx:p[0],cy:p[1],r:13*k,fill:"#d9c2ff","fill-opacity":.55}));sexG.appendChild(el("circle",{cx:p[0],cy:p[1],r:6.5*k,fill:"#fff"}))}
+ var xs=[],ys=[];for(var q in P){xs.push(P[q][0]);ys.push(P[q][1])}
+ var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys),cx=(x0+x1)/2,ty=y0-34*k,fs=34*k,tw=UVN.length*(UVN.length>8?19:30)*k;
+ var t=el("text",{x:cx,y:ty,"text-anchor":"middle",textLength:tw,lengthAdjust:"spacingAndGlyphs","font-family":"Georgia,serif","font-weight":700,"font-size":fs,fill:"#d9c2ff",stroke:"#b98cff","stroke-width":8*k,"stroke-opacity":.35,"stroke-linejoin":"round","paint-order":"stroke"});t.textContent=UVN.toUpperCase();sexG.appendChild(t);
+ var m=26*k,L=Math.min(x0-m,cx-tw/2-m*.4),R=Math.max(x1+m,cx+tw/2+m*.4),T=ty-fs-m*.3,B=y1+m;
+ var uhp=document.getElementById("uvHot");if(uhp){uhp.setAttribute("points",[L,T,R,T,R,B,L,B].join(","));uhp.setAttribute("aria-label","Look closer at "+UVN)}
+ [].forEach.call(document.querySelectorAll(".lv button"),function(b){b.classList.toggle("on",+b.getAttribute("data-lv")==i)})}
+function drawSex(g,P,k){g.textContent="";LINES.forEach(function(l){var a=P[l[0]],b=P[l[1]];[[18*k,.22],[7*k,.5],[3*k,1]].forEach(function(w,j){g.appendChild(el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:j==2?"#f4eaff":"#b98cff","stroke-opacity":w[1],"stroke-width":w[0],"stroke-linecap":"round"}))})});
+ for(var n in P){var p=P[n];g.appendChild(el("circle",{cx:p[0],cy:p[1],r:26*k,fill:"#b98cff","fill-opacity":.2}));g.appendChild(el("circle",{cx:p[0],cy:p[1],r:13*k,fill:"#d9c2ff","fill-opacity":.55}));g.appendChild(el("circle",{cx:p[0],cy:p[1],r:6.5*k,fill:"#fff"}))}}
+/* the one constellation that glows under the UV torch this game (Sextans, or one of four others); positions below are in the full chart photo's coordinates */
+var UVN="Sextans";try{UVN=TileBank.uvConst()||"Sextans"}catch(e){}
+var CC={"Lacerta":{"p":{"a":[459,449],"b":[445,465],"c":[453,484],"d":[505,471]},"l":[["a","b"],["b","c"],["b","d"]]},"Leo Minor":{"p":{"a":[1335,510],"b":[1403,520],"c":[1394,530],"d":[1392,561],"e":[1414,569]},"l":[["a","b"],["b","c"],["c","d"],["d","e"],["e","b"]]},"Corona Borealis":{"p":{"a":[956,610],"b":[960,622],"c":[971,630],"d":[978,628],"e":[986,625],"f":[994,612],"g":[988,595]},"l":[["a","b"],["b","c"],["c","d"],["d","e"],["e","f"],["f","g"]]},"Corona Australis":{"p":{"a":[711,979],"b":[707,984],"c":[706,995],"d":[708,1000],"e":[717,1005],"f":[723,1009],"g":[730,1012],"h":[742,1014],"i":[753,1010]},"l":[["a","b"],["b","c"],["c","d"],["d","e"],["e","f"],["f","g"],["g","h"],["h","i"]]}},HM=[0.7021611691202623,-0.06316108963246805,411.772381082254,-0.005277011272089987,0.6384586463717753,96.10974994404297,4.233741401240163e-06,-5.269420342258758e-05,1],HB=[0.4957155452990046,0.05065374206929764,118.78010934965344,-0.015790531246264644,0.5329349303298151,-74.78715371943088,6.586229640174044e-06,4.53575489325019e-05,1];
+function warp(H,p){var w=H[6]*p[0]+H[7]*p[1]+1;return[Math.round((H[0]*p[0]+H[1]*p[1]+H[2])/w*10)/10,Math.round((H[3]*p[0]+H[4]*p[1]+H[5])/w*10)/10]}
+if(UVN!="Sextans"&&CC[UVN]){var C=CC[UVN],xs0=[],ys0=[],q0;for(q0 in C.p){xs0.push(C.p[q0][0]);ys0.push(C.p[q0][1])}
+ var ccx=(Math.min.apply(null,xs0)+Math.max.apply(null,xs0))/2,ccy=(Math.min.apply(null,ys0)+Math.max.apply(null,ys0))/2,MS=[1.3,2.2,3.6],KK=[.6,1,2.4];
+ LINES=C.l;
+ LV=MS.map(function(m,i){var w=2000/m,h=1500/m,ox=Math.max(0,Math.min(2576-w,ccx-w/2)),oy=Math.max(0,Math.min(1932-h,ccy-h/2));return{img:"chartfull.jpg",k:KK[i],m:m,ox:ox,oy:oy,tf:"scale("+m+") translate("+(-ox)+" "+(-oy)+")"}});
+ SEX={};MS.forEach(function(m,i){var L=LV[i],P={};for(var q in C.p)P[q]=[Math.round((C.p[q][0]-L.ox)*m),Math.round((C.p[q][1]-L.oy)*m)];SEX[i+1]=P});
+ var SM={},SB={};for(var q1 in C.p){SM[q1]=warp(HM,C.p[q1]);SB[q1]=warp(HB,C.p[q1])}
+ window.__SXAN={mantle:SM,chartfull:C.p,base:SB};
+ var vi=document.getElementById("sexImg");if(vi){vi.setAttribute("href","chartfull.jpg");vi.setAttribute("width",2576);vi.setAttribute("height",1932);vi.setAttribute("transform",LV[1].tf)}
+ var P2=SEX[2],px=[],py=[];for(var q2 in P2){px.push(P2[q2][0]);py.push(P2[q2][1])}
+ var nx=(Math.min.apply(null,px)+Math.max.apply(null,px))/2,ny=Math.min.apply(null,py)-50,nw=UVN.length>8?UVN.length*20:Math.round(300*UVN.length/7);
+ [].forEach.call(document.querySelectorAll("#sexName text"),function(t){t.setAttribute("x",nx);t.setAttribute("y",ny);t.setAttribute("textLength",nw);t.textContent=UVN.toUpperCase()})}
+drawSex(document.getElementById("sexBig"),SEX[2],1.5);
+var uh=document.getElementById("uvHot");uh.addEventListener("click",function(){if(uvOn){foundStars();show("sextans")}});
+function foundStars(){try{if(TileBank.hasItem("uv-light")&&!TileBank.flag("uvStars"))TileBank.setFlag("uvStars",true)}catch(e){}}
+function torch(x,y){if(uvOn){var P=SEX[curLv+1],cx=0,cy=0,k=0;for(var q in P){cx+=P[q][0];cy+=P[q][1];k++}if(Math.hypot(x-cx/k,y-cy/k)<230)foundStars()}[].forEach.call(chSvg.querySelectorAll(".tc"),function(c){c.setAttribute("cx",x);c.setAttribute("cy",y)})}
+function toSvg(e){var pt=chSvg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var m=chSvg.getScreenCTM();return m?pt.matrixTransform(m.inverse()):{x:1000,y:750}}
+function setUv(on){uvOn=on;uvLayer.classList.toggle("hidden",!on);chSvg.classList.toggle("uv",on);uvBtn.classList.toggle("on",on);uvBtn.setAttribute("aria-pressed",on?"true":"false");if(on)torch(-2000,-2000)}
+uvBtn.addEventListener("click",function(e){setUv(!uvOn);if(uvOn&&e.clientX&&e.pointerType!=="touch"){var p=toSvg(e);torch(p.x,p.y)}});
+["pointermove","pointerdown"].forEach(function(t){chSvg.addEventListener(t,function(e){if(!uvOn)return;var p=toSvg(e);torch(p.x,p.y)})});
+[].forEach.call(document.querySelectorAll(".lv button"),function(b){b.addEventListener("click",function(){setLv(+b.getAttribute("data-lv"))})});
+setLv(0);
+wireTo("h_mantle","mantle");wireTo("h_chart","chartfull");wireTo("h_rect","chart");wireTo("h_north","north");wireTo("h_south","south");
+var hn=document.getElementById("h_note");hn.addEventListener("click",function(){show("noteC")});hn.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();show("noteC")}});;
+
+/* framed portrait. The caption over the close-up depends on whether the "who are you?" clue is solved.
+   Facilitator links: open this page with #who-solved on the end to mark it solved, #who-reset to undo. */
+(function(){
+function applyHash(){var hv=location.hash.slice(1);
+if(hv=="who-solved"||hv=="who-reset"){TileBank.setFlag("whoAreYou",hv=="who-solved");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}show("base")}}
+applyHash();window.addEventListener("hashchange",applyHash);
+var tip=document.getElementById("tip");
+function name(){return TileBank.flag("whoAreYou")?"Anna Cabot Lowell Quincy":"unknown woman"}
+function tipOn(id,text){var e=document.getElementById(id);
+ e.addEventListener("mousemove",function(ev){tip.textContent=typeof text=="function"?text():text;tip.style.left=(ev.clientX+12)+"px";tip.style.top=(ev.clientY+14)+"px";tip.style.opacity=1});
+ e.addEventListener("mouseleave",function(){tip.style.opacity=0});
+ e.addEventListener("focus",function(){var r=e.getBoundingClientRect();tip.textContent=typeof text=="function"?text():text;tip.style.left=(r.left+r.width/2-50)+"px";tip.style.top=(r.top-32)+"px";tip.style.opacity=1});
+ e.addEventListener("blur",function(){tip.style.opacity=0})}
+function act(id,fn){var e=document.getElementById(id);e.addEventListener("click",function(){tip.style.opacity=0;fn()});e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();tip.style.opacity=0;fn()}})}
+tipOn("h_pic",name);tipOn("h_frame",name);tipOn("h_cportrait",name);tipOn("h_pside","inspect portrait?");
+act("h_frame",function(){show("portrait")});
+act("h_pside",function(){TileBank.ask({title:"The portrait",text:"Inspect portrait?",yes:"Inspect",no:"Not now"},function(){show("portraitside")})});
+act("h_cportrait",function(){show("portrait")});act("h_candL",function(){show("candL")});act("h_candR",function(){show("candR")});
+function refreshCand(){var got=false;try{got=TileBank.has("note-tile")}catch(e){}var i=document.getElementById("candImg");if(i)i.setAttribute("href",got?"cand_note2.jpg":"cand_note.jpg");var t=document.getElementById("h_ntile");if(t)t.style.display=got?"none":"";var n=document.getElementById("h_noteC");if(n)n.setAttribute("points",got?"840,228 2140,180 2068,760 880,760":"772,220 2100,180 2048,768 812,780")}
+function refreshCT(){var tb=window.TileBank;[["L","candle-tile-l","candL"],["R","candle-tile-r","candR"]].forEach(function(c){var got=false;try{got=tb.has(c[1])}catch(e){}var im=document.getElementById(c[2]+"Img"),h=document.getElementById("h_ct"+c[0]);if(im)im.setAttribute("href",got?c[2]+"_e.jpg":c[2]+".jpg");if(c[0]=="L"){var mi=document.getElementById("mantleImg");if(mi)mi.setAttribute("href",got?"mantle_e.jpg":"mantle.jpg");var bi=document.getElementById("baseImg");if(bi)bi.setAttribute("href",got?"base_e.jpg":"base.jpg")}if(h)h.style.display=got?"none":""})}
+refreshCand();refreshCT();try{TileBank.onChange(function(){refreshCand();refreshCT()})}catch(e){}setInterval(function(){refreshCand();refreshCT()},500);
+act("h_noteC",function(){show("note")});act("h_ntile",function(){var id="note-tile";TileBank.offer(id,TileBank.randLetter(id))});act("h_ctR",function(){var id="candle-tile-r";TileBank.offer(id,TileBank.randLetter(id))});act("h_ctL",function(){var id="candle-tile-l";TileBank.offer(id,TileBank.randLetter(id))});
+act("h_ptile",function(){var id="portrait-tile";TileBank.offer(id,TileBank.randLetter(id))});
+tipOn("h_fireE","You found letter to daughter here");
+})();
+var hh=location.hash.slice(1);if(VIEWS[hh])show(hh);
+</script><script>(function(){function g(){var b=document.getElementById("uvBtn");if(!b)return;var has=false;try{has=!!(window.TileBank&&TileBank.hasItem("uv-light"))}catch(e){}b.style.display=has?"":"none";if(!has&&typeof setUv==="function")try{setUv(false)}catch(e){}}g();window.addEventListener("pageshow",g);window.addEventListener("storage",g);document.addEventListener("visibilitychange",g)})();</script>
+<script>(function(){
+var SXA=window.__SXAN||{mantle:{a:[1406,596],b:[1385,597],d:[1385,603],g:[1421,621]},chartfull:{a:[1416,763],b:[1387,763],d:[1387,773],g:[1437,798]},base:{a:[823,296],b:[810,297],d:[810,302],g:[833,313]}};
+var DEF=[["svMantle",2576,1932,"mantle",.42],["svChartFull",2576,1932,"chartfull",.5],["svNorth",1932,2576,null,0],["svSouth",1932,2576,null,0],["__base",1659,2212,"base",.5]],LAY=[],NS2="http://www.w3.org/2000/svg",on=false;
+function chk(d,p){if(!d[3])return;var P=SXA[d[3]],c=[0,0],k=0;for(var q in P){c[0]+=P[q][0];c[1]+=P[q][1];k++}if(Math.hypot(p.x-c[0]/k,p.y-c[1]/k)<d[1]*.08)foundStars()}
+DEF.forEach(function(d,n){var svg=d[0]=="__base"?document.querySelector("#vBase svg.ph"):document.getElementById(d[0]);if(!svg)return;
+ var w=d[1],h=d[2],r=Math.round(w*.17),df=el("defs",{});
+ df.innerHTML='<radialGradient id="uW'+n+'"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient><radialGradient id="uB'+n+'"><stop offset="0" stop-color="#000"/><stop offset=".55" stop-color="#000"/><stop offset="1" stop-color="#fff"/></radialGradient><radialGradient id="uV'+n+'"><stop offset="0" stop-color="#9a5cff" stop-opacity=".30"/><stop offset=".6" stop-color="#7a3cff" stop-opacity=".16"/><stop offset="1" stop-color="#7a3cff" stop-opacity="0"/></radialGradient><mask id="uMs'+n+'" maskUnits="userSpaceOnUse" x="0" y="0" width="'+w+'" height="'+h+'"><rect width="'+w+'" height="'+h+'" fill="#000"/><circle class="tcx'+n+'" r="'+r+'" fill="url(#uW'+n+')"/></mask><mask id="uMd'+n+'" maskUnits="userSpaceOnUse" x="0" y="0" width="'+w+'" height="'+h+'"><rect width="'+w+'" height="'+h+'" fill="#fff"/><circle class="tcx'+n+'" r="'+r+'" fill="url(#uB'+n+')"/></mask>';
+ svg.insertBefore(df,svg.firstChild);
+ var g=el("g",{"class":"uvl hidden","pointer-events":"none"});
+ g.appendChild(el("rect",{width:w,height:h,fill:"#07001f",opacity:".72",mask:"url(#uMd"+n+")"}));
+ g.appendChild(el("circle",{"class":"tcx"+n,r:r,fill:"url(#uV"+n+")"}));
+ if(d[3]){var sg=el("g",{mask:"url(#uMs"+n+")"});g.appendChild(sg);drawSex(sg,SXA[d[3]],d[4])}   /* the constellation only: no name on the distant photos */
+ svg.appendChild(g);
+ function tor(e){if(!on)return;var pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;var m=svg.getScreenCTM();if(!m)return;var p=pt.matrixTransform(m.inverse());chk(d,p);[].forEach.call(svg.querySelectorAll(".tcx"+n),function(c){c.setAttribute("cx",p.x);c.setAttribute("cy",p.y)})}
+ svg.addEventListener("pointermove",tor);svg.addEventListener("pointerdown",tor);
+ var bar=svg.closest(".view").querySelector(".bar");
+ if(!bar.querySelector(".uvb")){var b=document.createElement("button");b.className="uvb";b.title="UV light";b.setAttribute("aria-pressed","false");b.innerHTML="&#9788; UV light";bar.appendChild(b)}
+ LAY.push({svg:svg,g:g,n:n})});
+function apply(v){on=v;LAY.forEach(function(L){L.g.classList.toggle("hidden",!v);L.svg.classList.toggle("uv",v);[].forEach.call(L.g.parentNode.querySelectorAll(".tcx"+L.n),function(c){c.setAttribute("cx",-2000);c.setAttribute("cy",-2000)})});
+ [].forEach.call(document.querySelectorAll(".uvb"),function(b){b.classList.toggle("on",v);b.setAttribute("aria-pressed",v?"true":"false")});if(typeof setUv==="function")setUv(v)}
+[].forEach.call(document.querySelectorAll(".uvb"),function(b){b.addEventListener("click",function(){apply(!on)})});
+var ub=document.getElementById("uvBtn");if(ub)ub.addEventListener("click",function(){apply(uvOn)});
+function vis(){var has=false;try{has=!!(window.TileBank&&TileBank.hasItem("uv-light"))}catch(e){}[].forEach.call(document.querySelectorAll(".uvb"),function(b){b.style.display=has?"":"none"});if(!has&&on)apply(false)}
+vis();setInterval(vis,800);window.addEventListener("pageshow",vis);
+})();try{TileBank.zhl(document.querySelector("#vLetter svg"),["1184,266 1252,266 1252,322 1184,322"],null,"rat")}catch(e){}
+</script>
+</body></html>

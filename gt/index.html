@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Globe Table</title>
+<style>
+:root{--bg:#1b1410;--ink:#e9dcc3;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+button,a.roomlink{background:none;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;border-radius:3px;text-decoration:none;display:inline-block}
+button:hover,a.roomlink:hover{background:#c9a45c22}
+.view{max-width:1100px;margin:0 auto;padding:12px 16px 40px}.hidden{display:none}
+.bar{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:14px;flex-wrap:wrap}
+svg.ph{width:100%;height:auto;display:block;margin:0 auto;max-width:min(100%,calc((100vh - 70px)*1.333))}
+.hot{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0;cursor:pointer;transition:all .2s;stroke-linejoin:round}
+.hot:hover,.hot:focus{fill:#ffd76a26;stroke-width:6;outline:none}
+svg.tall{max-width:min(100%,calc((100vh - 70px)*0.75))}
+.sp{margin-left:auto;opacity:.7;font-size:12px}
+#v_note{position:fixed;inset:0;max-width:none;margin:0;padding:0;z-index:40;overflow:hidden;display:flex;align-items:center;justify-content:center;background-color:#1a0f08;background-image:radial-gradient(ellipse at 50% 0%,rgba(255,190,110,.20),transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.65),transparent 70%),radial-gradient(ellipse at center,transparent 35%,rgba(0,0,0,.6) 100%),repeating-linear-gradient(90deg,rgba(0,0,0,.38) 0 2px,transparent 2px 92px),repeating-linear-gradient(90deg,#2b1810 0 46px,#3a2216 46px 92px)}
+#v_note.hidden{display:none}
+#v_note .bar{position:absolute;left:16px;top:12px;margin:0;z-index:3}
+@keyframes cflick{0%,100%{opacity:.78;transform:scale(1)}14%{opacity:.62;transform:scale(.98)}27%{opacity:.96;transform:scale(1.03)}55%{opacity:.88}68%{opacity:.6}83%{opacity:.93}}
+#v_note .candle{position:absolute;width:52vmax;height:52vmax;border-radius:50%;opacity:.8;animation:cflick 5.3s ease-in-out infinite;pointer-events:none;background:radial-gradient(circle,rgba(255,176,86,.24) 0%,rgba(255,150,60,.09) 38%,transparent 68%)}
+#v_note .c1{left:-20vmax;top:-22vmax}#v_note .c2{right:-20vmax;top:-22vmax;animation-duration:6.9s;animation-delay:-2.3s}
+@keyframes cmfloat{0%{transform:translate(0,0);opacity:0}12%{opacity:.45}50%{transform:translate(18px,-55vh)}100%{transform:translate(-14px,-112vh);opacity:0}}
+#v_note .mote{position:absolute;bottom:-10px;border-radius:50%;background:#ffc77a;box-shadow:0 0 6px 1px rgba(255,170,70,.5);opacity:0;animation:cmfloat linear infinite;pointer-events:none}
+#v_note .tag{position:relative;z-index:2;width:min(92vw,900px);padding:10px;border-radius:3px;background:#0e0804;box-shadow:0 0 0 1px #cdb98f,0 0 0 6px rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.75),0 0 60px rgba(255,170,70,.12)}
+#v_note .tag img{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){#v_note .candle,#v_note .mote{animation:none}#v_note .mote{display:none}}
+</style></head><body>
+<div class="view" id="v_main"><div class="bar"><a class="roomlink" href="../index.html#room">&larr; Back to the room</a></div>
+ <svg class="ph tall" viewBox="0 0 1932 2576"><image href="main.jpg" width="1932" height="2576"/>
+  <polygon class="hot" id="hGlobe" tabindex="0" role="button" aria-label="The globe" points="582,233 815,198 1165,198 1339,349 1374,699 1281,932 1165,1025 1165,1165 1223,1269 582,1281 606,1025 582,582"/>
+  <polygon class="hot" id="hTiles" tabindex="0" role="button" aria-label="The mahjong tiles" points="0,1456 582,1339 1165,1328 1630,1339 1932,1514 1932,2096 1747,2317 1281,2329 815,2364 349,2329 0,2038"/>
+  <polygon class="hot" id="hInspect" tabindex="0" role="button" aria-label="Inspect note" points="291,2387 1572,2387 1689,2481 1281,2562 699,2562 233,2469"><title>Wonder if there's a bottle of something nice around here...</title></polygon></svg></div>
+<div class="view hidden" id="v_table"><div class="bar"><button class="go" data-to="main">&larr; Back</button></div>
+ <svg class="ph" viewBox="0 0 2576 1932"><image href="top.jpg" width="2576" height="1932"/>
+  <polygon class="hot" id="hNoteTop" tabindex="0" role="button" aria-label="Read the note taped to the table" points="987,1636 1397,1612 1793,1578 1822,1624 1723,1688 1374,1711 978,1723"/></svg></div>
+<div class="view hidden" id="v_note"><div class="candle c1"></div><div class="candle c2"></div><span id="motes"></span><div class="bar"><button class="go" data-to="main">&larr; Back</button></div>
+ <div class="tag"><img src="note.png" alt="Can you finish a game you haven't really begun? Slow down. Pour yourself a drink."></div></div>
+<div class="view hidden" id="v_over"><div class="bar"><button class="go" data-to="main">&larr; Back</button></div>
+ <svg class="ph" viewBox="0 0 2576 1932"><image id="overImg" href="over.jpg" width="2576" height="1932"/>
+  <polygon class="hot" id="hTilesOver" tabindex="0" role="button" aria-label="The mahjong tiles" points="0,580 700,440 1300,400 1900,380 2576,520 2576,1850 1700,1932 600,1932 0,1700"/>
+  <polygon class="hot" id="hTile" tabindex="0" role="button" aria-label="A Scrabble tile on the table" points="1390,940 1474,930 1482,1008 1396,1016"/></svg></div>
+<div class="view hidden" id="v_lift"><div class="bar"><button class="go" data-to="main">&larr; Back</button></div>
+ <svg class="ph tall" viewBox="0 0 1932 2576"><image href="lift.jpg" width="1932" height="2576"/>
+  <polygon class="hot" id="hLiftTile" tabindex="0" role="button" aria-label="A Scrabble tile on the book" points="960,1228 1020,1226 1022,1280 962,1282"/></svg></div>
+<div class="view hidden" id="v_lift2"><div class="bar"><button class="go" data-to="main">&larr; Back</button></div>
+ <svg class="ph tall" viewBox="0 0 1932 2576"><image href="lift2.jpg" width="1932" height="2576"/></svg></div>
+<script src="../tilebank.js"></script>
+<script>try{TileBank.zicon(document.querySelector("#v_main svg"),965,1295,130)}catch(e){}</script>
+<script>
+function $(i){return document.getElementById(i)}
+function show(v){[].forEach.call(document.querySelectorAll(".view"),function(e){e.classList.toggle("hidden",e.id!="v_"+v)});window.scrollTo(0,0);try{history.replaceState(null,"","#"+(v=="main"?"":v))}catch(e){}}
+[].forEach.call(document.querySelectorAll(".go"),function(b){b.addEventListener("click",function(){show(b.getAttribute("data-to"))})});
+function on(e,f){e.addEventListener("click",f);e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();f()}})}
+function toGlobe(){location.href="../globe/index.html"}
+var ID="globe-tile";
+function banked(){try{return TileBank.flag("globeLifted")||TileBank.has(ID)}catch(e){return false}}
+function overShow(){$("overImg").setAttribute("href",banked()?"over2.jpg":"over.jpg");$("hTile").style.display=banked()?"none":"";show("over")}
+on($("hTiles"),overShow);
+on($("hTilesOver"),function(){location.href="../mj/index.html#tiles"});
+(function(){function sync(){try{$("hInspect").style.display=TileBank.flag("bottleLock")?"none":""}catch(e){}}sync();window.addEventListener("pageshow",sync);window.addEventListener("focus",sync)})();
+on($("hInspect"),function(){TileBank.ask({title:"The note",text:"Inspect note?",yes:"Inspect note",no:"Not now"},function(){show("note")},function(){})});
+on($("hNoteTop"),function(){show("note")});
+on($("hGlobe"),function(){if(banked()){toGlobe();return}
+ TileBank.ask({title:"The globe",text:"What would you like to do with the globe?",yes:"Lift globe",no:"Spin globe",equal:true},function(){show("lift")},toGlobe)});
+function bankIt(){TileBank.offer(ID,TileBank.randLetter(ID));
+ var n=0,t=setInterval(function(){n++;if(TileBank.has(ID)){clearInterval(t);TileBank.setFlag("globeLifted",true);setTimeout(function(){show("lift2")},900)}else if(n>240)clearInterval(t)},250)}
+on($("hTile"),bankIt);on($("hLiftTile"),bankIt);
+var h=location.hash.slice(1);if(h=="over")overShow();else if(["table","note","lift","lift2"].indexOf(h)>=0)show(h);else show("main");(function(){var m=document.getElementById("motes");for(var i=0;i<14;i++){var e=document.createElement("i");e.className="mote";var z=2+Math.random()*3;e.style.cssText="left:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(11+Math.random()*12)+"s;animation-delay:-"+(Math.random()*20)+"s";m.appendChild(e)}})();
+</script></body></html>

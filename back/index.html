@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Back of the Room</title>
+<meta name="claude:search" content="A photograph of the left side of a dark-academia room: a green wall with framed game-board prints above a bookshelf cabinet, coat hooks with robes, and a small wooden side table. Tap the wall or the table to look closer.">
+<style>
+:root{--bg:#1b1410;--ink:#e9dcc3;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+a.roomlink{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font-size:12px;border-radius:3px;text-decoration:none}
+a.roomlink:hover{background:#c9a45c22}
+.view{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+.bar{display:flex;margin-bottom:10px}
+svg.ph{width:100%;height:auto;display:block;margin:0 auto;max-width:min(100%,calc((100vh - 70px)*.75))}
+.hot{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0;cursor:pointer;transition:all .2s;stroke-linejoin:round}
+.hot:hover,.hot:focus{fill:#ffd76a26;stroke-width:6;outline:none}
+.nav{position:fixed;top:50%;transform:translateY(-50%);z-index:30;width:46px;height:78px;display:flex;align-items:center;justify-content:center;background:#1b1410d9;border:1px solid #c9a45c;border-radius:6px;color:#c9a45c;font:400 58px/1 Georgia,serif;padding-bottom:8px;text-decoration:none;box-shadow:0 4px 14px #000a;transition:background .2s,box-shadow .2s,color .2s}.nav:hover,.nav:focus-visible{outline:none;background:#2a1f15;color:#ffd76a;box-shadow:0 0 16px #ffd76a88}.nav.l{left:max(10px,env(safe-area-inset-left))}.nav.r{right:max(10px,env(safe-area-inset-right))}
+.arr{cursor:pointer;filter:drop-shadow(0 2px 3px #000c)}
+.arr:hover,.arr:focus{filter:drop-shadow(0 0 8px #f6e3aa) drop-shadow(0 2px 3px #000c);outline:none}
+.al{animation:nl 1.8s ease-in-out infinite}.ar{animation:nr 1.8s ease-in-out infinite}
+@keyframes nl{50%{transform:translateX(-14px)}}@keyframes nr{50%{transform:translateX(14px)}}
+@media (prefers-reduced-motion:reduce){.al,.ar{animation:none}}
+</style></head><body>
+<div class="view">
+ <div class="bar"><a class="roomlink" href="../left/index.html">&larr; Back</a></div>
+ <svg class="ph" viewBox="0 0 1659 2212"><image href="back.jpg" width="1659" height="2212"/>
+  <a href="../wall/index.html"><polygon class="hot" id="hWall" tabindex="0" role="link" aria-label="Look at the back wall" points="272,50 1659,50 1659,1380 1432,1385 1415,1520 525,1525 515,1060 500,740 300,690"/></a>
+  <a href="../side/index.html"><polygon class="hot" id="hTable" tabindex="0" role="link" aria-label="Look at the side wall: coat hooks, robes and side table" points="0,320 270,320 335,420 425,500 425,690 500,740 515,1060 510,1480 450,1490 440,1650 430,1970 255,2000 250,2212 0,2212"/></a>
+   <a href="../exit/index.html"><g class="arr al" tabindex="0" role="link" aria-label="To the door"><g transform="translate(400,1450) scale(-1.3,1.3)"><use href="#arrowShape"/></g></g></a>
+  <a href="../side/index.html"><g class="arr ar" tabindex="0" role="link" aria-label="To the side wall: robes and side table"><g transform="translate(1290,1450) scale(1.3)"><use href="#arrowShape"/></g></g></a>
+ </svg>
+</div>
+<script src="../tilebank.js"></script>
+<script>(function(){var svg=document.querySelector("svg.ph");function z(){try{TileBank.zicon(svg,1250,655,76);TileBank.zicon(svg,1300,975,76);TileBank.zicon(svg,112,1100,76)}catch(e){}}if(window.TileBank&&TileBank.zicon)z();else window.addEventListener("load",z)})();</script>
+<svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d98c"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#8a6a26"/></linearGradient>
+<g id="arrowShape">
+ <rect x="-16" y="-40" width="256" height="80" fill="#fff" fill-opacity="0"/>
+ <g fill="none" stroke="#0d0905" stroke-linecap="round" opacity=".55"><path d="M18,0 H180" stroke-width="8"/><path d="M232,0 Q200,-7 172,-17 Q182,0 172,17 Q200,7 232,0Z" stroke-width="5" stroke-linejoin="round" fill="#0d0905"/></g>
+ <path d="M18,0 H180" stroke="#d9b45e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <path d="M34,-5.5 H166 M34,5.5 H166" stroke="#c9a24b" stroke-width=".9" fill="none" opacity=".85"/>
+ <path d="M232,0 Q200,-7 172,-17 Q182,0 172,17 Q200,7 232,0Z" fill="url(#gold)" stroke="#3a2a0c" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M226,0 Q200,-3 182,-9" stroke="#fff1c4" stroke-width=".8" fill="none" opacity=".6"/>
+ <g transform="translate(6 0) scale(1.05)"><path d="M0,-13 Q2,-2 13,0 Q2,2 0,13 Q-2,2 -13,0 Q-2,-2 0,-13Z" fill="#f6e3aa" stroke="#0d0905" stroke-width=".8" stroke-opacity=".6"/></g>
+</g>
+</defs></svg></body></html>

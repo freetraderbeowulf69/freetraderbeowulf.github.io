@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Turtle</title>
+<meta name="claude:search" content="Close-up of a small cast-iron turtle on a windowsill. Clicking the shell opens it to reveal two bankable Scrabble tiles; once both are banked it shows the empty turtle: No more tiles. Just turtle.">
+<style>
+:root{--bg:#1b1410;--ink:#e9dcc3;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+button,a.roomlink{display:inline-block;background:none;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;border-radius:3px;text-decoration:none}
+.view{max-width:1100px;margin:0 auto;padding:12px 16px 40px}.hidden{display:none}
+.bar{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+svg.ph{width:100%;height:auto;display:block;margin:0 auto;max-width:min(100%,calc((100vh - 90px)*1.333))}
+#tip{position:fixed;z-index:5;pointer-events:none;background:#1b1410ee;border:1px solid var(--gold);color:var(--ink);padding:4px 10px;border-radius:3px;font:13px Georgia,serif;opacity:0;transition:opacity .12s;white-space:nowrap}
+.hot{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0;cursor:pointer;transition:all .2s;stroke-linejoin:round}
+.hot:hover,.hot:focus{fill:#ffd76a26;stroke-width:6;outline:none}
+</style></head><body>
+<div class="view" id="vClosed">
+ <div class="bar"><a class="roomlink" href="index.html">&larr; Back to the room</a></div>
+ <svg class="ph" viewBox="0 0 2576 1932"><image href="turtle_closed.jpg" width="2576" height="1932"/>
+  <polygon class="hot" id="hTurtle" tabindex="0" role="button" aria-label="Turtle" points="757,1083 815,967 932,850 1048,792 1176,774 1316,804 1456,932 1537,1071 1549,1211 1456,1316 1281,1386 1048,1397 862,1339 769,1211"/></svg>
+</div>
+<div class="view hidden" id="vOpen">
+ <div class="bar"><button id="back">&larr; Back</button></div>
+ <svg class="ph" viewBox="0 0 2576 1932"><image href="turtle_open.jpg" width="2576" height="1932"/>
+  <polygon class="hot" id="hT1" tabindex="0" role="button" aria-label="Scrabble tile" points="891,1011 1054,990 1083,1124 920,1139"/>
+  <polygon class="hot" id="hT2" tabindex="0" role="button" aria-label="Scrabble tile" points="1089,1069 1287,1062 1295,1211 1106,1229"/></svg>
+</div>
+<div class="view hidden" id="vEmpty">
+ <div class="bar"><a class="roomlink" id="exitE" href="index.html">&larr; Back to the room</a></div>
+ <svg class="ph" viewBox="0 0 2576 1932"><image href="turtle_empty.jpg" width="2576" height="1932"/>
+  <g font-family="Georgia,serif" font-style="italic" text-anchor="middle" fill="#e9dcc3" stroke="#0d0a08" stroke-width="10" paint-order="stroke" font-size="62"><text x="1040" y="1085">No more tiles.</text><text x="1040" y="1165">Just turtle.</text></g></svg>
+</div>
+<div id="tip">turtle</div>
+<script src="../tilebank.js"></script>
+<script>
+(function(){
+function on(id,fn){var e=document.getElementById(id);e.addEventListener("click",fn);e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();fn()}})}
+var V={closed:"vClosed",open:"vOpen",empty:"vEmpty"};
+function show(v){for(var k in V)document.getElementById(V[k]).classList.toggle("hidden",k!=v);window.scrollTo(0,0);tip.style.opacity=0;try{history.replaceState(null,"",location.pathname+location.search+(v=="open"?"#open":""))}catch(e){}}
+var from=(location.search.match(/from=(\w+)/)||[])[1],BACK={puz:"../puz/index.html#bowl",far:"far.html"};
+if(from&&BACK[from]){document.querySelector("#vClosed .roomlink").href=BACK[from];document.getElementById("exitE").href=BACK[from];[].forEach.call(document.querySelectorAll(".roomlink"),function(a){a.innerHTML="&larr; Back"})}
+function emptied(){var ok=TileBank.has("turtle-1")&&TileBank.has("turtle-2");if(ok)TileBank.setFlag("turtleEmptied",true);return TileBank.flag("turtleEmptied")}
+var tip=document.getElementById("tip"),ht=document.getElementById("hTurtle");
+on("hTurtle",function(){show(emptied()?"empty":"open")});
+ht.addEventListener("mousemove",function(e){tip.style.left=(e.clientX+12)+"px";tip.style.top=(e.clientY+14)+"px";tip.style.opacity=1});
+ht.addEventListener("mouseleave",function(){tip.style.opacity=0});
+ht.addEventListener("focus",function(){var r=ht.getBoundingClientRect();tip.style.left=(r.left+r.width/2-20)+"px";tip.style.top=(r.top-30)+"px";tip.style.opacity=1});
+ht.addEventListener("blur",function(){tip.style.opacity=0});on("back",function(){show("closed")});
+["1","2"].forEach(function(n){on("hT"+n,function(){var id="turtle-"+n;TileBank.offer(id,TileBank.randLetter(id))})});
+if(TileBank.onChange)TileBank.onChange(function(){if(!document.getElementById("vOpen").classList.contains("hidden")&&emptied())show("closed")});
+if(location.hash=="#open"&&!emptied())show("open");
+})();
+</script></body></html>

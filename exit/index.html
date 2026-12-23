@@ -1,0 +1,211 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Door</title>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>@font-face{font-family:CG;font-style:italic;font-weight:700;src:url(../fonts/cg700i.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Fell;font-style:italic;font-weight:400;src:url(../fonts/fell400i.woff2) format("woff2");font-display:swap}
+@font-face{font-family:PF;font-style:italic;font-weight:900;src:url(../fonts/playfair-display-latin-900-italic.woff2) format("woff2");font-display:swap}
+@font-face{font-family:PF;font-style:italic;font-weight:700;src:url(../fonts/playfair-display-latin-700-italic.woff2) format("woff2");font-display:swap}
+#endText,#endSub{}
+body:not(.ffell):not(.fpf) #endText{font:italic 700 clamp(30px,5.4vw,66px)/1.12 CG,Georgia,serif;letter-spacing:.005em;-webkit-text-stroke:.5px #f6dd8a}
+body:not(.ffell):not(.fpf) #endSub{font:italic 700 clamp(22px,3.6vw,38px)/1.25 CG,Georgia,serif}
+body:not(.ffell):not(.fpf) #endText em{font-style:italic}
+body.fcg #endText{font:italic 700 clamp(30px,5.4vw,66px)/1.12 CG,Georgia,serif;letter-spacing:.005em;-webkit-text-stroke:.5px #f6dd8a}
+body.fcg #endSub{font:italic 700 clamp(22px,3.6vw,38px)/1.25 CG,Georgia,serif}
+body.fcg #endText em{font-style:italic}
+body.ffell #endText{font:italic 400 clamp(28px,4.9vw,60px)/1.2 Fell,Georgia,serif;-webkit-text-stroke:1.1px #f6dd8a;letter-spacing:.01em}
+body.ffell #endSub{font:italic 400 clamp(21px,3.3vw,34px)/1.3 Fell,Georgia,serif;-webkit-text-stroke:.6px #ecd48f}
+body.ffell #endText em{font-style:italic}
+
+:root{--bg:#1b1410;--ink:#e9dcc3;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+.view{max-width:1100px;margin:0 auto;padding:16px 10px 30px}
+.hidden{display:none!important}
+.bar{margin-bottom:10px}
+.back{display:inline-block;border:1px solid var(--gold);background:none;color:var(--gold);padding:5px 12px;font:12px Georgia,serif;border-radius:3px;cursor:pointer}
+.back:hover,#toRoom:hover{background:#c9a45c22}
+#vDoor .uvb2{margin-left:10px}
+#toRoom{display:inline-block;border:1px solid var(--gold);background:none;color:var(--gold);padding:5px 12px;font:12px Georgia,serif;border-radius:3px;cursor:pointer}
+svg.ph{width:100%;height:auto;display:block;margin:0 auto;max-width:min(100%,calc((100vh - 70px)*.75))}
+svg.ph.wide{max-width:min(100%,1000px)}
+.hot{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0;cursor:pointer;transition:all .2s;stroke-linejoin:round}
+.hot:hover,.hot:focus{fill:#ffd76a26;stroke-width:6;outline:none}
+.glow{fill:#ffd76a1a;stroke:#ffd76a;stroke-width:5;cursor:pointer;stroke-linejoin:round;animation:gl 2.2s ease-in-out infinite}
+.glow:hover,.glow:focus{fill:#ffd76a40;outline:none}
+@keyframes gl{50%{fill:#ffd76a40;stroke-width:9}}
+#say{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:50;max-width:min(560px,90vw);background:#0a0604e0;border:2px solid #d1a94c;border-radius:12px;padding:16px 26px;font:italic 24px/1.3 Georgia,serif;color:#f2dc9a;text-align:center;opacity:0;pointer-events:none;transition:opacity .35s}
+#say.on{opacity:1}
+@keyframes kn{0%,100%{transform:none}15%{transform:translateX(-5px)}30%{transform:translateX(4px)}45%{transform:translateX(-4px)}60%{transform:translateX(3px)}80%{transform:translateX(-1px)}}svg.ph.kn{animation:kn .6s ease-out}
+@keyframes shk{0%,100%{transform:none}8%{transform:translateX(-14px) rotate(-.5deg)}18%{transform:translateX(12px) rotate(.4deg)}28%{transform:translateX(-10px)}38%{transform:translateX(8px) rotate(-.3deg)}50%{transform:translateX(-6px)}62%{transform:translateX(4px)}78%{transform:translateX(-2px)}}svg.ph.shk{animation:shk .9s ease-out}
+.nav{position:fixed;top:50%;transform:translateY(-50%);z-index:30;width:46px;height:78px;display:flex;align-items:center;justify-content:center;background:#1b1410d9;border:1px solid #c9a45c;border-radius:6px;color:#c9a45c;font:400 58px/1 Georgia,serif;padding-bottom:8px;text-decoration:none;box-shadow:0 4px 14px #000a;transition:background .2s,box-shadow .2s,color .2s}.nav:hover,.nav:focus-visible{outline:none;background:#2a1f15;color:#ffd76a;box-shadow:0 0 16px #ffd76a88}.nav.l{left:max(10px,env(safe-area-inset-left))}.nav.r{right:max(10px,env(safe-area-inset-right))}
+
+.arr{cursor:pointer;filter:drop-shadow(0 2px 3px #000c)}
+.arr:hover,.arr:focus{filter:drop-shadow(0 0 8px #f6e3aa) drop-shadow(0 2px 3px #000c);outline:none}
+.al{animation:nl 1.8s ease-in-out infinite}.ar{animation:nr 1.8s ease-in-out infinite}
+@keyframes nl{50%{transform:translateX(-14px)}}@keyframes nr{50%{transform:translateX(14px)}}
+@media (prefers-reduced-motion:reduce){.al,.ar{animation:none}}
+#tip{position:fixed;z-index:60;pointer-events:none;background:#0a0604ee;border:1px solid #d1a94c;border-radius:6px;padding:6px 12px;font:italic 15px Georgia,serif;color:#f2dc9a;opacity:0;transition:opacity .15s;max-width:min(320px,80vw)}#tip.on{opacity:1}
+#vOpen{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,rgba(255,190,110,.18),transparent 60%),radial-gradient(ellipse at 50% 100%,rgba(0,0,0,.65),transparent 70%),linear-gradient(#111a26,#0b1017)}
+#vOpen.hidden{display:none!important}
+#vOpen .star{position:absolute;background:#f6e3aa;border-radius:50%;opacity:.3;animation:stw 4s ease-in-out infinite}
+@keyframes stw{0%,100%{opacity:.12;transform:scale(.8)}50%{opacity:.85;transform:scale(1.25)}}
+#endText{position:relative;z-index:3;opacity:0;transform:scale(.03);will-change:transform,opacity;max-width:min(860px,82vw);margin:0;text-align:center;font:italic 900 clamp(26px,4.6vw,56px)/1.25 PF,Georgia,serif;letter-spacing:.01em;color:#f6dd8a;text-shadow:0 0 18px rgba(246,200,90,.45),0 3px 14px #000;transition:opacity 1.2s ease}
+#endText em{font-style:italic;font-weight:900;color:#fff6d6;text-decoration:underline;text-decoration-color:rgba(255,241,194,.55);text-underline-offset:.12em}
+#vOpen{flex-direction:column}
+#endSub{position:relative;z-index:3;opacity:0;max-width:min(760px,80vw);margin:28px 0 0;text-align:center;font:italic 700 clamp(19px,3.1vw,32px)/1.35 PF,Georgia,serif;letter-spacing:.01em;color:#ecd48f;text-shadow:0 2px 12px #000}
+#endCred{display:none;opacity:0;position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);max-height:94vh;max-width:94vw;box-shadow:0 0 50px #000}
+
+#dstage{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;perspective:1800px;transition:opacity 1s ease}
+#dstage div{position:absolute;top:0;height:100%;background-image:url(door.jpg);background-repeat:no-repeat;transition:transform 2.6s cubic-bezier(.45,.05,.3,1);box-shadow:0 0 40px #000c}
+#dl{left:0;transform-origin:0 50%}#dr{transform-origin:100% 50%}
+#dstage.go #dl{transform:rotateY(-112deg)}#dstage.go #dr{transform:rotateY(112deg)}
+#dstage.gone{opacity:0;pointer-events:none}
+#decBox text{font-family:Cinzel,Georgia,serif}
+#endCoin{opacity:0;transition:opacity 1.6s ease;margin:clamp(12px,3vh,28px) auto 0;position:relative;z-index:3}#endCoin.on{opacity:1}
+#coinRow{display:flex;align-items:flex-end;justify-content:center;gap:clamp(14px,5vw,70px);margin:clamp(12px,3vh,28px) auto 0;position:relative;z-index:3}
+#coinRow #endCoin{margin:0}
+.stk{display:block;opacity:0;transition:opacity 1.8s ease;pointer-events:none;filter:drop-shadow(0 8px 12px rgba(0,0,0,.7))}
+.stk img{display:block;height:clamp(90px,24vh,230px);width:auto}
+#coinRow.on .stk{opacity:1}
+@media(max-width:560px){#coinRow{gap:0}.stk img{height:84px}}
+
+</style><link rel="stylesheet" href="../coin/coin.css"></head><body>
+<div class="view" id="vDoor">
+ <div class="bar"><button id="toRoom" type="button" onclick="location.href='../right/index.html'">&larr; Back to room</button></div>
+ <svg class="ph" viewBox="0 0 1932 2576"><image href="door.jpg" width="1932" height="2576"/>
+  <polygon class="hot" id="hCluster" tabindex="0" role="button" aria-label="Look at the notes beside the door" points="1636,1363 1901,1363 1901,1807 1636,1807"/>
+  <polygon class="hot" id="hKnock" tabindex="0" role="button" aria-label="Knock on the door" data-tip="HOVER_KNOCK" points="815,10 1581,10 1581,1565 815,1565"/>
+  <polygon class="hot" id="hBars" tabindex="0" role="button" aria-label="The crossbars on the doors" points="27,1572 1581,1572 1581,1690 27,1690"/>
+   <a href="../right/index.html"><g class="arr al" tabindex="0" role="link" aria-label="Back to the right wall"><g transform="translate(420,1950) scale(-1.5,1.5)"><use href="#arrowShape"/></g></g></a>
+  <a href="../back/index.html"><g class="arr ar" tabindex="0" role="link" aria-label="To the back wall: robes and side table"><g transform="translate(1510,1950) scale(1.5)"><use href="#arrowShape"/></g></g></a>
+ </svg></div>
+<div class="view hidden" id="vCluster"><div class="bar"><button class="back" data-to="door">&larr; Back to the door</button></div>
+ <svg class="ph wide" viewBox="0 0 2576 1932"><image href="cluster.jpg" width="2576" height="1932"/>
+  <polygon class="hot" id="hBland" tabindex="0" role="button" aria-label="Read the quotation" points="1526,239 2515,107 2550,646 1555,722"/>
+  <polygon class="hot" id="hSkullNote" tabindex="0" role="button" aria-label="Look at the skull and the note beside it" points="1747,1194 2009,1194 2015,1477 2471,1470 2467,1724 2003,1726 1994,1805 1756,1805"/></svg></div>
+<div class="view hidden" id="vNote"><div class="bar"><button class="back" data-to="cluster">&larr; Back</button></div>
+ <svg class="ph wide" viewBox="0 0 2576 1932"><image href="note.jpg" width="2576" height="1932"/>
+  <polygon class="glow" id="gNote" tabindex="0" role="button" aria-label="Read the note" points="215,460 2393,454 2358,1572 268,1578"/></svg></div>
+<div class="view hidden" id="vSkull"><div class="bar"><button class="back" data-to="cluster">&larr; Back</button></div>
+ <svg class="ph" viewBox="0 0 1932 2576"><image href="skull.jpg" width="1932" height="2576"/>
+  <polygon class="hot" id="hSkullPic" tabindex="0" role="button" aria-label="The skull" points="105,815 175,652 454,594 722,675 815,932 804,1456 652,1817 384,1852 175,1747 99,1456"/>
+  <polygon class="hot" id="hPass" tabindex="0" role="button" aria-label="Care to pass? Try a password." data-tip="HOVER_PASS" points="815,1500 1100,1500 1300,1325 1800,1340 1885,1500 1885,2055 815,2055"/>
+  <foreignObject id="skFO" class="hidden" x="840" y="360" width="1040" height="860"><div xmlns="http://www.w3.org/1999/xhtml" id="skBox" style="box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:44px;padding:50px 56px;background:#0a0604ec;border:10px solid #d1a94c;border-radius:34px;box-shadow:0 0 60px #000c;color:#f2dc9a;font:italic 400 76px/1.22 Fell,'IM Fell English',Georgia,serif;text-align:center"><div id="skTxt"></div><div id="skBtns" style="display:flex;flex-direction:column;gap:26px;align-items:center"></div></div></foreignObject>
+  </svg></div>
+<div class="view hidden" id="vDecoded"><div class="bar"><button class="back" data-to="door">&larr; Back to the door</button></div>
+ <svg class="ph" id="svDec" viewBox="0 0 1932 2576" style="cursor:pointer"><image href="door.jpg" width="1932" height="2576"/>
+  <g id="decBox"><rect x="150" y="1010" width="1632" height="470" rx="16" fill="#000" fill-opacity=".93" stroke="#d1a94c" stroke-width="12"/><rect x="176" y="1036" width="1580" height="418" rx="10" fill="none" stroke="#d1a94c" stroke-opacity=".5" stroke-width="3"/>
+  <text id="decWord" x="966" y="1290" text-anchor="middle" font-weight="700" font-size="230" fill="#f1d98c" textLength="1380" lengthAdjust="spacingAndGlyphs">????????</text>
+  <text x="966" y="1420" text-anchor="middle" font-style="italic" font-family="Georgia,serif" font-size="58" fill="#d1a94c" fill-opacity=".85">The passcode. Tap to continue.</text></g>
+  <rect id="decHit" width="1932" height="2576" fill="#fff" fill-opacity="0" tabindex="0" role="button" aria-label="Continue"/></svg></div>
+<div class="hidden" id="vOpen" role="dialog" aria-live="polite"><p id="endText"></p><div id="coinRow"><div class="stk" id="stkL"><img src="stackL.webp" alt=""></div><button type="button" class="tcoin endc" id="endCoin" aria-label="The golden coin"><span class="cs cs1"></span><span class="cs cs2"></span><span class="cs cs3"></span><span class="cs cs4"></span><span class="cs cs5"></span><span class="ci"><span class="cd d1"></span><span class="cd d2"></span><span class="cd d3"></span><span class="cd d4"></span><span class="cd d5"></span><span class="cd d6"></span><span class="cf cfa"></span><span class="cf cfb"></span></span></button><div class="stk" id="stkR"><img src="stackR.webp" alt=""></div></div><p id="endSub"></p><img id="endCred" src="card.jpg" alt="This has been a Katie B. Kohn and Maddi Waskom experience."><div id="dstage"><div id="dl"></div><div id="dr"></div></div></div>
+<div id="tip" role="tooltip"></div>
+<div id="say" role="status" aria-live="polite"></div>
+<script src="../tilebank.js"></script>
+<script>
+var V={door:"vDoor",cluster:"vCluster",note:"vNote",skull:"vSkull",decoded:"vDecoded"},say=document.getElementById("say"),st=0;
+function show(v){if(window.skClose)skClose();try{if(window.Assistant)Assistant.hide()}catch(e){}if(v!="door"){knockGlow(false);if(introH){introH.cancel();introH=null}}if(v=="decoded"){var pw="";try{pw=(localStorage.getItem("escapePasscode1")||"").toUpperCase()}catch(e){}document.getElementById("decWord").textContent=pw||"????????"}for(var k in V)document.getElementById(V[k]).classList.toggle("hidden",k!=v);window.scrollTo(0,0);say.classList.remove("on");try{if(v=="note"||v=="skull")localStorage.setItem("escapeAsstSeen1","1")}catch(e){}try{history.replaceState(null,"","#"+(v=="door"?"":v))}catch(e){}if(v=="door")setTimeout(maybeIntro,700)}
+function on(id,f){var e=document.getElementById(id);e.addEventListener("click",f);e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();f()}})}
+function talk(t,ms){say.textContent=t;say.classList.add("on");clearTimeout(st);st=setTimeout(function(){say.classList.remove("on")},ms||3500)}
+function asay(html,ms,top,tail){if(window.Assistant)Assistant.say({html:html,ms:ms,top:top||"13%",tail:tail||"64%"});else talk(html.replace(/<[^>]+>/g,""),ms)}
+var introH=null;
+function knockGlow(on){var k=document.getElementById("hKnock");if(k)k.classList.toggle("glow",!!on)}
+function maybeIntro(){if(introH||!window.Assistant||Assistant.introDone()||document.getElementById("vDoor").classList.contains("hidden"))return;var seen=false;try{seen=!!localStorage.getItem("escapeAsstSeen1")}catch(e){}if(!seen)return;introH=Assistant.intro({top:"13%",tail:"64%",reveal:function(){knockGlow(true)},done:function(){introH=null}})}
+function shudder(){show("door");var s=document.querySelector("#vDoor svg.ph");s.classList.remove("shk");void s.getBoundingClientRect();s.classList.add("shk");setTimeout(function(){s.classList.remove("shk")},1000);asay("Well, that\u2019s not it. Are you sure you decoded it right?",6500)}
+on("hCluster",function(){show("cluster")});
+on("hBars",function(){talk("Locked!",2200)});
+on("hKnock",function(){knockGlow(false);if(!window.Assistant){talk("Locked!",2200);return}var sv=document.querySelector("#vDoor svg.ph");Assistant.knock({top:"13%",tail:"64%",shake:function(){sv.classList.remove("kn");void sv.getBoundingClientRect();sv.classList.add("kn");setTimeout(function(){sv.classList.remove("kn")},700)},introDone:function(){introH=null}})});
+setTimeout(maybeIntro,1400);
+on("hBland",function(){show("note")});on("hSkullNote",function(){show("skull")});
+/* the red skull: three warnings (each within five minutes of the last), then the laser-mice give-up */
+(function(){var KEY="escapeSkull1",WIN=300000,lastHit=0;
+ on("hSkullPic",function(){var nowH=Date.now();if(nowH-lastHit<700)return;lastHit=nowH;var safe=false;try{safe=!!TileBank.flag("passcodeDeciphered")||passOK()}catch(e){}
+  if(safe)return;
+  var s={n:0,t:0};try{s=JSON.parse(localStorage.getItem(KEY))||s}catch(e){}
+  var now=Date.now();if(!s.t||now-s.t>WIN)s.n=0;s.n++;s.t=now;try{localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
+  if(s.n==1){skShow("Careful! You haven't decrypted the passcode. Forcing the door could trigger certain death!");return}
+  if(s.n==2){skShow("Are you trying to kill every thing in this room? Trying to leave without the passcode will surely trigger a failsafe!");return}
+  skShow("Last warning: force this door, and you're on your own...",[["Call Josiah Quincy III's bluff?",function(){
+   skShow("You're absolutely sure you want to leave this room without the passcode?",[["Yes, I'm absolutely sure.",function(){
+    try{localStorage.removeItem(KEY)}catch(e){}
+    skClose();(window.EscapeLoadLM||function(f){f()})(function(){window.LaserMice&&LaserMice.run()})}],["No, I'll keep playing.",skClose]])}],["Play it safe. And keep playing!",skClose]])})})();
+/* the skull's message box: sits on the door above the password note, stays until the player presses Back */
+function skShow(t,btns){var fo=document.getElementById("skFO"),tx=document.getElementById("skTxt"),bx=document.getElementById("skBtns");tx.textContent=t;bx.innerHTML="";(btns||[]).forEach(function(b){var e=document.createElement("button");e.type="button";e.textContent=b[0];e.style.cssText="font:italic 400 58px/1.2 Fell,'IM Fell English',Georgia,serif;color:#f2dc9a;background:#2a1f15;border:4px solid #d1a94c;border-radius:18px;padding:16px 34px;cursor:pointer;max-width:100%";e.onclick=b[1];bx.appendChild(e)});fo.classList.remove("hidden")}
+function skClose(){var fo=document.getElementById("skFO");if(fo)fo.classList.add("hidden")}
+/* arriving from the laser mice: the page dissolves in from black */
+try{if(sessionStorage.getItem("lmDissolve1")){sessionStorage.removeItem("lmDissolve1");showEndCard(false);var dv=document.createElement("div");dv.style.cssText="position:fixed;inset:0;background:#000;z-index:200000;opacity:1;transition:opacity 2200ms ease;pointer-events:none";document.body.appendChild(dv);setTimeout(function(){dv.style.opacity=0},80);setTimeout(function(){dv.remove()},2600)}}catch(e){}
+on("gNote",function(){talk("Looks like we\u2019re stuck here.")});
+/* hover text: every PLACEHOLDER is listed in notes/hover-placeholders.md and gets replaced later */
+var HOVER={HOVER_KNOCK:"Knock?",HOVER_SKULL:"Are you trying to kill us?!? Without the passcode, this will set off the LASER MICE!",HOVER_PASS:"Care to pass? Try a password."};
+(function(){var tip=document.getElementById("tip");[].forEach.call(document.querySelectorAll("[data-tip]"),function(e){var t=HOVER[e.getAttribute("data-tip")]||"";
+ function mv(k){tip.style.left=Math.min(k.clientX+16,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=(k.clientY+18)+"px"}
+ e.addEventListener("mouseenter",function(k){tip.textContent=t;tip.classList.add("on");mv(k)});e.addEventListener("mousemove",mv);e.addEventListener("mouseleave",function(){tip.classList.remove("on")});
+ e.addEventListener("focus",function(){tip.textContent=t;tip.classList.add("on");var r=e.getBoundingClientRect();tip.style.left=r.left+"px";tip.style.top=(r.bottom+8)+"px"});e.addEventListener("blur",function(){tip.classList.remove("on")})})})();
+[].forEach.call(document.querySelectorAll(".back"),function(b){b.onclick=function(){show(b.getAttribute("data-to"))}});
+/* decoded passcode -> the skull note -> use the passcode on the door -> the doors swing open */
+on("decHit",function(){show("skull")});
+on("hPass",function(){var dec=false;try{dec=(localStorage.getItem("escapePassEntry1")||"").length==8}catch(e){}
+ if(!dec){talk("Care to pass? I\u2019d need a password for that.");return}
+ TileBank.ask({title:"The door",text:"Give passcode to assistant behind door?",yes:"Yes",no:"Not yet"},function(){if(!passOK()){shudder();return}var t=false;try{t=!!TileBank.flag("treasureFound")}catch(e){}
+  function worked(){asay("It worked!",1900);setTimeout(function(){try{Assistant.hide()}catch(e){}openDoors(t)},1800)}
+  if(t)worked();else TileBank.ask({title:"Leaving so soon?",text:"Are you sure? If this works, you\u2019ll be leaving without the treasure!",yes:"Yes, I\u2019m sure. Riches aren\u2019t everything.",no:"Good point. Not yet\u2014I have to find that treasure!"},worked)})});
+function passOK(){var a="",b="";try{a=(localStorage.getItem("escapePassEntry1")||"").toUpperCase();b=(localStorage.getItem("escapePasscode1")||"").toUpperCase()}catch(e){}var nz=function(s){return s.replace(/J/g,"I").replace(/V/g,"U")};var ok=a.length==8&&nz(a)==nz(b);if(ok)try{TileBank.setFlag("passcodeDeciphered",true)}catch(e){}return ok}
+var ENDS={poor:"You escaped! Rich in the wisdom that the <em>real</em> treasure is living to see another day.",
+ rich:"You did it! You escaped the room WITH Josiah Quincy III\u2019s treasure!",
+ richSub:"I just hope he isn\u2019t the type to hold a grudge\u2026"};
+function openDoors(rich){var o=document.getElementById("vOpen"),ds=document.getElementById("dstage"),dl=document.getElementById("dl"),dr=document.getElementById("dr"),tx=document.getElementById("endText");
+ if(rich)tx.textContent=ENDS.rich;else tx.innerHTML=ENDS.poor;resetEnd();try{TileBank.setFlag("escaped",true)}catch(e){}
+ if(!o.querySelector(".star"))for(var i=0;i<115;i++){var s=document.createElement("i");s.className="star";var z=1+Math.random()*2;s.style.cssText="left:"+(Math.random()*100)+"%;top:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;animation-delay:"+(Math.random()*6).toFixed(2)+"s;animation-duration:"+(3+Math.random()*4).toFixed(2)+"s";o.insertBefore(s,tx)}
+ var H=Math.min(innerHeight*.9,innerWidth*1.5),k=H/2576,W=1555*k;ds.style.width=W+"px";ds.style.height=H+"px";ds.className="";
+ dl.style.width=716*k+"px";dl.style.backgroundSize=(1932*k)+"px "+H+"px";dl.style.backgroundPosition=(-29*k)+"px 0";
+ dr.style.left=716*k+"px";dr.style.width=839*k+"px";dr.style.backgroundSize=(1932*k)+"px "+H+"px";dr.style.backgroundPosition=(-745*k)+"px 0";
+ tx.style.transition="none";tx.style.opacity=0;tx.style.transform="scale(.03)";o.classList.remove("hidden");
+ setTimeout(function(){tx.style.transition="transform 3.4s cubic-bezier(.2,.6,.25,1),opacity 1.4s ease";tx.style.opacity=1;tx.style.transform="scale(1)"},1500);
+ setTimeout(function(){ds.classList.add("go")},500);setTimeout(function(){ds.classList.add("gone")},3600);
+ if(rich)richEnd();else poorEnd()}
+function showCard(){var cr=document.getElementById("coinRow");cr.style.transition="opacity 1.2s ease";cr.style.opacity=0;var ids=["endText","endSub"];ids.forEach(function(i){var e=document.getElementById(i);e.style.transition="opacity 1.2s ease";e.style.opacity=0});var k=document.getElementById("endCoin");k.classList.remove("live");k.style.transition="opacity 1.2s ease";k.style.opacity=0;
+ setTimeout(function(){showEndCard(true)},1300)}
+/* leaving with the treasure: two sentences, then the last line on its own, then the coin leads to the title card */
+function richEnd(){var sub=document.getElementById("endSub"),k=document.getElementById("endCoin");setTimeout(function(){document.getElementById("coinRow").classList.add("on")},3600);
+ setTimeout(function(){k.classList.add("on")},1500);
+ setTimeout(function(){sub.textContent=ENDS.richSub;sub.style.transition="opacity 1.6s ease";sub.style.opacity=1},7800);
+ setTimeout(function(){k.classList.add("live")},9600);
+ k.onclick=showCard}
+function resetEnd(){var cr=document.getElementById("coinRow");cr.classList.remove("on");cr.style.transition="none";cr.style.opacity="";var k=document.getElementById("endCoin");k.classList.remove("on");k.classList.remove("live");k.style.transition="none";k.style.opacity="";document.getElementById("endText").style.opacity=0;var o=document.getElementById("vOpen"),a=document.getElementById("endSub"),c=document.getElementById("endCred");a.style.transition="none";a.style.opacity=0;a.textContent="";c.style.transition="none";c.style.opacity=0;c.style.display="none";o.classList.remove("fin")}
+/* leaving without the treasure: the joke, then the choice to re-enter or truly go */
+function poorEnd(){var tx=document.getElementById("endText"),sub=document.getElementById("endSub");
+ setTimeout(function(){sub.textContent="(JK. The real treasure is GOLD! Do you still want to find it?)";sub.style.transition="opacity 1.6s ease";sub.style.opacity=1},7200);
+ setTimeout(function(){TileBank.ask({title:"The door",text:"Re-enter the room?",yes:"Yes",no:"No"},
+  function(){try{TileBank.setFlag("escaped",false)}catch(e){}location.href="../index.html#room"},
+  function(){tx.style.transition="opacity 1.4s ease";tx.style.opacity=0;sub.style.transition="opacity 1.4s ease";sub.style.opacity=0;
+   setTimeout(function(){tx.style.transform="scale(1)";tx.textContent="Josiah Quincy III keeps his treasure, but you live to see another day! Well done, and better luck next time\u2026";tx.style.transition="opacity 1.6s ease";tx.style.opacity=1},1700);
+   setTimeout(function(){tx.style.transition="opacity 1.6s ease";tx.style.opacity=0},7800);
+   setTimeout(function(){showEndCard(true)},9600)})},10800)}
+/* the end card (the screengrab of the credits page): once shown, the room is closed; only a small stats link remains */
+function showEndCard(fade){try{localStorage.setItem("escapeEnded1","1");if(!localStorage.getItem("escapeEnd1"))localStorage.setItem("escapeEnd1",JSON.stringify({type:TileBank.flag("treasureFound")?"treasure":"life",t:Date.now()}))}catch(e){}
+ var o=document.getElementById("endCard");if(!o){o=document.createElement("div");o.id="endCard";o.style.cssText="position:fixed;inset:0;z-index:100001;background:radial-gradient(ellipse at center,#1d1510,#0a0706);display:flex;align-items:center;justify-content:center;opacity:0";o.innerHTML='<img src="card.jpg" alt="This has been a Katie B. Kohn and Maddi Waskom experience." style="max-height:96vh;max-width:96vw;box-shadow:0 0 50px #000"><a id="endStats" href="../stats/index.html" aria-label="Your stats" style="position:fixed;right:64px;bottom:44px;display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease"><span style="display:block;background:#d1a94c;padding:2px;filter:drop-shadow(0 6px 14px #000c)"><span style="display:block;position:relative;background:#14100c;padding:16px 46px;color:#f1d98c;font:italic 21px IM Fell English,Georgia,serif;letter-spacing:.05em">Your stats</span></span><svg class="esa" viewBox="0 0 120 32" width="120" height="32" aria-hidden="true" style="display:block;overflow:visible"><path d="M4 16H112" stroke="#e8c66a" stroke-width="2.2" stroke-linecap="round"/><path d="M100 6L113 16L100 26" fill="none" stroke="#e8c66a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 16l6-6l6 6l-6 6z" fill="#e8c66a"/><path d="M20 16l3-3l3 3l-3 3z" fill="#e8c66a"/></svg><style>@keyframes esp{0%,100%{filter:drop-shadow(0 0 2px #d1a94c88);opacity:.8}50%{filter:drop-shadow(0 0 8px #ffd76a) drop-shadow(0 0 18px #e8c66a);opacity:1}}.esa{animation:esp 2.2s ease-in-out infinite}#endStats>span{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}#endStats>span>span{clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 13px,100% calc(100% - 13px),calc(100% - 13px) 100%,13px 100%,0 calc(100% - 13px),0 13px)}#endStats>span>span:before{content:"";position:absolute;inset:6px;border:1px solid #d1a94caa;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}@media (min-aspect-ratio:13/10){#endCard{justify-content:flex-start!important;padding-left:8vw!important}#endStats{right:7vw!important;bottom:12vh!important}}@media (max-aspect-ratio:13/10){#endCard{align-items:flex-start!important;padding-top:10px!important}#endCard img{max-height:calc(100vh - 140px)!important}#endStats{left:0!important;right:0!important;margin:0 auto!important;width:max-content!important;bottom:12px!important}#endStats .esa{display:none!important}}</style></a>';document.body.appendChild(o)}
+ o.style.transition=fade?"opacity 2s ease":"none";void o.offsetWidth;o.style.opacity=1;
+ var a=document.getElementById("endStats");setTimeout(function(){a.style.opacity=1;a.style.transform="none"},fade?2400:900);try{history.replaceState(null,"","#end")}catch(e){}}
+var h=location.hash.slice(1);if(V[h])show(h);try{if(h=="end"||localStorage.getItem("escapeEnded1"))showEndCard(false)}catch(e){}if(h=="approach"){show("door");setTimeout(function(){show("skull");setTimeout(function(){document.getElementById("hPass").dispatchEvent(new Event("click"))},500)},1700)}
+</script><svg width="0" height="0" style="position:absolute"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d98c"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#8a6a26"/></linearGradient>
+<g id="arrowShape">
+ <rect x="-16" y="-40" width="256" height="80" fill="#fff" fill-opacity="0"/>
+ <g fill="none" stroke="#0d0905" stroke-linecap="round" opacity=".55"><path d="M18,0 H180" stroke-width="8"/><path d="M232,0 Q200,-7 172,-17 Q182,0 172,17 Q200,7 232,0Z" stroke-width="5" stroke-linejoin="round" fill="#0d0905"/></g>
+ <path d="M18,0 H180" stroke="#d9b45e" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+ <path d="M34,-5.5 H166 M34,5.5 H166" stroke="#c9a24b" stroke-width=".9" fill="none" opacity=".85"/>
+ <path d="M232,0 Q200,-7 172,-17 Q182,0 172,17 Q200,7 232,0Z" fill="url(#gold)" stroke="#3a2a0c" stroke-width=".9" stroke-linejoin="round"/>
+ <path d="M226,0 Q200,-3 182,-9" stroke="#fff1c4" stroke-width=".8" fill="none" opacity=".6"/>
+ <g transform="translate(6 0) scale(1.05)"><path d="M0,-13 Q2,-2 13,0 Q2,2 0,13 Q-2,2 -13,0 Q-2,-2 0,-13Z" fill="#f6e3aa" stroke="#0d0905" stroke-width=".8" stroke-opacity=".6"/></g>
+</g>
+</defs></svg>
+<script>/*UVPATCH:b1*/(function(){function U(sel,o){var e=document.querySelector(sel);if(e&&window.TileBank&&TileBank.uv)TileBank.uv(e,o||{})}
+U("#vDoor svg",{overlays:[{href:"word_uv.png",x:0,y:0,w:1932,h:2576}]});
+})();
+
+(function(){var q=location.search,m=q.match(/font=(\w+)/);if(m)document.body.classList.add("f"+m[1]);var e=q.match(/end=(\w+)/);if(e)setTimeout(function(){openDoors(e[1]=="rich")},600)})();
+
+;
+
+</script>
+</body></html>

@@ -957,6 +957,8 @@
       ZL_SYN = { mice: "mouse", geese: "goose", stag: "deer", hart: "deer", doe: "deer", buck: "deer", kitten: "cat", kitty: "cat", lambs: "sheep", gryphon: "griffin", seagull: "gull", ladybird: "ladybug", oxen: "ox" };
   /* the animals that appear in the room (reference sheets do not count); any six of them, in any order. Sparrow is its own animal (NOT accepted for bullfinch). */
   var ZL_ROOM = { elephant: "elephant", whale: "whale", "sperm whale": "whale", raven: "raven", crow: "raven", bullfinch: "bullfinch", "eurasian bullfinch": "bullfinch", lion: "lion", eagle: "eagle", aquila: "eagle", fish: "fish", turtle: "turtle", stag: "stag", bear: "bear", sparrow: "sparrow" };
+  var ZL_SHARK = false; try { ZL_SHARK = localStorage.getItem("escapeShark1") === "1"; } catch (e) {}
+  if (ZL_SHARK) { delete ZL_ROOM.whale; delete ZL_ROOM["sperm whale"]; ZL_ROOM["whale shark"] = "whale"; }   /* the Gershengorn game: the whale chest wears a whale shark, so a plain "whale" is not enough */
   /* where the player has seen each accepted animal: thumbnails in clues/th/ (shown beside a locked-in answer) */
   var ZL_TH = { fish: ["fish_seal", "fish_bm"], eagle: ["aquila"], raven: ["raven"], elephant: ["elephant"], turtle: ["tortoise", "turtle"], bullfinch: ["bullfinch"], whale: ["whale"], lion: ["lion_seal", "lion_chest"], bear: ["bear"], stag: ["stag_seal"] }, ZL_KL = "ctZlLocked1";
   function zlNorm(s) {
@@ -969,6 +971,7 @@
     if (cand.some(function (x) { return /^(dog|puppy|pup|hound|canine)$/.test(x); })) return { k: "dog" };
     for (var i = 0; i < cand.length; i++) if (ZL_LOCK.indexOf(cand[i]) >= 0) return { k: "lock" };
     for (i = 0; i < cand.length; i++) { var x = ZL_ROOM[cand[i]]; if (x) return { k: "ok", id: x }; }
+    if (ZL_SHARK && (cand.indexOf("whale") >= 0 || cand.indexOf("sperm whale") >= 0)) return { k: "whale" };
     return { k: "unknown" };
   }
   function zlockFlow(c, word, done, back) {
@@ -1030,6 +1033,7 @@
             else if (r.k === "dog") t = "\u2018Dog\u2019 is an option on the zodiac lock. We\u2019re looking for animals that appear in this room, but not on that lock.";
             else if (r.k === "empty") t = "Please name a creature.";
             else if (r.k === "lock") t = "This creature appears on Zodiac lock.";
+            else if (r.k === "whale") t = "IS it a whale? Or\u2026";
             else if (r.k === "unknown") t = "I don\u2019t see this animal anywhere.";
             else if (seen[r.id]) t = "You\u2019ve already named that one.";
             else { seen[r.id] = 1; lockRow(i, r.id); return; }

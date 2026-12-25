@@ -313,13 +313,14 @@ var h=location.hash.slice(1);if(IDS.indexOf(h)>=0)show(h);
 (function(){
 var ov=document.getElementById("bonusOv"),inn=document.getElementById("bonusIn"),K="escapeAnimalBonus1";
 var ROOM={elephant:["elephant"],whale:["whale","sperm whale"],raven:["raven","crow"],bullfinch:["bullfinch","eurasian bullfinch"],fish:["fish"],turtle:["turtle","tortoise"],stag:["stag"]};
+var SHARK=false;try{SHARK=localStorage.getItem("escapeShark1")==="1"}catch(e){}if(SHARK)ROOM.whale=["whale shark"]; /* the Gershengorn game: the whale chest wears a whale shark */
 var REF={dolphin:["dolphin"],bull:["bull"],swan:["swan"],scorpion:["scorpion"],wolf:["wolf"],worm:["worm"],beaver:["beaver"],sturgeon:["sturgeon"]};
 var BOTH={eagle:["eagle","aquila","aquila the eagle"],lion:["lion"],bear:["bear"],sparrow:["sparrow"]};
 var ZOD="rat ox oxen tiger rabbit hare bunny dragon snake serpent horse goat sheep lamb ram ewe monkey rooster cock cockerel pig hog swine puppy pup hound canine".split(" ");
 var RM=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
 function cands(s){var w=String(s||"").toLowerCase().replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim().replace(/^(a|an|the) /,"");if(!w)return[];var c=[w];if(/ies$/.test(w))c.push(w.slice(0,-3)+"y");if(/ves$/.test(w))c.push(w.slice(0,-3)+"f");if(/es$/.test(w))c.push(w.slice(0,-2));if(/s$/.test(w))c.push(w.slice(0,-1));return c}
 function find(cs,T){for(var k in T)for(var i=0;i<cs.length;i++)if(T[k].indexOf(cs[i])>=0)return k;return null}
-function kind(v){if(window.PU&&/^pusheen( the cat)?$/.test(String(v).toLowerCase().replace(/[^a-z ]/g,"").trim()))return{t:"pusheen",id:"pusheen"};var cs=cands(v);if(!cs.length)return{t:"empty"};var w=cs[0];if(/luci/.test(w))return{t:"luci",id:"luci"};if(cs.indexOf("phoenix")>=0)return{t:"phoenix",id:"phoenix"};if(/^(dog|puppy|pup|hound|canine)/.test(w)||cs.some(function(x){return ZOD.indexOf(x)>=0}))return{t:"zod"};
+function kind(v){if(window.PU&&/^pusheen( the cat)?$/.test(String(v).toLowerCase().replace(/[^a-z ]/g,"").trim()))return{t:"pusheen",id:"pusheen"};var cs=cands(v);if(!cs.length)return{t:"empty"};var w=cs[0];if(SHARK&&(cs.indexOf("whale")>=0||cs.indexOf("sperm whale")>=0))return{t:"whalewarn"};if(/luci/.test(w))return{t:"luci",id:"luci"};if(cs.indexOf("phoenix")>=0)return{t:"phoenix",id:"phoenix"};if(/^(dog|puppy|pup|hound|canine)/.test(w)||cs.some(function(x){return ZOD.indexOf(x)>=0}))return{t:"zod"};
  var k=find(cs,BOTH);if(k)return{t:"both",id:k};k=find(cs,ROOM);if(k)return{t:"room",id:k};k=find(cs,REF);if(k)return{t:"ref",id:k};return{t:"no"}}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function load(){var o={};try{o=JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){}o.r=o.r||[];o.f=o.f||[];o.bs=o.bs||[];if(o.b&&!o.bs[0]){o.bs[0]=o.b}o.b="";o.m=o.m||[];o.s1=!!o.s1;o.f=o.f.map(function(v){return v&&kind(v).t=="ref"?v:""});o.bs=o.bs.map(function(v){return v&&kind(v).t=="both"?v:""});return o}
@@ -362,7 +363,7 @@ window.bonusPopup=function(){var used=false,named=[];try{used=!!TileBank.flag("z
    save(S);lockIt(x);say(role=="myth"?"Yes! A creature of legend.":"Yes!",1300);return}
   if(k.t=="zod"){reject(x,"That one\u2019s already behind bars on the zodiac lock.");return}
   if(k.t=="room"||k.t=="ref"||k.t=="both"||k.t=="phoenix"||k.t=="luci"||k.t=="pusheen"){reject(x,"Perhaps not the right place for this one.");return}
-  reject(x,"Not one of ours.",1800)}
+  if(k.t=="whalewarn"){reject(x,"IS it a whale? Or\u2026",2600);return}reject(x,"Not one of ours.",1800)}
  sb.onclick=function(){var S=load();if(!(S.r.some(Boolean)||S.f.some(Boolean)||S.bs.some(Boolean))){say("Add an answer first.",1800);return}S.s1=true;save(S);say("Nice work! You\u2019ve banked some final points.",3400);
   sb.style.opacity=0;sb.style.pointerEvents="none";
   if(mw.style.display=="none"){var cur=sheet.offsetHeight;sheet.style.height=cur+"px";setTimeout(function(){sb.style.display="none";mw.style.opacity=0;mw.style.display="";var to=pin.offsetHeight;grow(sheet,to,1700,function(){ms[0].focus()});if(mw.animate)mw.animate([{opacity:0},{opacity:0,offset:.35},{opacity:1}],{duration:1700,fill:"forwards"});mw.style.opacity=1;setTimeout(function(){bot.scrollIntoView({behavior:"smooth",block:"end"})},300)},450)}else sb.style.display="none"};

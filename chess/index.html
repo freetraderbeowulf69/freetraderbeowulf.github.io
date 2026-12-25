@@ -28,7 +28,7 @@ svg.wide{max-width:min(100%,calc((100vh - 70px)*1.333))}
 .arr:hover,.arr:focus{filter:drop-shadow(0 0 8px #f6e3aa) drop-shadow(0 2px 3px #000c);outline:none}
 .al{animation:nl 1.8s ease-in-out infinite}.ar{animation:nr 1.8s ease-in-out infinite}
 @keyframes nl{50%{transform:translateX(-14px)}}@keyframes nr{50%{transform:translateX(14px)}}
-</style></head><body>
+.nul{fill:none;stroke:#ffd76a;stroke-width:5;stroke-linecap:round;pointer-events:none;opacity:.35;filter:drop-shadow(0 0 4px #ffd76a);animation:nulp 2.8s ease-in-out infinite}@keyframes nulp{50%{opacity:.85;filter:drop-shadow(0 0 10px #ffe38c)}}@media (prefers-reduced-motion:reduce){.nul{animation:none;opacity:.6}}</style></head><body>
 <svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d98c"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#8a6a26"/></linearGradient>
 <g id="arrowShape">
@@ -45,40 +45,39 @@ svg.wide{max-width:min(100%,calc((100vh - 70px)*1.333))}
  <div class="bar"><a class="roomlink" href="../left/index.html">&larr; Back to the room</a></div>
  <svg class="ph wide" viewBox="0 0 2212 1659"><image href="wide.jpg" width="2212" height="1659"/>
   <polygon class="hot" id="hTop" tabindex="0" role="button" aria-label="Look down at the chess table" points="968,708 1415,712 1505,1018 838,1015"/>
-  <polygon class="hot" id="hFront" tabindex="0" role="button" aria-label="Read the note taped to the table" points="1022,1018 1306,1020 1306,1048 1025,1044"/><a href="../left/far.html"><g class="arr al" tabindex="0" role="link" aria-label="Turn left towards the door and puzzle table"><g transform="translate(400,1250) scale(-1.5,1.5)"><use href="#arrowShape"/></g></g></a><a href="../bgn/index.html"><g class="arr ar" tabindex="0" role="link" aria-label="Turn right towards the middle of the room"><g transform="translate(1800,1250) scale(1.5,1.5)"><use href="#arrowShape"/></g></g></a></svg>
+  <polygon class="hot" id="hFront" tabindex="0" role="button" aria-label="Read the note taped to the table" points="960,1000 1390,1000 1400,1080 950,1082"/><path class="nul" d="M1030,1055 L1300,1057"/><a href="../left/far.html"><g class="arr al" tabindex="0" role="link" aria-label="Turn left towards the door and puzzle table"><g transform="translate(400,1250) scale(-1.5,1.5)"><use href="#arrowShape"/></g></g></a><a href="../bgn/index.html"><g class="arr ar" tabindex="0" role="link" aria-label="Turn right towards the middle of the room"><g transform="translate(1800,1250) scale(1.5,1.5)"><use href="#arrowShape"/></g></g></a></svg>
 </div>
 <div class="view hidden" id="vTop">
  <div class="bar"><button class="back" data-to="base">&larr; Back</button></div>
- <svg class="ph wide" viewBox="0 0 2212 1659"><image id="topImg" href="t_both.jpg" width="2212" height="1659"/>
+ <svg class="ph wide" viewBox="0 0 2212 1659"><image id="topImg" href="t_rook.jpg" width="2212" height="1659"/>
   <polygon class="hot" id="hGrid" tabindex="0" role="button" aria-label="Study the game on the board" points="662,468 1572,462 1650,1432 600,1432"/>
-  <polygon class="hot" id="hGlass" tabindex="0" role="button" aria-label="A tile in the wine glass" points="1590,200 1648,196 1652,252 1594,256"/>
   <polygon class="hot" id="hRook" tabindex="0" role="button" aria-label="A tile on the white rook" points="845,325 900,322 903,380 848,383"/></svg>
 </div>
 <div class="view hidden" id="vNote"><div class="candle c1"></div><div class="candle c2"></div><span id="motes"></span><div class="bar"><button class="back" data-to="base">&larr; Back</button></div>
- <div class="tag"><img src="note.png" alt="Can you finish a game you haven't really begun? Slow down. Pour yourself a drink."></div></div>
+ <div class="tag"><img src="../gt/note.png" alt="Can you finish a game you haven't really begun? Slow down. Pour yourself a drink."></div></div>
 <script src="../tilebank.js"></script>
 <script>
 (function(){
 var V={base:"vBase",top:"vTop",note:"vNote"};
 function show(v){if(v=="top")topRefresh();for(var k in V)document.getElementById(V[k]).classList.toggle("hidden",k!=v);window.scrollTo(0,0);try{history.replaceState(null,"",v=="base"?location.pathname:"#"+v)}catch(e){}}
 function on(id,f){var e=document.getElementById(id);e.addEventListener("click",f);e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();f()}})}
-var GID="chess-glass",RID="chess-rook";
+var RID="chess-rook";
 var POLY={both:"662,468 1572,462 1650,1432 600,1432",glass:"685,478 1592,480 1665,1440 620,1440",rook:"685,508 1582,508 1632,1470 615,1450",none:"668,495 1565,490 1648,1448 610,1448"};
 var RPOLY="868,372 920,370 922,424 872,428";
-function topRefresh(){var g=false,r=false;try{g=TileBank.has(GID);r=TileBank.has(RID)}catch(e){}
+function topRefresh(){var g=true,r=false;try{r=TileBank.has(RID)}catch(e){}
  var k=(!g&&!r)?"both":(g&&!r)?"rook":(!g&&r)?"glass":"none";
  var img={both:"t_both.jpg",glass:"t_glass.jpg",rook:"t_rook.jpg",none:"t_none.jpg"}[k];
  document.getElementById("topImg").setAttribute("href",img);
  document.getElementById("hGrid").setAttribute("points",POLY[k]);
  document.getElementById("hRook").setAttribute("points",k=="rook"?RPOLY:"845,325 900,322 903,380 848,383");
- document.getElementById("hGlass").style.display=(g?"none":"");document.getElementById("hRook").style.display=(r?"none":"")}
+ document.getElementById("hRook").style.display=(r?"none":"")}
 topRefresh();try{TileBank.onChange(topRefresh)}catch(e){}
 on("hTop",function(){show("top")});on("hFront",function(){show("note")});
 on("hGrid",function(){location.href="game.html"});
-on("hGlass",function(){TileBank.offer(GID,TileBank.randLetter(GID))});
+
 on("hRook",function(){TileBank.offer(RID,TileBank.randLetter(RID))});
 [].forEach.call(document.querySelectorAll(".back"),function(b){b.onclick=function(){show(b.getAttribute("data-to")||"base")}});
 (function(){var m=document.getElementById("motes");for(var i=0;i<14;i++){var e=document.createElement("i");e.className="mote";var z=2+Math.random()*3;e.style.cssText="left:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(11+Math.random()*12)+"s;animation-delay:-"+(Math.random()*20)+"s";m.appendChild(e)}})();
-var h=location.hash.slice(1);if(V[h])show(h);
+function nulOff(){[].forEach.call(document.querySelectorAll(".nul"),function(e){e.style.display="none"})}var NF=/[?&]from=lounge/.test(location.search)?"noteReadGlobe":"noteReadChess";try{if(TileBank.flag("noteReadChess"))nulOff()}catch(e){}var _show=show;show=function(v){if(v=="note"){try{TileBank.setFlag(NF,true)}catch(e){}if(NF=="noteReadChess")nulOff()}return _show.apply(this,arguments)};var h=location.hash.slice(1);if(V[h])show(h);if(/[?&]from=lounge/.test(location.search)){var nb=document.querySelector("#vNote .back");if(nb){nb.onclick=function(){location.href="../lounge/index.html#globe"}}}
 })();
 </script></body></html>

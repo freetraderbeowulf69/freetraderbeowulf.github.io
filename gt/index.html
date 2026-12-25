@@ -24,12 +24,12 @@ svg.tall{max-width:min(100%,calc((100vh - 70px)*0.75))}
 #v_note .tag{position:relative;z-index:2;width:min(92vw,900px);padding:10px;border-radius:3px;background:#0e0804;box-shadow:0 0 0 1px #cdb98f,0 0 0 6px rgba(0,0,0,.35),0 18px 44px rgba(0,0,0,.75),0 0 60px rgba(255,170,70,.12)}
 #v_note .tag img{display:block;width:100%;height:auto}
 @media (prefers-reduced-motion:reduce){#v_note .candle,#v_note .mote{animation:none}#v_note .mote{display:none}}
-</style></head><body>
+.nul{fill:none;stroke:#ffd76a;stroke-width:7;stroke-linecap:round;pointer-events:none;opacity:.35;filter:drop-shadow(0 0 4px #ffd76a);animation:nulp 2.8s ease-in-out infinite}@keyframes nulp{50%{opacity:.85;filter:drop-shadow(0 0 10px #ffe38c)}}@media (prefers-reduced-motion:reduce){.nul{animation:none;opacity:.6}}</style></head><body>
 <div class="view" id="v_main"><div class="bar"><a class="roomlink" href="../index.html#room">&larr; Back to the room</a></div>
  <svg class="ph tall" viewBox="0 0 1932 2576"><image href="main.jpg" width="1932" height="2576"/>
   <polygon class="hot" id="hGlobe" tabindex="0" role="button" aria-label="The globe" points="582,233 815,198 1165,198 1339,349 1374,699 1281,932 1165,1025 1165,1165 1223,1269 582,1281 606,1025 582,582"/>
   <polygon class="hot" id="hTiles" tabindex="0" role="button" aria-label="The mahjong tiles" points="0,1456 582,1339 1165,1328 1630,1339 1932,1514 1932,2096 1747,2317 1281,2329 815,2364 349,2329 0,2038"/>
-  <polygon class="hot" id="hInspect" tabindex="0" role="button" aria-label="Inspect note" points="291,2387 1572,2387 1689,2481 1281,2562 699,2562 233,2469"><title>Wonder if there's a bottle of something nice around here...</title></polygon></svg></div>
+  <polygon class="hot" id="hInspect" tabindex="0" role="button" aria-label="Inspect note" points="450,2370 560,2357 650,2390 750,2415 900,2437 1000,2447 1100,2445 1250,2427 1350,2395 1420,2370 1455,2357 1560,2380 1560,2480 1455,2492 1420,2505 1350,2530 1250,2562 1100,2576 1000,2576 900,2572 750,2550 650,2525 560,2492 450,2470"><title>Wonder if there's a bottle of something nice around here...</title></polygon><path class="nul" d="M560,2446 L650,2479 L750,2504 L900,2526 L1000,2536 L1100,2534 L1250,2516 L1350,2484 L1420,2459 L1455,2446"/></svg></div>
 <div class="view hidden" id="v_table"><div class="bar"><button class="go" data-to="main">&larr; Back</button></div>
  <svg class="ph" viewBox="0 0 2576 1932"><image href="top.jpg" width="2576" height="1932"/>
   <polygon class="hot" id="hNoteTop" tabindex="0" role="button" aria-label="Read the note taped to the table" points="987,1636 1397,1612 1793,1578 1822,1624 1723,1688 1374,1711 978,1723"/></svg></div>
@@ -53,17 +53,18 @@ function show(v){[].forEach.call(document.querySelectorAll(".view"),function(e){
 function on(e,f){e.addEventListener("click",f);e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();f()}})}
 function toGlobe(){location.href="../globe/index.html"}
 var ID="globe-tile";
-function banked(){try{return TileBank.flag("globeLifted")||TileBank.has(ID)}catch(e){return false}}
+function banked(){try{if(TileBank.has(ID)){TileBank.setFlag("took:globe-tile",true);return true}return !!TileBank.flag("took:globe-tile")}catch(e){return false}}
 function overShow(){$("overImg").setAttribute("href",banked()?"over2.jpg":"over.jpg");$("hTile").style.display=banked()?"none":"";show("over")}
 on($("hTiles"),overShow);
 on($("hTilesOver"),function(){location.href="../mj/index.html#tiles"});
-(function(){function sync(){try{$("hInspect").style.display=TileBank.flag("bottleLock")?"none":""}catch(e){}}sync();window.addEventListener("pageshow",sync);window.addEventListener("focus",sync)})();
-on($("hInspect"),function(){TileBank.ask({title:"The note",text:"Inspect note?",yes:"Inspect note",no:"Not now"},function(){show("note")},function(){})});
+on($("hInspect"),function(){show("note")});
 on($("hNoteTop"),function(){show("note")});
 on($("hGlobe"),function(){if(banked()){toGlobe();return}
  TileBank.ask({title:"The globe",text:"What would you like to do with the globe?",yes:"Lift globe",no:"Spin globe",equal:true},function(){show("lift")},toGlobe)});
 function bankIt(){TileBank.offer(ID,TileBank.randLetter(ID));
- var n=0,t=setInterval(function(){n++;if(TileBank.has(ID)){clearInterval(t);TileBank.setFlag("globeLifted",true);setTimeout(function(){show("lift2")},900)}else if(n>240)clearInterval(t)},250)}
-on($("hTile"),bankIt);on($("hLiftTile"),bankIt);
-var h=location.hash.slice(1);if(h=="over")overShow();else if(["table","note","lift","lift2"].indexOf(h)>=0)show(h);else show("main");(function(){var m=document.getElementById("motes");for(var i=0;i<14;i++){var e=document.createElement("i");e.className="mote";var z=2+Math.random()*3;e.style.cssText="left:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(11+Math.random()*12)+"s;animation-delay:-"+(Math.random()*20)+"s";m.appendChild(e)}})();
+ var n=0,t=setInterval(function(){n++;if(TileBank.has(ID)){clearInterval(t);TileBank.setFlag("globeLifted",true);TileBank.setFlag("took:globe-tile",true);setTimeout(function(){show("lift2")},900)}else if(n>240)clearInterval(t)},250)}
+function bankOver(){TileBank.offer(ID,TileBank.randLetter(ID));
+ var n=0,t=setInterval(function(){n++;if(TileBank.has(ID)){clearInterval(t);TileBank.setFlag("globeLifted",true);TileBank.setFlag("took:globe-tile",true);setTimeout(overShow,700)}else if(n>240)clearInterval(t)},250)}   /* the tile seen from above: stay on the overhead photo, now without the tile */
+on($("hTile"),bankOver);on($("hLiftTile"),bankIt);
+function nulOff(){[].forEach.call(document.querySelectorAll(".nul"),function(e){e.style.display="none"})}try{if(TileBank.flag("noteReadGlobe"))nulOff()}catch(e){}var _show=show;show=function(v){if(v=="note"){try{TileBank.setFlag("noteReadGlobe",true)}catch(e){}nulOff()}return _show.apply(this,arguments)};var h=location.hash.slice(1);if(h=="over")overShow();else if(h=="lift2"&&!banked())show("lift");else if(["table","note","lift","lift2"].indexOf(h)>=0)show(h);else show("main");(function(){var m=document.getElementById("motes");for(var i=0;i<14;i++){var e=document.createElement("i");e.className="mote";var z=2+Math.random()*3;e.style.cssText="left:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;animation-duration:"+(11+Math.random()*12)+"s;animation-delay:-"+(Math.random()*20)+"s";m.appendChild(e)}})();
 </script></body></html>

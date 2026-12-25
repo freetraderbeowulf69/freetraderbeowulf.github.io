@@ -15,7 +15,7 @@
   var TIMING = { flood: 9000, skullIn: 1300, deadText: 900, hold: 3800, dissolve: 1600 };
   var FACE = [1, 1, 1, 1, -1, 1, -1];   /* mouse1.webp ... mouse7.webp */
   var MICE = 400, MAXLIVE = 120;
-  var running = false, test = false, stage, spawnT, timers = [];
+  var running = false, test = false, stage, spawnT, timers = [], sfx = null;
 
   function later(f, ms) { var t = setTimeout(f, ms); timers.push(t); return t; }
   function reduced() { return window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches; }
@@ -53,7 +53,7 @@
       "@keyframes lmRumble{0%{transform:translate(0,0)}50%{transform:translate(1px,-1px)}100%{transform:translate(0,0)}}";
     document.head.appendChild(c);
   }
-  var SKULL = '<img src="' + BASE + 'lm/skull.webp" alt="" style="width:100%;height:auto;display:block">';
+  var SKULL = '<img src="' + ((window.PU && PU.lm) || (BASE + 'lm/skull.webp')) + '" alt="" style="width:100%;height:auto;display:block">';
 
   /* mice 1-6 are real mice, mouse 7 is the computer mouse: it comes only after six real mice, then once for every six real ones, never twice in a row */
   var realSince = 0, lastReal = -1, lastWasComp = false, noComp = false, thr = 6;
@@ -99,6 +99,7 @@
     stage.querySelector(".lmShout").textContent = TXT.shout; stage.querySelector(".lmDead").textContent = TXT.dead;
     document.body.appendChild(stage);
     if (!test) setEnd();
+    try { var m = localStorage.getItem("escapeMute1") == "1"; if (!m) { sfx = new Audio(BASE + "lm/lasers.mp3"); sfx.preload = "auto"; sfx.volume = .85; } } catch (e) {}
     var imgs = [], left = 7, started = false;
     function go() { if (started) return; started = true; flood(imgs); }
     for (var i = 0; i < 7; i++) (function (i) { var im = new Image(); im.onload = im.onerror = function () { if (--left == 0) go(); }; im.src = BASE + "lm/mouse" + (i + 1) + ".webp"; imgs[i] = im; })(i);
@@ -106,6 +107,7 @@
   }
   function flood(imgs) {
     var shout = stage.querySelector(".lmShout"), rd = reduced(), n = 0, t0 = performance.now();
+    if (sfx) { try { var pp = sfx.play(); if (pp && pp.catch) pp.catch(function () {}); } catch (e) {} }   /* the zaps, crashes' worth of timing: the sound file follows the same 9.2s as the flood, then the skull's thud */
     if (!rd) stage.classList.add("lmShakeAll");
     shout.classList.add("on"); if (rd) shout.style.animation = "lmPop .4s forwards";
     /* the six mice first, one after another, then the flood thickens until the skull comes */
@@ -135,7 +137,7 @@
   function finish() {
     var black = stage.querySelector(".lmBlack"); black.classList.add("on");
     later(function () {
-      if (test) { timers.forEach(clearTimeout); timers = []; stage.remove(); stage = null; running = false; return; }
+      if (test) { timers.forEach(clearTimeout); timers = []; try { if (sfx) sfx.pause(); } catch (e) {} sfx = null; stage.remove(); stage = null; running = false; return; }
       try { sessionStorage.setItem("lmDissolve1", "1"); } catch (e) {}
       location.href = BASE + "exit/index.html#cred";
     }, TIMING.dissolve + 200);

@@ -24,111 +24,10 @@
    The progressive clue sequences for each CATS entry are written as tiers, exactly like TREE threads. Until a sequence has text, picking that entry gives nothing and spends nothing.
 */
 (function () {
-  var CFG = { maxOptions: 6, cooldownMinutes: 10 /* one clue per valid trade, at most this often */, alwaysAllow: ["TWEEZES"] /* real words the frequency data wrongly calls obscure */, minCommon: 2.2 /* words rarer than this (Zipf scale) are refused as too obscure */, spendTiles: false /* tiles stay on the rack after a trade; each word can only be used once */ };
+  var CFG = { cooldownMinutes: 5 /* one trade (one clue) per five minutes, at most */, blocked: ["ABACTOR", "ABIGAIL", "ACOLDED", "ACROAMA", "ADYTUMS", "ALBUGOS", "ANLACES", "APORIAS", "ARGYLLS", "ATABALS", "AUMBRYS", "BAFFIES", "BARMOTE", "BELDAME", "BEZOARS", "BOBACHE", "BOMBAST", "BRACHES", "BROCHAN", "BUMBOAT", "CACIQUE", "CAITIFF", "CALYCES", "CARKING", "CHALAZA", "CHYLDER", "CLEPSYD", "COEVALS", "CRWTHED", "CULVERT", "DIRIGES", "DUDGEON", "ECTYPES", "ELDINGS", "ELDRICH", "EPACTAL", "EXUVIAE", "FARDELS", "FEAZING", "FYLFOTS", "GALOOTS", "GAUFFER", "GAVOTTE", "GIMCRAC", "GNOMONS", "HAVEREL", "JARGONS", "JESSANT", "KIBELED", "KIRTLED", "LACHRYM", "LURDANE", "MALKINS", "ORISONS", "ORPHREY", "SCONCES", "THORPES", "WIGHTLY", "YCLEPED", "ZEMSTVO"] /* tier 5 and tier 6 archaic / ultra-rare words: never accepted */, alwaysAllow: ["TWEEZES", "INANITY", "HALCYON", "JUICERS"] /* real words the frequency data wrongly calls obscure */, minCommon: 2.2 /* words rarer than this (Zipf scale) are accepted but flagged with a warning */, spendTiles: false /* tiles stay on the rack after a trade; each word can only be used once */ };
 
   /* ---------- THE TREE (draft text: rewrite freely; keep the ids) ---------- */
-  var TREE = [
-    /* ===== baseline ===== */
-    { id: "start", area: "The Room", label: "Where do we begin?", pri: 9, hide: ["tiles>=6"], tiers: [
-      { text: "Walk the walls. Anything that glows when you hover over it can be tapped. Scrabble tiles hide in containers, behind objects and behind locks. Bank each one as you find it." },
-      { text: "Items (keys, a UV light, a letter) go in your Items tab and are used on locks elsewhere in the room. Tiles go in the Tile Bank, and the Tile Racks are where you spell words." } ] },
-    { id: "tiles", area: "The Room", label: "We can't find any more tiles", pri: 5, when: ["tiles>=2", "tiles<=29"], tiers: [
-      { text: "Revisit places you have only seen from a distance. Many objects open to a close-up, and a close-up can open to another." },
-      { when: ["tiles>=8"], text: "Tiles are hidden by the hearth (candles, a portrait, a note), on the shelf (boxes and an elephant), in the clock, at the chess table, under the globe, in the turtle, and on the tea tray." } ] },
-    { id: "sheets", area: "The Room", label: "What are the reference sheets for?", pri: 4, when: ["sheets"], tiers: [
-      { text: "Each reference sheet decodes a puzzle somewhere in the room. When a lock or a message uses symbols, pictures or odd words, check which sheet shares them." } ] },
-
-    /* ===== the hearth wall ===== */
-    { id: "hearthtiles", area: "Hearth Wall", label: "Tiles by the hearth", pri: 6, when: ["missing:candle-tile-l|candle-tile-r|portrait-tile|note-tile"], tiers: [
-      { text: "Four tiles are hidden above the hearth: among the candles on the left, among the candles on the right, in the framed portrait, and with the note at the centre." } ] },
-    { id: "chart", area: "Hearth Wall", label: "The star chart", pri: 7, tiers: [
-      { text: "The star chart above the mantle rewards a closer look. Tap into it, and tap into its close-ups." },
-      { when: ["item:uv-light"], text: "Use your UV light while you are close to the chart. Some stars only show under it." },
-      { text: function () { return "Look for the constellation " + starName() + ". It is named on the chart, but its stars are not joined up, so it only shows under the UV light."; } } ] },
-    { id: "fire", area: "Hearth Wall", label: "The fireplace", pri: 6, hide: ["item:fire-letter"], tiers: [
-      { text: "Something beside the hearth is meant for stirring the fire." },
-      { text: "Stoke the fire with the poker, then look closer at the flames. Something inside is not a log." } ] },
-    { id: "letter", area: "Hearth Wall", label: "The letter from the fire", pri: 8, when: ["item:fire-letter"], tiers: [
-      { text: "The letter was written to a daughter. Read it slowly and notice which words are marked." },
-      { todo: true } ] },
-    { id: "portrait", area: "Hearth Wall", label: "The framed portrait", pri: 4, hide: ["flag:whoAreYou"], tiers: [
-      { text: "The portrait on the mantle is more than decoration. Look at its back and its side." },
-      { todo: true } ] },
-
-    /* ===== light ===== */
-    { id: "uv", area: "The Lightbox Chest", label: "A UV light?", pri: 8, hide: ["item:uv-light"], tiers: [
-      { text: "A UV light is locked inside the lightbox chest. Its beam shows hidden marks on charts, the globe, the lunar chart and posters." },
-      { when: ["!flag:lightboxOpen"], text: "The lightbox chest opens with a sequence. Look for a pattern repeated elsewhere in the room." },
-      { todo: true } ] },
-
-    /* ===== first painting / the whale ===== */
-    { id: "whale", area: "Painting One", label: "The whale box", pri: 7, hide: ["flag:whaleOpen"], tiers: [
-      { text: "A box on the first painting's wall needs a key. Think of a famous whale." },
-      { when: ["!item:moby-key"], text: "Look on the shelf. A key is hidden among the Moby Dick things." },
-      { when: ["item:moby-key"], text: "You are carrying the Moby Dick key. Use it on the whale box on the first painting's wall." } ] },
-
-    /* ===== the shelf, the clock and the chest ===== */
-    { id: "shelf", area: "The Shelf", label: "Tiles on the shelf", pri: 5, when: ["missing:box-O|box-X|elephant-C|mobybox-E|oldbook-o"], tiers: [
-      { text: "The shelf hides five tiles: in the boxes, with the elephant and inside an old book." } ] },
-    { id: "clock", area: "The Clock", label: "The clock", pri: 5, when: ["missing:clock-t1|clock-t2|clock-t3"], tiers: [
-      { text: "Inspect the clock from the side. Something on it can be opened." },
-      { text: "Three tiles sit inside the opened clock." } ] },
-    { id: "chest", area: "The Chest", label: "The locked chest", pri: 6, hide: ["flag:chestOpen"], tiers: [
-      { text: "The chest needs a key. Keys are carried, not guessed." },
-      { when: ["!item:clock-key"], text: "A key to the chest is connected to the clock." } ] },
-    { id: "diary", area: "The Chest", label: "The locked book", pri: 6, when: ["flag:diaryOut"], hide: ["flag:diaryUnlocked"], tiers: [
-      { text: "The locked book opens with a seven-letter word." },
-      { todo: true }, { todo: true } ] },
-    { id: "cipher", area: "The Chest", label: "The cipher", pri: 6, when: ["item:chest-cipher"], tiers: [
-      { text: "A reference sheet translates the cipher's symbols." },
-      { todo: true } ] },
-
-    /* ===== the front corner, birdcage and stand ===== */
-    { id: "cryptex", area: "Front Corner", label: "The cryptex", pri: 6, hide: ["flag:cryptexOpen"], tiers: [
-      { text: "The cryptex wants a word. Its rings are the only clue to its spelling; the word itself lives somewhere else in the room." },
-      { todo: true }, { todo: true } ] },
-    { id: "zodiac", area: "Front Corner", label: "The animal-symbol lock", pri: 6, hide: ["flag:zodiacLock"], tiers: [
-      { text: "The lock with animal symbols pairs with the Chinese Zodiac reference sheet." },
-      { todo: true }, { todo: true } ] },
-    { id: "animalchest", area: "Birdcage & Stand", label: "The animal chest", pri: 5, hide: ["flag:animalChestOpen"], tiers: [
-      { text: "The animal chest takes a code. Look at which animals are shown around the room, and in what order." },
-      { todo: true }, { todo: true } ] },
-    { id: "birdcage", area: "Birdcage & Stand", label: "The birdcage", pri: 6, hide: ["flag:birdcageOpen"], tiers: [
-      { text: "The birdcage lock takes a key. Keys come out of containers you have already solved." },
-      { when: ["item:cryptex-key"], text: "You are carrying a key from the cryptex. Try it on the birdcage lock." } ] },
-    { id: "birddoor", area: "Birdcage & Stand", label: "The little door", pri: 5, hide: ["flag:birdDoorOpen"], tiers: [
-      { text: "The door by the birdcage has its own key." },
-      { when: ["item:door-key"], text: "You are carrying the door key. Use it on the door beside the birdcage." } ] },
-
-    /* ===== tiles that need a particular action ===== */
-    { id: "globe", area: "The Globe Table", label: "The globe table", pri: 5, hide: ["flag:globeLifted"], tiers: [
-      { text: "Something is hidden underneath the globe. Try lifting it." } ] },
-    { id: "turtle", area: "The Left Side", label: "The turtle", pri: 4, hide: ["flag:turtleEmptied"], tiers: [
-      { text: "The turtle is hollow, and it is not empty." } ] },
-    { id: "tea", area: "The Tea Tray", label: "The tea tray", pri: 4, when: ["!tile:butter-tile"], tiers: [
-      { text: "Look at everything on the tea tray, including the butter." } ] },
-    { id: "bgcup", area: "Backgammon & Go", label: "The backgammon cups", pri: 6, when: ["missing:bgn-die-R|bgn-die-L"], tiers: [
-      { when: ["!tile:bgn-die-R"], text: "Start with the cup on the right side of the board. Cast its die." },
-      { when: ["tile:bgn-die-R"], text: "With the right die banked, the left cup is ready to cast." } ] },
-    { id: "godrawers", area: "Backgammon & Go", label: "The Go board", pri: 6, when: ["missing:bgn-go-black|bgn-go-white"], tiers: [
-      { text: "The Go board has two drawers, one on each side of it. A golden knob opens one." } ] },
-    { id: "chess", area: "The Chess Table", label: "The chess table", pri: 5, when: ["missing:chess-glass|chess-rook"], tiers: [
-      { text: "Two tiles hide at the chess table: one by a glass, one with a rook." } ] },
-    { id: "puzzle", area: "Puzzle Table", label: "The puzzle pieces", pri: 6, hide: ["flag:puzzleSolved"], tiers: [
-      { text: "The loose pieces on the puzzle table join together into one shape." },
-      { todo: true } ] },
-    { id: "puzzle2", area: "Puzzle Table", label: "The finished puzzle", pri: 7, when: ["flag:puzzleSolved"], tiers: [
-      { text: "Turn the assembled pieces over. The other side carries letters." } ] },
-
-    /* ===== the Mary Oliver / harvest-moon sequence, and the compass ===== */
-    { id: "oliver", area: "Mary Oliver", label: "The poem and the harvest moon", pri: 7, tiers: [
-      { text: "This sequence asks for a date and a latitude." },
-      { text: "The date is November 5th, and the latitude is 42 degrees North." } ] },
-    { id: "compass", area: "The Compass", label: "The compass", pri: 7, when: ["flag:gramoSeen"], tiers: [
-      { text: "Point the needle first, then choose the right dragon. Both the direction and the colour matter." },
-      { text: "The direction is the one every traveller learns first. Think of where the needle always wants to point." },
-      { text: "North, and the red dragon." } ] }
-  ];
+  var TREE = [];   /* the old Dealer’s Choice draft threads were removed: they were not written by the designer. */
 
   /* ---------- where the player has been ---------- */
   var KS = "clueSeen1";
@@ -198,7 +97,7 @@
   }
   function chessClue() {
     var p = phase();
-    if (p === "A") { var u = underHint(CHESS); if (u) return u; if (!tk("cht.a1")) return mk("cht.a1", CHESS, "A game of kings, a game of sparrows. Perhaps some wine will point an arrow."); if (!tk("cht.a2")) return mk("cht.a2", CHESS, SHARED_A2); return null; }
+    if (p === "A") { var u = underHint(CHESS); if (u) return u; if (!tk("cht.a1")) return mk("cht.a1", CHESS, "A game of kings, a game of sparrows. Uncork a bottle. Let it be your arrow."); if (!tk("cht.a2")) return mk("cht.a2", CHESS, SHARED_A2); return null; }
     if (p === "B") return null;          /* (the clue for this stage has not been written yet) */
     if (p === "C") return tk("cht.c1") ? null : mk("cht.c1", CHESS, "*A game of sparrows guides the way*...perhaps this is not yet the game to play.");
     if (test("scroll")) return null;
@@ -216,7 +115,7 @@
     if (test("mjall")) return tk("mjt.c2") ? null : mk("mjt.c2", MJ, "By sorting tiles you’ve made a good bet, but how many tiles are in each set?");
     return tk("mjt.c1") ? null : mk("mjt.c1", MJ, "What’s gone will lead you through…but which of these to pursue?");
   }
-  function wineClue() { return tk("winetime.1") ? null : mk("winetime.1", WINE, "Is it time for a drink?"); }
+  function wineClue() { return tk("winetime.1") ? null : mk("winetime.1", WINE, "Is it __time__ for a drink?"); }
   function choosePhase(o, word, done, back) { if (PEEK) { PEEK.o = o && o.text ? o : null; return; } if (!o || !o.text) return nothing(word, back); choose(word, o, done); }
 
   /* Message in a bottle: the first time, a pointer back to the message (or, if the message is still out, the two clues are linked); after that, a choice of whichever of when / where / what is still unsolved */
@@ -238,7 +137,7 @@
   }
   var PICASSO = "“Every now and then one paints a picture that seems to have opened a door and serves as a stepping stone to other things…” (Pablo Picasso)\n\nI wonder what sort of things these pictures lead to…";
   var CATS = [
-    { id: "cards", area: "The playing cards", label: "The playing cards", when: ["seen:cards/deck.html"], tiers: TD(),
+    { id: "cards", area: "The playing cards", label: "The playing cards", when: ["seen:cards/deck.html"], show: function () { return (+jget("deckLv1", 0) || 0) < 5; }, tiers: TD(),
       custom: function (c, word, done, back) { return cardsFlow(c, word, done, back); } },
     { id: "chess", area: "The chess table", label: "The chess table", when: ["!scroll"], tiers: TD(), show: function () { return tableSeen() && (chessShows() || !!chessKey()); },
       custom: function (c, word, done, back) { return chessFlow(c, word, done, back); } },
@@ -250,7 +149,7 @@
       custom: function (c, word, done, back) { return goBgFlow(c, word, done, back, "go"); } },
     { id: "gobgm", area: "Backgammon", label: "Backgammon", when: ["seen:bgn/#table", "flag:bgn:flipped", "flag:bgn:qr"], hide: ["wt:C"], tiers: TD(),
       custom: function (c, word, done, back) { return goBgFlow(c, word, done, back, "bg"); } },
-    { id: "portraits", area: "The three portraits", label: "The three portraits", when: ["seenre:^(p1n/$|fc/$|corner/#(near|paint|paintW|note))"], tiers: [
+    { id: "portraits", area: "The three portraits", label: "The three portraits", when: ["seenre:^(p1n/$|fc/$|corner/#(near|paint|paintW|note))"], hide: ["paintings>=3"], tiers: [
       { opt: true, when: ["!seenre:^st/#painting"], text: PICASSO },
       { when: ["seen:st/#painting-1", "seen:st/#painting-2", "seen:st/#painting-3", "paintings>=1"], text: "Interesting. It appears in this case, a picture is not worth a thousand words, but only one. A one word answer satisfied at least one portrait puzzle. Perhaps this is true for all three…" } ] },
     { id: "whoareyou", area: "Who are you?", label: "Who are you?", when: ["paintings>=3", "!flag:whoAreYou"], tiers: [
@@ -267,9 +166,9 @@
     { id: "anna", area: "Anna’s code", label: "Anna’s code", when: ["flag:whoAreYou", "!flag:chestOpen"], tiers: TD(),
       custom: function (c, word, done, back) { return annaFlow(c, word, done, back); } },
     { id: "veritas", area: "The “Veritas” chest", label: "The “Veritas” chest", when: ["seenre:^(fc/#(inner|chest|chestclose|lock)|chest/)"], hide: ["flag:chestOpen"], tiers: [
-      { when: ["!flag:chestNoteSeen"], text: "Can you open a chest you haven’t properly inspected?" } ] },
+      { when: ["!flag:chestNoteSeen"], text: "Can you open a thing you haven’t properly inspected?" } ] },
     { id: "clearchest", area: "The clear chest", label: "The clear chest", when: ["seenre:^(fc/#(inner|lbclose|lbnote)|lb/)"], hide: ["flag:lightboxOpen", "taken:clearchest.2"], tiers: [
-      { opt: true, when: ["!seen:fc/#lbnote"], text: "You can see through this chest. But have you looked *inside*?" },
+      { opt: true, when: ["!seen:fc/#lbnote"], text: "You can see right through this chest! But have you looked *inside* it?" },
       { when: ["seen:fc/#lbnote", "!jigflipped"], text: "Seems like you have all the pieces you need. If you need help putting them together, give me another word. I love a good puzzle." } ] },
     { id: "jigsaw", area: "Jigsaw puzzle", label: "Jigsaw puzzle", when: ["taken:clearchest.2"], hide: ["flag:lightboxOpen"], tiers: [{ todo: true }],
       action: { ask: "Exchange clue for help with jigsaw puzzle?", log: "I put five more of the jigsaw pieces together for you.", intro: "Great. Give me one second…(I’m good at puzzles)", go: "puz/index.html#jigassist" } },
@@ -280,7 +179,7 @@
         intro: "Excellent. Sure enough, six animals that appear on this lock still remain on the loose. But I’ve tagged them throughout this room. Should be easy enough to find them…if you know where to [[look]].",
         before: function () { try { TB().setFlag("zodiacHelp", true); } catch (e) {} } } },
     { id: "cryptex", area: "The cryptex", label: "The cryptex", when: ["flag:zodiacLock", "seenre:^fc/#(cryout|cryptex|cryopen|crytube)"], hide: ["flag:cryptexOpen"], tiers: [
-      { text: "If you can make a seven letter word, sure you can think of one with only SIX." } ] },
+      { text: "If you can make a seven letter word, surely you can think of one with only six. How many animals that appear in this room can you spell with only six letters?" } ] },
     { id: "wine", area: "The wine bottle", label: "The wine bottle", when: [], tiers: TD(), show: function () { return wineShows(); },
       custom: function (c, word, done, back) { return choosePhase(wineClue(), word, done, back); } },
     { id: "msgbottle", area: "Message in a bottle", label: "Message in a bottle", when: ["seen:bottle/oliver.html", "!flag:gramoSeen"], tiers: TD(),
@@ -297,12 +196,12 @@
 
   /* Dealer's Choice: first the preliminary clues whose conditions hold (one at random), then one notebook nudge, then a random clue from whatever the player has open. */
   var DEALER = [
-    { id: "portraits.1", when: ["!seenre:^st/#painting"], text: PICASSO },
+    { id: "portraits.1", when: ["!seenre:^st/#painting", "paintings<=2"], text: PICASSO },
     { id: "under.1", when: ["tables>=2", "!seen:bottle/"], text: UNDER_TXT },
     { id: "dc.walls", when: ["!found:lightbox", "!found:cipher", "seenre:^(right/|wall/|corner/#(near|paint|paintW|note)|p1n/|fw/)"], text: "So much history on these walls. And inside them, if you know where to look…" },
     { id: "dc.chests", when: ["chests>=1", "chests<=2"], text: function () { return chestsFound() === 1 ? "You’ve found one hidden chest. Can you find another?" : "You’ve found two hidden chests. Can you find the last one?"; } }
   ];
-  var DEALER_FIRE = { id: "whoareyou.1", when: ["!seen:fw/#letter"], text: "Brrr, it’s getting cold in here! Has someone let the fire go out?" };   /* only once every clue above is used up */
+  var DEALER_FIRE = { id: "whoareyou.1", when: ["!seen:fw/#letter", "!flag:whoAreYou"], text: "Brrr, it’s getting cold in here! Has someone let the fire go out?" };   /* only once every clue above is used up */
   var DEALER_LAST = { id: "dc.notebook", text: "I see you have a notebook. If you use it, I may be able to help you." };
   var ANNA = { id: "anna.1", when: ["flag:whoAreYou", "!flag:chestOpen"] };   /* the three diary numbers are earned (Anna is known) but the Veritas chest, and so the diary, is not open yet */
   function annaClue() {
@@ -317,11 +216,24 @@
     options().forEach(add);
     return pool;
   }
+  /* when the menu would otherwise be empty: nudge the player toward an area they have not opened yet (Dealer\u2019s Choice only) */
+  function seeAllOptions() {
+    var out = [], tk0 = taken();
+    if (menuEntries().length) return out;
+    var add = function (id, tail) { if (tk0.indexOf("dc.see." + id) < 0) out.push({ id: "dc.see." + id, text: "Have you really seen everything in this room yet? How about " + tail }); };
+    if (!hasSeenRe("^shelf/")) add("book", "curling up with a good book?");
+    if (!hasSeenRe("^st/#painting")) add("art", "taking in some fine art?");
+    if (!hasSeenRe("^(globe/|chess/|gt/|bgn/#table)")) add("game", "trying your hand at a game table?");
+    if (!hasSeenRe("^bottle/")) add("drink", "pouring yourself a drink?");
+    if (chestsFound() < 3) add("snoop", "we do some *real* snooping. I bet this room is full of secrets.");
+    return out;
+  }
   function dealerOffer() {
     var tk = taken(), mk = function (d) { return { id: d.id, area: "Dealer’s Choice", label: "", text: typeof d.text === "function" ? d.text() : d.text, draft: !!d.draft }; };
     if (all(ANNA.when) && tk.indexOf(ANNA.id) < 0) return mk(annaClue());   /* the priority clue */
     var base = DEALER.filter(function (d) { return tk.indexOf(d.id) < 0 && all(d.when); });
     if (tk.indexOf(DEALER_FIRE.id) < 0 && all(DEALER_FIRE.when)) base.push(DEALER_FIRE);
+    seeAllOptions().forEach(function (d) { base.push(d); });
     if (!base.length && tk.indexOf(DEALER_LAST.id) < 0) base.push(DEALER_LAST);
     var pool = dealerPool();
     /* baseline clues are favoured (3 in 4) so that nobody races ahead of the basics; otherwise a clue from a menu item the player has opened */
@@ -365,7 +277,7 @@
   function words() { return jget(KW, []); }
   function log() { return jget(KL, []); }
   function credits() { return Math.max(0, +jget(KB, 0) || 0); }
-  function cooldownLeft() { var until = +jget(KC, 0) || 0, ms = until - Date.now(); return ms > 0 && ms <= CFG.cooldownMinutes * 60000 + 1000 ? ms : 0; }
+  function cooldownLeft() { var until = +jget(KC, 0) || 0, ms = until - Date.now(); return ms > 0 && ms <= 15 * 60000 + 1000 ? ms : 0; }
   function mmss(ms) { var t = Math.ceil(ms / 1000), m = Math.floor(t / 60), sec = t % 60; return m + ":" + (sec < 10 ? "0" : "") + sec; }
   function startCooldown(min) { jset(KC, Date.now() + (min || CFG.cooldownMinutes) * 60000); }
   /* trading pace: KTR = recent valid trades [{w,t}], KWARN = when the "Careful" warning was given.
@@ -388,12 +300,14 @@
   }
   function recordTrade(word) {
     var now = Date.now(), t = jget(KTR, []), p = t[t.length - 1];
-    if (p && now - p.t < 60000 && similar(p.w, word)) startCooldown(5);
+    if (FARM_NOW) { FARM_NOW = false; jset(KFL, Date.now() + 15 * 60000); startCooldown(15); } else startCooldown(CFG.cooldownMinutes);
     t.push({ w: word, t: now }); jset(KTR, t.slice(-6));
     try { var z = W7 && W7[word] ? (W7[word] - 1) / 10 : null; if (z != null) { var st = jget("escapeStats1", {}); st.wz = st.wz || {}; st.wz[word] = z; jset("escapeStats1", st); } } catch (e) {}
   }
+  var FARM_NOW = false, KFL = "clueFarmLock1", FARM_ASK = "Word farming won\u2019t save you time! Are you sure you want to submit this word?";
+  var KRARE = "clueRare1", RARE_TXT = "Careful: if you\u2019re not forming these words yourself, we may have to clear your racks.";
   var WARN_TXT = "Careful. If you\u2019re not forming these words yourself, we\u2019ll have to clear your racks.";
-  function coolTxt(ms) { return "You can trade another word in " + mmss(ms) + ". Please don\u2019t try to trade until then. Keep exploring, and you can still rearrange your tiles."; }
+  function coolTxt(ms) { if ((+jget(KFL, 0) || 0) > Date.now()) return "Sorry, but you need to make these words yourself! See you again in: " + mmss(ms); return "You can trade another word in " + mmss(ms) + ". Please don\u2019t try to trade until then. Keep exploring, and you can still rearrange your tiles."; }
   function setCredits(n) { jset(KB, Math.max(0, n)); changed(); }
   function changed() { drawTab(); try { window.dispatchEvent(new Event("ct-change")); } catch (e) {} }
   function TB() { return window.TileBank; }
@@ -465,18 +379,18 @@
   var css = document.createElement("style");
   css.textContent =
     "#ctOver{position:fixed;inset:0;z-index:9500;background:#000a;display:flex;align-items:center;justify-content:center;padding:14px}#ctOver.ctHide{display:none}" +
-    "#ctBox{width:min(520px,100%);max-height:90vh;overflow:auto;background:#1b1410;border:1px solid #c9a45c;border-radius:8px;padding:20px 20px 16px;color:#e9dcc3;font:16px/1.45 'IM Fell English',Georgia,serif;box-shadow:0 14px 40px #000c}" +
+    "#ctBox{width:min(520px,100%);max-height:90vh;overflow:auto;background:#1b1410;border:1px solid #c9a45c;border-radius:8px;padding:20px 20px 16px;color:#e9dcc3;font:16px/1.5 Georgia,'Times New Roman',serif;box-shadow:0 14px 40px #000c}" +
     "#ctBox h3{margin:0 0 6px;font:700 13px Cinzel,Georgia,serif;letter-spacing:.3em;text-transform:uppercase;color:#c9a45c;text-align:center}" +
     "#ctBox .ctW{text-align:center;font:700 24px Cinzel,Georgia,serif;letter-spacing:.3em;color:#f1d98c;margin:8px 0 12px}" +
     "#ctBox p{margin:8px 0}#ctBox .ctSub{text-align:center;font-style:italic;opacity:.8}" +
     ".ctOpt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 14px;background:#2a1d14;border:1px solid #7a5a1e;border-radius:4px;color:#e9dcc3;font:16px Georgia,serif;cursor:pointer}.ctOpt:hover,.ctOpt:focus{background:#3a2a1c;border-color:#c9a45c;outline:none}" +
-    ".ctOpt b{display:block;font:700 10px Cinzel,Georgia,serif;letter-spacing:.26em;text-transform:uppercase;color:#c9a45c;margin-bottom:2px}.ctOpt i{opacity:.65;font-size:13px}" +
+    ".ctOpt b{display:block;font:700 11px Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:#c9a45c;margin-bottom:2px}.ctOpt i{opacity:.65;font-size:13px}" +
     "#ctBox h3.ctBad{color:#e08a7a}#ctBox .ctBadW{color:#e9b8a0;text-decoration:line-through;text-decoration-color:#c0604a}" +
     ".ctPulse{font-weight:700;color:#8a5a00;animation:ctPulse 1.6s ease-in-out infinite}@keyframes ctPulse{0%,100%{text-shadow:0 0 0 #ffd76a00;color:#6b4300}50%{text-shadow:0 0 6px #ffd76a,0 0 14px #ffb300;color:#b36b00}}"+
     ".ctClue,.ctLog{font-family:Georgia,'Times New Roman',serif}.ctClue em,.ctLog em{font-style:italic}.ctClue{white-space:pre-line;margin:14px 0;padding:14px 16px;background:#e8d9b5;color:#2a1a0d;border-radius:4px;font-size:18px;line-height:1.5;box-shadow:inset 0 0 18px #8a5f2644}" +
     ".ctBtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}.ctBtn{background:none;border:1px solid #c9a45c;color:#c9a45c;padding:7px 16px;font:13px Georgia,serif;border-radius:3px;cursor:pointer}.ctBtn:hover{background:#c9a45c22}.ctBtn.pri{background:#c9a45c;color:#1b1410}" +
-    ".ctNb{margin:12px 0;padding:10px 14px;background:#f1e4c0;color:#2a1a0d;border-radius:4px;font:17px/1.6 'IM Fell English',Georgia,serif;box-shadow:inset 0 3px 8px #0005;max-height:40vh;overflow:auto}.ctNbL{white-space:pre-wrap;min-height:1.6em}.ctG{background:#bfe5b9;color:#1b5e20;font-weight:700;padding:0 3px;border-radius:3px}.ctR{background:#f2c0b8;color:#b3261e;font-weight:700;padding:0 3px;border-radius:3px}" +
-    ".ctLog{margin:10px 0;padding:10px 12px;border-left:3px solid #7a5a1e;background:#0004}.ctLog small{display:block;opacity:.65;font:10px Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#c9a45c;margin-bottom:3px}";
+    ".ctNb{margin:12px 0;padding:10px 14px;background:#f1e4c0;color:#2a1a0d;border-radius:4px;font:17px/1.6 Georgia,'Times New Roman',serif;box-shadow:inset 0 3px 8px #0005;max-height:40vh;overflow:auto}.ctNbL{white-space:pre-wrap;min-height:1.6em}.ctG{background:#bfe5b9;color:#1b5e20;font-weight:700;padding:0 3px;border-radius:3px}.ctR{background:#f2c0b8;color:#b3261e;font-weight:700;padding:0 3px;border-radius:3px}" +
+    ".ctLog{margin:10px 0;padding:10px 12px;border-left:3px solid #7a5a1e;background:#0004}.ctLog small{display:block;opacity:.8;font:700 11px Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:#c9a45c;margin-bottom:3px}";
   document.head.appendChild(css);
   var over, box;
   var PEEK = null;   /* while set, the clue flows only record the clue they would give (used to build Dealer’s Choice); nothing is shown or spent */
@@ -494,7 +408,9 @@
   /* exchange(word, done): the player offers a seven-letter word spelled on a rack */
   /* tester back door: these seven notebook phrases (typed in capitals, followed by #) open the clue menu as if a valid seven-letter word had just been traded */
   var CHEATS = ["FREETRADERBEOWULF WAS HERE", "MAURICE CHEVALIER", "THE PASSWORD IS SWORDFISH", "HORSEFEATHERS", "RUFUS T. FIREFLY", "THE FAMOUS CAPTAIN SPAULDING", "HAIL HAIL FREEDONIA"];
-  function cheat(p) { if (CHEATS.indexOf(p) < 0) return false; showMenu("A fair trade", p, "That is a good word. What would you like help with?", p, null, "Not now"); return true; }
+  function cheat(p) { if (CHEATS.indexOf(p) < 0) return false; showMenu("A fair trade", p, "That is a good word. What would you like help with?", p, null, "Not now", function () { bankCheat(p); }); return true; }
+  /* a back-door phrase has no separate bank button, so \u201cNot now\u201d banks the clue for later (the phrase itself is not used up) */
+  function bankCheat(p) { setCredits(credits() + 1); open(function (b) { b.appendChild(el("h3", 0, "Clue banked!")); b.appendChild(el("p", "ctSub", "\u201c" + p + "\u201d has earned you ONE clue to use anytime.")); b.appendChild(el("div", "ctBtns")).appendChild(btn("Back to room", "pri", close)); }); }
   /* tile-trading penalties for the ranking: "farm" = a word too obscure to trade (word farming), once per word; "lock" = a trade tried during the cooldown, once per cooldown */
   var KSTK = "clueStrikes1";
   function strike(kind, key) {
@@ -502,20 +418,34 @@
   }
   function strikes() { var o = jget(KSTK, { lock: 0, farm: 0 }); return { lockouts: o.lock || 0, farming: o.farm || 0 }; }
   function exchange(word, done, mode) {
-    word = String(word || "").toUpperCase();
+    word = String(word || "").toUpperCase(); FARM_NOW = false;
     open(function (b) { b.appendChild(el("h3", 0, "Trading a word")); b.appendChild(el("div", "ctW", word)); b.appendChild(el("p", "ctSub", "Checking the dictionary…")); });
     loadWords().then(function (S) {
       if (word.length !== 7) return msg("A trade needs a word of exactly seven letters.");
       if (!S[word]) return msg("“" + word + "” is not in the Scrabble dictionary. Try another word.");
       if (words().indexOf(word) >= 0) return msg("You have already traded “" + word + "”. Spell a different word.");
-      if ((S[word] - 1) < CFG.minCommon * 10 && CFG.alwaysAllow.indexOf(word) < 0) return strike("farm", word), msg("“" + word + "” is a real Scrabble word, but it is too obscure for this trade. Try a more everyday word.");
+      if (CFG.blocked.indexOf(word) >= 0) return strike("farm", word), msg("“" + word + "” is a real Scrabble word, but it is too obscure for this trade. Try a more everyday word.");
+      var rare = (S[word] - 1) < CFG.minCommon * 10 && CFG.alwaysAllow.indexOf(word) < 0;
       var wait = cooldownLeft();
       if (wait > 0) return msg(coolTxt(wait), true, "Not just yet", true);
       var verdict = judgeTrade(word);
       if (verdict === "ten") return msg(coolTxt(cooldownLeft()), true, "Not just yet", true);
       var note = verdict === "warn" ? WARN_TXT : "";
-      if (mode === "bank") return bankIt(word, done, note);
-      showMenu("A fair trade", word, (note ? note + " " : "") + "That is a good word. What would you like help with?", word, done, "Not now");
+      function proceed() {
+        if (mode === "bank") return bankIt(word, done, note);
+        showMenu("A fair trade", word, (note ? note + " " : "") + "That is a good word. What would you like help with?", word, done, "Not now");
+      }
+      if (rare) {
+        if (!jget(KRARE, 0)) { jset(KRARE, 1); note = RARE_TXT; return proceed(); }
+        /* a second rare word after the warning: ask once more; if they still submit it, they get the clue but are locked out for fifteen minutes */
+        return open(function (b) {
+          b.appendChild(el("h3", 0, "Trading a word")); b.appendChild(el("div", "ctW", word)); b.appendChild(el("p", "ctSub", FARM_ASK));
+          var bt = el("div", "ctBtns"); b.appendChild(bt);
+          bt.appendChild(btn("Submit", "pri", function () { strike("farm", word); FARM_NOW = true; note = ""; proceed(); }));
+          bt.appendChild(btn("Cancel", 0, close));
+        });
+      }
+      proceed();
     }).catch(function () { msg("The dictionary could not be loaded. Check your connection and try again."); });
     function msg(t, ok, title, live) { open(function (b) { var h = el("h3", ok ? 0 : "ctBad", title || (ok ? "Trading a word" : "Word not accepted")); b.appendChild(h); b.appendChild(el("div", "ctW" + (ok ? "" : " ctBadW"), word || "—")); var tp = el("p", "ctSub", t); b.appendChild(tp); if (live) { var iv = setInterval(function () { if (!document.body.contains(tp)) { clearInterval(iv); return; } var w2 = cooldownLeft(); if (w2 > 0) tp.textContent = coolTxt(w2); else { clearInterval(iv); tp.textContent = "Your next trade is ready. Close this and spell your word again."; } }, 1000); } if (!ok) b.appendChild(el("p", "ctSub", "Your tiles are untouched. Rearrange them and try again.")); b.appendChild(el("div", "ctBtns")).appendChild(btn("Back to my tiles", "pri", close)); }); }
   }
@@ -563,7 +493,7 @@
       var bt = el("div", "ctBtns"); b.appendChild(bt); bt.appendChild(btn("Choose something else", "pri", back)); bt.appendChild(btn("Close", 0, close));
     });
   }
-  function showMenu(title, shown, sub, word, done, cancelTxt) {
+  function showMenu(title, shown, sub, word, done, cancelTxt, onCancel) {
     var back = function () { showMenu(title, shown, sub, word, done, cancelTxt); };
     open(function (b) {
       b.appendChild(el("h3", 0, title));
@@ -582,7 +512,7 @@
         var o = dealerOffer(); if (!o) return nothing(word, back);
         choose(word, o, done);
       });
-      var bt = el("div", "ctBtns"); b.appendChild(bt); bt.appendChild(btn(cancelTxt || "Not now", 0, close));
+      var bt = el("div", "ctBtns"); b.appendChild(bt); bt.appendChild(btn(cancelTxt || "Not now", 0, onCancel || close));
     });
   }
   /* an entry whose answer is not a line of text but an action: ask first, spend the clue only on Yes */
@@ -908,7 +838,7 @@
       else o = cl("cards.hist1", "I see you’re a fan of history. So few young scholars today are. I wonder: how many graduating hearts beat for history today—History and History alone?");
     } else if (lv === 3) {
       if (picks.some(function (p) { return p.s === "\u2663" && ["5", "6", "8", "9", "10"].indexOf(p.r) >= 0; })) o = cl("cards.hand2", "Might be worth a recount. (*Full* name only, please.)");
-      else o = cl("cards.hand1", "A coat of arms, a family tree, a university legacy…this guy sure likes to put his __signature__ on things!");
+      else o = cl("cards.hand1", "A coat of arms, a family tree, a university legacy…this guy sure likes to put his __signature__ on things! But how many times?");
     } else if (lv === 4) {
       o = cl("cards.game", "This hand would be a bust in blackjack, but that doesn’t appear to be the game we’re playing. What card begins one game—and in this case—ends another?");
     }
@@ -955,7 +885,7 @@
     var tk = taken(), cl = function (id, text) { return { id: id, area: c.area, label: "", text: text }; }, w = wtState(), o = null;
     if (!(test("flag:bgn:flipped") && test("flag:bgn:qr"))) o = cl("gobg.coaster", "Don’t be a pig—use a coaster!");
     else if (w.A && w.B && !w.C) o = cl("gobg.lions", "Hint: this is the only animal that can be found on *three* different Harvard House crests");
-    else if (tk.indexOf("gobg.hands") < 0) o = cl("gobg.hands", "Go ahead, use your hands. These stones won’t bite…but their answers might.");
+    else if (tk.indexOf("gobg.hands") < 0) o = cl("gobg.hands", "Go ahead, use your hands. These stones won’t bite…*but their answers might*.");
     else o = cl("gobg.two", "Two games, two answers. But which *‘beasts in the night’*? ");
     if (tk.indexOf(o.id) >= 0) return nothing(word, back);
     return choose(word, o, done);
@@ -975,7 +905,7 @@
       return;
     }
     var moved = false; try { moved = (jget("goSweep2", []) || []).some(function (v) { return v; }); } catch (e) {}
-    var o = (kind === "go" && moved) ? cl("go.write", "Personally, I’ve always found it helpful to write down whatever I see. Then, I can check my work—or someone else might.") : cl(kind + ".hands", "Go ahead, use your hands. These stones won’t bite…but their answers might.");
+    var o = (kind === "go" && moved) ? cl("go.write", "Personally, I’ve always found it helpful to write down what I see. Then I can __check my notes__.") : cl(kind + ".hands", "Go ahead, use your hands. These stones won’t bite…*but their answers might*.");
     if (tk.indexOf(o.id) >= 0) return nothing(word, back);
     return choose(word, o, done);
   }
@@ -1025,8 +955,8 @@
         "fox wolf unicorn griffin gryphon phoenix cow bull sheep lamb camel giraffe zebra leopard panther jaguar cheetah lynx boar squirrel ermine stoat weasel beaver otter seal walrus bat frog toad lizard crocodile alligator " +
         "kangaroo koala panda gorilla ape donkey mule llama antelope bison buffalo moose elk hedgehog badger mole rhino hippo penguin octopus squid jellyfish eel worm").split(" "),
       ZL_SYN = { mice: "mouse", geese: "goose", stag: "deer", hart: "deer", doe: "deer", buck: "deer", kitten: "cat", kitty: "cat", lambs: "sheep", gryphon: "griffin", seagull: "gull", ladybird: "ladybug", oxen: "ox" };
-  /* the animals that appear in the room (reference sheets do not count); any six of them, in any order. Sparrow is NOT accepted for bullfinch. */
-  var ZL_ROOM = { elephant: "elephant", whale: "whale", "sperm whale": "whale", raven: "raven", crow: "raven", bullfinch: "bullfinch", "eurasian bullfinch": "bullfinch", lion: "lion", eagle: "eagle", aquila: "eagle", fish: "fish", turtle: "turtle", stag: "stag", bear: "bear" };
+  /* the animals that appear in the room (reference sheets do not count); any six of them, in any order. Sparrow is its own animal (NOT accepted for bullfinch). */
+  var ZL_ROOM = { elephant: "elephant", whale: "whale", "sperm whale": "whale", raven: "raven", crow: "raven", bullfinch: "bullfinch", "eurasian bullfinch": "bullfinch", lion: "lion", eagle: "eagle", aquila: "eagle", fish: "fish", turtle: "turtle", stag: "stag", bear: "bear", sparrow: "sparrow" };
   /* where the player has seen each accepted animal: thumbnails in clues/th/ (shown beside a locked-in answer) */
   var ZL_TH = { fish: ["fish_seal", "fish_bm"], eagle: ["aquila"], raven: ["raven"], elephant: ["elephant"], turtle: ["tortoise", "turtle"], bullfinch: ["bullfinch"], whale: ["whale"], lion: ["lion_seal", "lion_chest"], bear: ["bear"], stag: ["stag_seal"] }, ZL_KL = "ctZlLocked1";
   function zlNorm(s) {
@@ -1034,7 +964,7 @@
     if (!w) return { k: "empty" };
     var cand = [w]; if (/ies$/.test(w)) cand.push(w.slice(0, -3) + "y"); if (/es$/.test(w)) cand.push(w.slice(0, -2)); if (/s$/.test(w)) cand.push(w.slice(0, -1));
     if (/\bluci/.test(w)) return { k: "luci" };
-    if (/^tortoises?$/.test(w)) return { k: "tortoise" };
+    if (/^tortoises?$/.test(w)) return { k: "ok", id: "turtle" };
     if (cand.indexOf("bird") >= 0) return { k: "bird" };
     if (cand.some(function (x) { return /^(dog|puppy|pup|hound|canine)$/.test(x); })) return { k: "dog" };
     for (var i = 0; i < cand.length; i++) if (ZL_LOCK.indexOf(cand[i]) >= 0) return { k: "lock" };
@@ -1084,7 +1014,7 @@
         b.appendChild(box);
         /* the extra hint: it opens into the space under the last box, and its button joins the others three minutes after the player first sees this form */
         var hint = el("p", "ctSub"); hint.style.cssText = "display:none;margin:12px 0 4px";
-        hint.appendChild(document.createTextNode("Of the TEN animals we will accept,")); hint.appendChild(document.createElement("br")); hint.appendChild(document.createTextNode("4 come by land, 2 by sea, 3 by air, and one\u2026ambiguously."));
+        hint.appendChild(document.createTextNode("Of the ELEVEN animals we will accept,")); hint.appendChild(document.createElement("br")); hint.appendChild(document.createTextNode("4 come by land, 2 by sea, 4 by air, and one\u2026ambiguously."));
         b.appendChild(hint);
         var bt = el("div", "ctBtns"); b.appendChild(bt);
         var go = function () {
@@ -1096,7 +1026,7 @@
             clearTimeout(tms[i]); msgs[i].style.opacity = "1";
             if (r.k === "bird") { x.value = ""; x.placeholder = "Be more specific"; msgs[i].textContent = ""; ok = false; return; }
             if (r.k === "tortoise") t = "What\u2019s another word for \u2018tortoise\u2019?";
-            else if (r.k === "luci") t = "Nice try, but Luci is not a creature; she is The Baby.";
+            else if (r.k === "luci") t = "Nice try, but Luci is not an animal. She is Baby.";
             else if (r.k === "dog") t = "\u2018Dog\u2019 is an option on the zodiac lock. We\u2019re looking for animals that appear in this room, but not on that lock.";
             else if (r.k === "empty") t = "Please name a creature.";
             else if (r.k === "lock") t = "This creature appears on Zodiac lock.";

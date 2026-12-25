@@ -7,7 +7,7 @@ html,body{margin:0;height:100%;background:#1b1410;color:var(--ink);font-family:G
 button{background:#1b1410cc;border:1px solid var(--gold);color:var(--gold);padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;border-radius:3px}
 button:hover{background:#c9a45c22}
 .bar{position:fixed;left:0;right:0;top:0;z-index:5;display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 14px;background:linear-gradient(#1b1410,#1b1410cc 70%,transparent)}
-.bar .sp{flex:1}
+.bar .sp{flex:1}.bar{padding-right:60px}
 #stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;cursor:default;background:radial-gradient(ellipse at 50% 40%,#5a3a22,#2a1a10 70%)}
 #bw{position:relative;width:min(80vw,calc(100vh - 260px));aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
 #board{width:100%;aspect-ratio:1600/1500;transition:transform .7s cubic-bezier(.4,0,.2,1)}
@@ -123,6 +123,7 @@ if(gd){var NSV="http://www.w3.org/2000/svg",CON=[[9,13],[13,12],[12,10],[10,15],
 CON.forEach(function(ch){var pts=ch.map(function(i){return BL[i][0]+","+BL[i][1]}).join(" ");
  [["#a65cff",16,.45],["#ecdcff",4.5,.95]].forEach(function(st){var pl=document.createElementNS(NSV,"polyline");pl.setAttribute("points",pts);pl.setAttribute("fill","none");pl.setAttribute("stroke",st[0]);pl.setAttribute("stroke-width",st[1]);pl.setAttribute("stroke-opacity",st[2]);pl.setAttribute("stroke-linecap","round");pl.setAttribute("stroke-linejoin","round");gd.appendChild(pl)})});
 setInterval(function(){gd.style.display=allGone()?"":"none"},300)}
-var b=document.querySelector(".uvb2");if(b){b.classList.remove("uvfloat");b.style.marginLeft="0";var bar=document.querySelector(".bar");bar.insertBefore(b,document.getElementById("restore"))}
+var b=document.querySelector(".uvb2");if(b){b.classList.remove("uvfloat");b.style.cssText+=";position:static;margin:0;top:auto;right:auto";var bar=document.querySelector(".bar");bar.appendChild(b)}
+var rb=document.getElementById("restore");function updRb(){rb.style.display=ws.some(function(q){return q.gone||q.inDr||Math.abs(q.x)>6||Math.abs(q.y)>6})?"":"none"}updRb();setInterval(updRb,250);
 })();</script>
 </body></html>

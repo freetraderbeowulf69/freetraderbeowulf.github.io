@@ -22,12 +22,13 @@
   var FACTS = [
     { title: "The Declaration Scroll", text: "The Quincy House Sophomore Declaration of Concentration Scroll (QHSDCS) is a beloved tradition dating back to 2024, when a Resident Tutor (who also made this game) thought it would be a cute idea.", when: null },
     { title: "The Moby-Dick Read-a-thon", text: "The first ever Quincy House read-a-thon was held in the fall of 2026 where, for over 21 uninterrupted hours, over four dozen students and staffers gathered to read aloud Herman Melville\u2019s leviathan of a novel, \u201cMoby-Dick\u201d or \u201cThe Whale\u201d, depending on chowder, hard tack, \u2019Nochs, and grogg for sustenance. They finished ahead of schedule.", when: null },
-    { title: "The bottle\u2019s passcode", text: "02/04 is Josiah Quincy III\u2019s birthday! Classic Aquarius move to use it for a passcode.", when: null },
+    { title: "The bottle\u2019s passcode", text: "February 4th is Josiah Quincy III\u2019s birthday! Classic Aquarius move to use it for a passcode.", when: null },
     { title: "Josiah Quincy III", text: "This is a portrait of Josiah Quincy III, member of the U.S. House of Representatives, Mayor of Boston, and President of Harvard University and alum of Harvard college (Class of 1790, admitted to the bar in 1793). Boston\u2019s Quincy Market is named for him as is this House.", when: null },
     { title: "Anna\u2019s diary", text: "\u201cAnna Cabot Quincy Waterston\u201d (nee Anna Cabot Lowell Quincy) was a professional writer, philanthropist, and youngest daughter of Josiah Quincy III. She was a lifelong advocate and fundraiser for the Perkins Institution and Massachusetts School for the Blind. You can read her actual diary, originally written at the age of 17, and posthumously published under the title \u201cA Woman\u2019s Wit & Whimsy: The 1833 Diary of Anna Cabot Lowell Quincy.\u201d You can visit her grave along with the rest of the Quincy family in Mount Auburn Cemetery.", when: null },
     { title: "The Blodgett inscription", text: "John W. Blodgett was a lumberman. Perhaps that\u2019s why this room\u2014and inscription\u2014is paneled in wood?", when: null },
     { title: "The framed documents", text: "These are real historic documents, hand signed in ink by Josiah Quincy III himself. Visit them in the Quincy SCR!", when: null }
   ];
+  var BONUS = { kasp: { title: "Bonus Quistory fact!", text: "Former Quincy House D-hall manager, Frank Kasprzyk, just retired after 35+ years of service to generations of students and alumni. We will miss you, Frank! Thank you for making our tables the heart of this home!" } };
   var TXT = {
     first: "You\u2019ve unlocked your first Quistory fact!",
     second: "Here\u2019s a little more Quistory for you!",
@@ -42,6 +43,8 @@
   function get() { try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.e) return s; } catch (e) {} return { e: {} }; }
   function put(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
   function count() { return Object.keys(get().e).length; }
+  function hasB(k) { return !!(get().b || {})[k]; }
+  function anyB() { return Object.keys(get().b || {}).length > 0; }
   function has(n) { return !!get().e[n]; }
   function order() { var e = get().e; return Object.keys(e).map(Number).sort(function (a, b) { return e[a] - e[b] || a - b; }); }   /* fact numbers, in the order earned */
 
@@ -76,6 +79,9 @@
       "#qsShow .qsFx{font:17px/1.5 Georgia,serif}" +
       "#qsShow button.qsClose{margin-top:14px;background:none;border:1px solid #c9a45c;color:#f1dca0;font:700 12px Cinzel,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;padding:9px 22px;border-radius:3px;cursor:pointer;background:linear-gradient(#2a1d14,#1b1410)}" +
       "#qsShow button.qsClose:hover{background:linear-gradient(#3a2a1c,#2a1d14)}" +
+      "svg.bonus .qshield{animation:qsPulse 3.2s ease-in-out infinite}@keyframes qsPulse{0%,100%{filter:drop-shadow(0 0 3px #f6d77a66)}50%{filter:drop-shadow(0 0 12px #f6d77add)}}" +
+      "svg.bonus .qsheen{animation:qsSweep 3.6s ease-in-out infinite}@keyframes qsSweep{0%{transform:translateX(-170px)}60%,100%{transform:translateX(380px)}}" +
+      "svg .qsheen{pointer-events:none}svg:not(.bonus) .qsheen{display:none}svg.bonus .qshield{cursor:pointer}" +
       "#qsConf{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9450}";
     document.head.appendChild(c);
   }
@@ -85,10 +91,10 @@
       return '<g class="qd" data-n="' + (i + 1) + '" tabindex="0" role="button" aria-label="Quistory diamond ' + (i + 1) + '"><polygon class="hol" points="' + pts + '"/><polygon class="fil" fill="url(#' + id + ')" points="' + pts + '"/></g>';
     }).join("");
     return '<svg viewBox="0 0 320 390" role="img" aria-label="Quistory crest"><defs><linearGradient id="' + id + '" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d98c"/><stop offset=".55" stop-color="#c9a24b"/><stop offset="1" stop-color="#8a6a26"/></linearGradient></defs>' +
-      '<path d="M40,30 H280 V200 Q280,320 160,362 Q40,320 40,200 Z" fill="#25190f" stroke="#c9a45c" stroke-width="3"/><path d="M50,40 H270 V200 Q270,308 160,348 Q50,308 50,200 Z" fill="none" stroke="#c9a45c" stroke-width="1" opacity=".6"/>' +
+      '<clipPath id="' + id + 'c"><path d="M40,30 H280 V200 Q280,320 160,362 Q40,320 40,200 Z"/></clipPath><linearGradient id="' + id + 's" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff1c2" stop-opacity="0"/><stop offset=".5" stop-color="#fff1c2" stop-opacity=".55"/><stop offset="1" stop-color="#fff1c2" stop-opacity="0"/></linearGradient><path class="qshield" d="M40,30 H280 V200 Q280,320 160,362 Q40,320 40,200 Z" fill="#25190f" stroke="#c9a45c" stroke-width="3"/><path d="M50,40 H270 V200 Q270,308 160,348 Q50,308 50,200 Z" fill="none" stroke="#c9a45c" stroke-width="1" opacity=".6"/>' +
       '<text x="160" y="74" text-anchor="middle" fill="#c9a45c" font-family="Cinzel,Georgia,serif" font-weight="700" font-size="19" letter-spacing="4">QUISTORY</text>' +
       '<path d="M96,84 H224" stroke="#c9a45c" stroke-width="1" opacity=".6"/>' + d +
-      '<text x="160" y="312" text-anchor="middle" fill="#c9a45c" font-family="Cinzel,Georgia,serif" font-size="13" letter-spacing="5">FACTS</text></svg>';
+      '<text x="160" y="312" text-anchor="middle" fill="#c9a45c" font-family="Cinzel,Georgia,serif" font-size="13" letter-spacing="5">FACTS</text><g clip-path="url(#' + id + 'c)"><g class="qsheen"><rect x="0" y="0" width="110" height="400" fill="url(#' + id + 's)" transform="skewX(-18)"/></g></g></svg>';
   }
   function build() {
     css();
@@ -104,6 +110,7 @@
       var n = +g.getAttribute("data-n"), f = function () { tap(n); };
       g.addEventListener("click", f); g.addEventListener("keydown", function (e) { if (e.key == "Enter" || e.key == " ") { e.preventDefault(); f(); } });
     });
+    var sh = panel.querySelector(".qshield"); if (sh) sh.addEventListener("click", function () { if (anyB() && TB() && TB().ask) TB().ask({ title: "Quistory \u2014 " + BONUS.kasp.title, text: BONUS.kasp.text, yes: "Thanks", no: "Close", equal: true }); });
     document.addEventListener("keydown", function (e) {
       if (e.key != "Escape") return;
       if (ov) collapse(); else if (!panel.classList.contains("tbhide")) close();
@@ -119,10 +126,11 @@
   function refresh() {
     if (!tab) return;
     var n = count();
-    tab.style.display = (n && !presenting) ? "flex" : "none"; if (n && !presenting) place();
+    tab.style.display = ((n || anyB()) && !presenting) ? "flex" : "none"; if ((n || anyB()) && !presenting) place();
     document.getElementById("qsN").textContent = n;
     [].forEach.call(panel.querySelectorAll(".qd"), function (g) { g.classList.toggle("got", +g.getAttribute("data-n") <= n); });
     panel.querySelector(".qc").textContent = n + " of 7 earned";
+    [].forEach.call(document.querySelectorAll("#qsPanel svg"), function (v) { v.classList.toggle("bonus", anyB()); });
   }
   function open() { place(); panel.classList.remove("tbhide"); refresh(); }
   function close() { panel.classList.add("tbhide"); }
@@ -141,19 +149,20 @@
       ov.querySelector(".qsClose").onclick = collapse; document.body.appendChild(ov);
     }
     ov.style.background = "rgba(8,5,3,.78)";
-    var top = ov.querySelector(".qsTop"), f = FACTS[n - 1];
-    top.innerHTML = slot == 1 ? TXT.first : slot == 2 ? TXT.second : slot == 7 ? TXT.last : "";
+    var top = ov.querySelector(".qsTop"), f = (n == "kasp") ? BONUS.kasp : FACTS[n - 1];
+    top.innerHTML = n == "kasp" ? "" : slot == 1 ? TXT.first : slot == 2 ? TXT.second : slot == 7 ? TXT.last : "";
     top.className = "qsTop" + (slot == 7 ? " big" : "");
     ov.querySelector(".qsSeal").innerHTML = crestSVG("qsGoldO");
     var gs = ov.querySelectorAll(".qd");
-    [].forEach.call(gs, function (g) { var k = +g.getAttribute("data-n"); if (k < slot) g.classList.add("got"); g.style.cursor = "default"; });
+    [].forEach.call(gs, function (g) { var k = +g.getAttribute("data-n"); if (n == "kasp" ? k <= count() : k < slot) g.classList.add("got"); g.style.cursor = "default"; });
+    ov.querySelector(".qsSeal svg").classList.toggle("bonus", n == "kasp");
     ov.querySelector(".qsFt").textContent = f.title; ov.querySelector(".qsFx").textContent = f.text;
     var late = ov.querySelectorAll(".qsLate"); [].forEach.call(late, function (e) { e.classList.remove("on"); });
-    var g = gs[slot - 1];
+    var g = n == "kasp" ? null : gs[slot - 1];
     later(function () { if (g) { g.classList.add("flip"); } }, 500);
     later(function () { if (g) { g.classList.remove("flip"); g.classList.add("got"); } }, 1450);
-    if (slot == 7) later(function () { fire(); }, 1100);
-    later(function () { [].forEach.call(late, function (e) { e.classList.add("on"); }); try { ov.querySelector(".qsClose").focus({ preventScroll: true }); } catch (e) {} }, slot == 7 ? 1900 : 1500);
+    if (slot == 7 && n != "kasp") later(function () { fire(); }, 1100);
+    later(function () { [].forEach.call(late, function (e) { e.classList.add("on"); }); try { ov.querySelector(".qsClose").focus({ preventScroll: true }); } catch (e) {} }, (slot == 7 && n != "kasp") ? 1900 : 1500);
   }
   function collapse() {   /* one button folds the crest, the diamonds and the fact back into the Quistory tab */
     if (!ov) return;
@@ -203,9 +212,14 @@
     var s = get(); s.e[n] = Date.now(); put(s);
     present(count(), n); return true;
   }
+  function bonus(k) {
+    if (!BONUS[k] || hasB(k)) return false;
+    var s = get(); s.b = s.b || {}; s.b[k] = Date.now(); put(s);
+    present(0, k); return true;
+  }
   function check() { refresh(); FACTS.forEach(function (f, i) { if (f.when && f.when.length && !has(i + 1) && f.when.every(test)) earn(i + 1); }); }
 
-  window.Quistory = { facts: FACTS, earn: earn, opens: function () { return get().opens || 0; }, count: count, has: has, open: function () { if (panel) open(); }, state: get,
+  window.Quistory = { facts: FACTS, earn: earn, bonus: bonus, hasBonus: hasB, opens: function () { return get().opens || 0; }, count: count, has: has, bonusCount: function () { return Object.keys(get().b || {}).length; }, open: function () { if (panel) open(); }, state: get,
     reset: function () { try { localStorage.removeItem(KEY); } catch (e) {} if (ov) { ov.remove(); ov = null; } presenting = false; stopConf(); refresh(); } };
   /* TEST RUN: type Quistory.test() in the console. It clears the Quistory bank, then shows all seven facts one after the other,
      moving to the next each time you press Close, and clears the bank again at the end so the game is left untouched. */
@@ -213,6 +227,6 @@
   function testNext() { if (!TEST) return; TEST.n++; if (TEST.n > 7) { TEST = null; setTimeout(function () { window.Quistory.reset(); }, 700); return; } earn(TEST.n); }
   function test7() { window.Quistory.reset(); TEST = { n: 0 }; setTimeout(testNext, 600); }
   window.Quistory.test = test7;
-  function boot() { build(); pending.forEach(function (n) { earn(n); }); }
+  function boot() { build(); pending.forEach(function (n) { if (typeof n == "string" && BONUS[n]) bonus(n); else earn(n); }); }
   if (document.body) boot(); else document.addEventListener("DOMContentLoaded", boot);
 })();

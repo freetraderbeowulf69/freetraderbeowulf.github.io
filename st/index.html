@@ -1,4 +1,33 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><script>(function(){if(window.__snd)return;window.__snd=1;
+var SRC="../candlelit_loop.mp3",KM="escapeMute1",KT="escapeSndT1",VOL=.5,au=null,muted=false,ducked=0,started=false,btn,ready=false;
+function lg(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function ls(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+muted=lg(KM)=="1";
+var P=HTMLMediaElement.prototype,op=P.play;
+P.play=function(){var el=this;if(au&&el!==au&&!el.__sd){el.__sd=1;var rel=function(){if(el.__dk){el.__dk=0;ducked=Math.max(0,ducked-1);vol()}};["ended","pause","error"].forEach(function(ev){el.addEventListener(ev,rel)})}
+if(au&&el!==au&&!el.__dk){el.__dk=1;ducked++;vol()}
+
+return op.apply(this,arguments)};
+function vol(){if(!au)return;au.volume=muted?0:(ducked>0?VOL*.12:VOL)}
+function build(){if(au)return;au=new Audio(SRC);au.loop=true;au.preload="auto";au.volume=0;
+var sv=null;try{sv=JSON.parse(lg(KT)||"null")}catch(e){}
+au.addEventListener("loadedmetadata",function(){var t=0;if(sv&&isFinite(sv.t)){t=sv.t+(Date.now()-sv.at<120000?(Date.now()-sv.at)/1000:0)}if(au.duration&&isFinite(au.duration))t=t%au.duration;try{au.currentTime=t}catch(e){}});
+setInterval(function(){if(au&&!au.paused)ls(KT,JSON.stringify({t:au.currentTime,at:Date.now()}))},1000);
+addEventListener("pagehide",function(){if(au&&!au.paused)ls(KT,JSON.stringify({t:au.currentTime,at:Date.now()}))})}
+function fadeIn(){var n=0,iv=setInterval(function(){n++;if(!au||muted){clearInterval(iv);return}var tg=ducked>0?VOL*.12:VOL;au.volume=Math.min(tg,tg*n/16);if(n>=16){clearInterval(iv);vol()}},120)}
+function go(){if(muted||started&&au&&!au.paused)return;build();var pr=au.play();started=true;au.volume=0;
+if(pr&&pr.then)pr.then(function(){fadeIn()},function(){started=false;wait()});else fadeIn()}
+var waiting=false;function wait(){if(waiting)return;waiting=true;var ev=["pointerdown","keydown","touchstart"],h=function(e){if(e.target&&e.target.closest&&e.target.closest("#sndBtn"))return;ev.forEach(function(x){document.removeEventListener(x,h,true)});waiting=false;go()};ev.forEach(function(x){document.addEventListener(x,h,true)})}
+function icon(){return muted?'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" fill-opacity=".25"/><path d="M3 3l18 18" stroke-width="2.2"/></svg>':'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" fill-opacity=".25"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg>'}
+function draw(){if(!btn)return;btn.innerHTML=icon();var t=muted?"Sound on":"Mute sound";btn.title=t;btn.setAttribute("aria-label",t);btn.setAttribute("aria-pressed",muted?"true":"false")}
+function mk(){if(btn||!document.body)return;var st=document.createElement("style");st.textContent="#sndBtn{position:fixed;top:10px;right:10px;z-index:9550;width:30px;height:30px;padding:0;margin:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #c9a45c;background:#1b1410d9;color:#e0bf72;cursor:pointer;opacity:.85;box-shadow:0 2px 8px #0008;-webkit-tap-highlight-color:transparent}#sndBtn:hover{opacity:1;background:#2a1d14}";document.head.appendChild(st);
+btn=document.createElement("button");btn.type="button";btn.id="sndBtn";draw();
+btn.addEventListener("click",function(e){e.stopPropagation();muted=!muted;ls(KM,muted?"1":"0");draw();if(muted){vol();if(au)au.pause();started=false}else{go()}});
+document.body.appendChild(btn)}
+function init(){mk();if(!muted){build();go()}}
+if(document.body)init();else document.addEventListener("DOMContentLoaded",init);
+})();
+</script></head><body>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -63,8 +92,13 @@ return (function () {
     return new TextDecoder().decode(pt);
   }
 
-  function curStar() { try { if (window.TileBank && TileBank.uvConst) return TileBank.uvConst(); } catch (e) {} var K = "escapeUvConst1", L = ["Sextans", "Lacerta", "Leo Minor", "Corona Borealis", "Corona Australis"], W = [40, 25, 18, 9, 8], v = ""; try { v = localStorage.getItem(K) || ""; } catch (e) {} if (L.indexOf(v) >= 0) return v; var r = Math.random() * 100, i = 0; for (; i < W.length - 1; i++) { if (r < W[i]) break; r -= W[i]; } v = L[i]; try { localStorage.setItem(K, v); } catch (e) {} return v; }
+  function curStar() { try { if (window.TileBank && TileBank.uvConst) return TileBank.uvConst(); } catch (e) {} var K = "escapeUvConst1", L = ["Sextans", "Lacerta", "Leo Minor", "Corona Borealis", "Corona Australis"], W = [40, 25, 18, 9, 8], v = ""; try { v = localStorage.getItem(K) || ""; } catch (e) {} if (L.indexOf(v) >= 0 || v == "Orion") return v; var r = Math.random() * 100, i = 0; for (; i < W.length - 1; i++) { if (r < W[i]) break; r -= W[i]; } v = L[i]; try { localStorage.setItem(K, v); } catch (e) {} return v; }
   async function solve(code) {
+    if (curStar() === "Orion") {   /* the Walter game: Orion, Walter's constellation, Walter, Walter S. Barlow, poodle, the great poodle */
+      var oc = String(code).toLowerCase().replace(/[\u2019']/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+      if (["orion", "walters constellation", "walter", "walter s barlow", "poodle", "the great poodle"].indexOf(oc) < 0) return null;
+      try { return { idx: 0, text: await tryDecrypt("Sextans", ENTRIES[0]) }; } catch (err) { return null; }
+    }
     if (norm(code) !== norm(curStar())) return null;
     for (var i = 0; i < ENTRIES.length; i++) {
       try { return { idx: i, text: await tryDecrypt(code, ENTRIES[i]) }; } catch (err) { /* wrong code for this entry */ }
@@ -368,7 +402,8 @@ return (function () {
 
   function place() { [1, 2, 3].forEach(function (i) { seals[i].style.setProperty("--pos", pos[i]); }); }
   function show(i, animate) {
-    var s = seals[i]; s.classList.add("on"); s.title = PMSG[i] || ""; s.setAttribute("aria-label", PMSG[i] || s.getAttribute("aria-label") || "");
+    var s = seals[i]; s.classList.add("on"); s.removeAttribute("title"); s.setAttribute("aria-label", PMSG[i] || s.getAttribute("aria-label") || "");
+    if (!s.__sc) { s.__sc = 1; s.style.cursor = "pointer"; s.setAttribute("role", "link"); s.tabIndex = 0; s.addEventListener("click", function () { if (s.classList.contains("on") && !s.classList.contains("flip")) api.showSeal(i); }); s.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (s.classList.contains("on")) api.showSeal(i); } }); }
     if (animate) { s.classList.add("flip"); setTimeout(function () { s.classList.remove("flip"); }, 2000); }
   }
   function b64(s) { var r = atob(s), u = new Uint8Array(r.length); for (var i = 0; i < r.length; i++) u[i] = r.charCodeAt(i); return u; }
@@ -638,8 +673,36 @@ return (function () {
   }
   function show(name, opts) {
     var m = make(name);
-    Object.keys(hosts).forEach(function (k) { hosts[k].classList.toggle("on", k === name); });
-    current = name; if (m.enter) m.enter(opts || {});
+    Object.keys(hosts).forEach(function (k) { hosts[k].classList.toggle("on", k === name); if (k === name && opts && opts.showcase) scDecorate(k, opts.showcase); else scClear(k); });
+    current = name; if (m.enter && !(opts && opts.showcase)) m.enter(opts || {});
+  }
+  // ---- an earned seal, large, on the background of the painting page that won it (shown whenever that painting is opened again, and from the seal tray and the seal bank) ----
+  var SC_MSG = {1: "I spy with my little eye, a set of Quincy diamonds in the sky!", 2: "Hark hear the bells—ringing at Lowell House!", 3: "All this talk of taste has made me hungry—for delicious Cabot fish!"};
+  var scCache = {};
+  function scSrc(n) { if (scCache[n]) return scCache[n]; var h = DATA.seals.html, i = h.indexOf('id="seal' + n + '"'), m = /class="face front"[^>]*src="([^"]+)"/.exec(h.slice(i)); return (scCache[n] = m ? m[1] : ""); }
+  function scClear(k) { var r = hosts[k].shadowRoot; if (!r) return; var pg = r.querySelector(".page"); if (pg) pg.classList.remove("sc"); var o = r.querySelector(".scshow"); if (o) o.parentNode.removeChild(o); }
+  function scDecorate(k, n) {
+    scClear(k); var r = hosts[k].shadowRoot, pg = r.querySelector(".page");
+    if (!r.querySelector("#scstyle")) {
+      var st = document.createElement("style"); st.id = "scstyle";
+      st.textContent = ".page.sc .wrap{display:none!important}"
+        + ".scshow{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3.5vh;pointer-events:none;padding:0 5vw;box-sizing:border-box}"
+        + ".scseal,.scseal:active{pointer-events:auto;cursor:pointer;border:0!important;background:none!important;box-shadow:none!important;border-radius:0;padding:0!important;transform:none;height:56vh;max-height:560px;filter:drop-shadow(0 18px 28px #000c) drop-shadow(0 0 40px rgba(232,201,122,.35));transition:transform .25s}"
+        + ".scseal:hover,.scseal:focus-visible{transform:scale(1.03)!important;outline:none}.scseal img{height:100%;display:block}"
+        + ".scmsg{margin:0;max-width:min(760px,88vw);text-align:center;font:italic clamp(22px,3.2vw,34px)/1.3 'IM Fell English',Georgia,serif;color:#f2dc9a;text-shadow:0 2px 10px #000,0 0 18px rgba(0,0,0,.65)}";
+      r.appendChild(st);
+    }
+    pg.classList.add("sc");
+    var o = document.createElement("div"); o.className = "scshow";
+    o.innerHTML = '<button type="button" class="scseal" aria-label="See your seals"><img alt="" src="' + scSrc(n) + '"></button><p class="scmsg"></p>';
+    o.querySelector(".scmsg").textContent = SC_MSG[n];
+    o.querySelector(".scseal").addEventListener("click", function () { setHash("seals"); show("seals"); });
+    pg.appendChild(o);
+  }
+  function showSeal(n, hash) {
+    if (state.s.indexOf(n) < 0) { setHash("seals"); show("seals"); return; }
+    if (hash) setHash(hash);
+    show("p" + n, { showcase: n });
   }
   var api = {
     state: function () { return state; },
@@ -652,6 +715,7 @@ return (function () {
       if (fresh || mark) save();
       setHash("seals"); show("seals", { reveal: fresh ? n : 0 });
     },
+    showSeal: function (n) { showSeal(n, "seal-" + n); },
     addMark: async function (text) {               // a mark brought from another phone: if it is a real one, that seal joins this page (the seal's number; minus that number if it was already here; 0 if it is no mark)
       var t = String(text || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); if (t.length !== 6) return 0;
       for (var n = 1; n <= 3; n++) {
@@ -678,7 +742,10 @@ return (function () {
       }, function () { setHash("seals"); show("seals"); });
       return;
     }
+    var sm = /^seal-([123])$/.exec(h); if (sm) { showSeal(+sm[1]); return; }          // a seal on its own page (from the seal tray or the seal bank)
     save();                                        // opening any station counts as activity, so a game in progress never expires
+    var pm = /^p([123])$/.exec(ROUTES[h] || "");
+    if (pm && state.s.indexOf(+pm[1]) >= 0) { showSeal(+pm[1]); return; }          // that painting is done: its seal, on its own page
     show(ROUTES[h] || "seals");
   }
   window.addEventListener("hashchange", function () { if (!quiet) route(); });

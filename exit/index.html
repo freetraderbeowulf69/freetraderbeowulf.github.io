@@ -69,6 +69,21 @@ svg.ph.wide{max-width:min(100%,1000px)}
 #coinRow.on .stk{opacity:1}
 @media(max-width:560px){#coinRow{gap:0}.stk img{height:84px}}
 
+
+/* new endings: stars, a narrow message column between the doors, one last line at the very bottom */
+#vOpen.ndm{background:#05060c}
+#vOpen.ndm #stars{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease;pointer-events:none}
+#vOpen.ndm .star{position:absolute;border-radius:50%;background:#e8e0c8;opacity:.7;animation:ndtw 4s ease-in-out infinite}@keyframes ndtw{50%{opacity:.2}}
+#vOpen.ndm #msg{position:absolute;left:50%;top:22%;transform:translateX(-50%);width:min(31vw,480px);min-width:230px;text-align:center;z-index:3}
+body #vOpen.ndm #endText{font-size:clamp(25px,3.3vw,46px);margin:0 0 .7em;max-width:none}
+body #vOpen.ndm #endSub,body #vOpen.ndm #endSub3,body #vOpen.ndm #endSub4{font-size:clamp(17px,2.2vw,30px);color:#d7bf86;margin:0 0 .7em;max-width:none;position:relative;z-index:3;opacity:0;text-align:center;font-style:italic;line-height:1.25;text-shadow:0 2px 12px #000}
+body #vOpen.ndm #endSub4{position:absolute;left:50%;bottom:3.5vh;transform:translateX(-50%);width:min(31vw,480px);min-width:230px;margin:0}
+#vOpen.ndm #coinRow{--cs:clamp(64px,8vw,110px);width:100%;gap:8px;margin:0 auto 1.6em;display:none;align-items:center}
+#vOpen.ndm #coinRow.show{display:flex}
+#vOpen.ndm #endCoin{--s:var(--cs);flex:0 0 auto}
+#vOpen.ndm .stk{flex:1 1 0;min-width:0;display:flex;align-items:center}
+#vOpen.ndm #stkL{justify-content:flex-end}#vOpen.ndm #stkR{justify-content:flex-start}
+#vOpen.ndm .stk img{height:auto;width:auto;max-height:calc(var(--cs)*.8);max-width:100%;object-fit:contain}
 </style><link rel="stylesheet" href="../coin/coin.css"></head><body>
 <div class="view" id="vDoor">
  <div class="bar"><button id="toRoom" type="button" onclick="location.href='../right/index.html'">&larr; Back to room</button></div>
@@ -82,14 +97,15 @@ svg.ph.wide{max-width:min(100%,1000px)}
 <div class="view hidden" id="vCluster"><div class="bar"><button class="back" data-to="door">&larr; Back to the door</button></div>
  <svg class="ph wide" viewBox="0 0 2576 1932"><image href="cluster.jpg" width="2576" height="1932"/>
   <polygon class="hot" id="hBland" tabindex="0" role="button" aria-label="Read the quotation" points="1526,239 2515,107 2550,646 1555,722"/>
-  <polygon class="hot" id="hSkullNote" tabindex="0" role="button" aria-label="Look at the skull and the note beside it" points="1747,1194 2009,1194 2015,1477 2471,1470 2467,1724 2003,1726 1994,1805 1756,1805"/></svg></div>
+  <polygon class="hot" id="hSkullNote" tabindex="0" role="button" aria-label="Look at the skull" points="1747,1194 2003,1194 2003,1805 1756,1805"/>
+  <polygon class="hot" id="hNote2" tabindex="0" role="button" aria-label="Care to pass? Try a passcode." points="2003,1470 2471,1470 2467,1724 2003,1726"/></svg></div>
 <div class="view hidden" id="vNote"><div class="bar"><button class="back" data-to="cluster">&larr; Back</button></div>
  <svg class="ph wide" viewBox="0 0 2576 1932"><image href="note.jpg" width="2576" height="1932"/>
   <polygon class="glow" id="gNote" tabindex="0" role="button" aria-label="Read the note" points="215,460 2393,454 2358,1572 268,1578"/></svg></div>
 <div class="view hidden" id="vSkull"><div class="bar"><button class="back" data-to="cluster">&larr; Back</button></div>
  <svg class="ph" viewBox="0 0 1932 2576"><image href="skull.jpg" width="1932" height="2576"/>
   <polygon class="hot" id="hSkullPic" tabindex="0" role="button" aria-label="The skull" points="105,815 175,652 454,594 722,675 815,932 804,1456 652,1817 384,1852 175,1747 99,1456"/>
-  <polygon class="hot" id="hPass" tabindex="0" role="button" aria-label="Care to pass? Try a password." data-tip="HOVER_PASS" points="815,1500 1100,1500 1300,1325 1800,1340 1885,1500 1885,2055 815,2055"/>
+  <polygon class="hot" id="hPass" tabindex="0" role="button" aria-label="Care to pass? Try a passcode." data-tip="HOVER_PASS" points="815,1500 1100,1500 1300,1325 1800,1340 1885,1500 1885,2055 815,2055"/>
   <foreignObject id="skFO" class="hidden" x="840" y="360" width="1040" height="860"><div xmlns="http://www.w3.org/1999/xhtml" id="skBox" style="box-sizing:border-box;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;gap:44px;padding:50px 56px;background:#0a0604ec;border:10px solid #d1a94c;border-radius:34px;box-shadow:0 0 60px #000c;color:#f2dc9a;font:italic 400 76px/1.22 Fell,'IM Fell English',Georgia,serif;text-align:center"><div id="skTxt"></div><div id="skBtns" style="display:flex;flex-direction:column;gap:26px;align-items:center"></div></div></foreignObject>
   </svg></div>
 <div class="view hidden" id="vDecoded"><div class="bar"><button class="back" data-to="door">&larr; Back to the door</button></div>
@@ -98,7 +114,7 @@ svg.ph.wide{max-width:min(100%,1000px)}
   <text id="decWord" x="966" y="1290" text-anchor="middle" font-weight="700" font-size="230" fill="#f1d98c" textLength="1380" lengthAdjust="spacingAndGlyphs">????????</text>
   <text x="966" y="1420" text-anchor="middle" font-style="italic" font-family="Georgia,serif" font-size="58" fill="#d1a94c" fill-opacity=".85">The passcode. Tap to continue.</text></g>
   <rect id="decHit" width="1932" height="2576" fill="#fff" fill-opacity="0" tabindex="0" role="button" aria-label="Continue"/></svg></div>
-<div class="hidden" id="vOpen" role="dialog" aria-live="polite"><p id="endText"></p><div id="coinRow"><div class="stk" id="stkL"><img src="stackL.webp" alt=""></div><button type="button" class="tcoin endc" id="endCoin" aria-label="The golden coin"><span class="cs cs1"></span><span class="cs cs2"></span><span class="cs cs3"></span><span class="cs cs4"></span><span class="cs cs5"></span><span class="ci"><span class="cd d1"></span><span class="cd d2"></span><span class="cd d3"></span><span class="cd d4"></span><span class="cd d5"></span><span class="cd d6"></span><span class="cf cfa"></span><span class="cf cfb"></span></span></button><div class="stk" id="stkR"><img src="stackR.webp" alt=""></div></div><p id="endSub"></p><img id="endCred" src="card.jpg" alt="This has been a Katie B. Kohn and Maddi Waskom experience."><div id="dstage"><div id="dl"></div><div id="dr"></div></div></div>
+<div class="hidden ndm" id="vOpen" role="dialog" aria-live="polite"><div id="stars"></div><div id="msg"><p id="endText"></p><div id="coinRow"><div class="stk" id="stkL"><img src="stackL.webp" alt=""></div><button type="button" class="tcoin endc" id="endCoin" aria-label="The golden coin"><span class="cs cs1"></span><span class="cs cs2"></span><span class="cs cs3"></span><span class="cs cs4"></span><span class="cs cs5"></span><span class="ci"><span class="cd d1"></span><span class="cd d2"></span><span class="cd d3"></span><span class="cd d4"></span><span class="cd d5"></span><span class="cd d6"></span><span class="cf cfa"></span><span class="cf cfb"></span></span></button><div class="stk" id="stkR"><img src="stackR.webp" alt=""></div></div><p id="endSub"></p><p id="endSub3"></p></div><p id="endSub4"></p><img id="endCred" src="card.jpg" alt="This has been a Katie B. Kohn and Maddi Waskom experience."><div id="dstage"><div id="dl"></div><div id="dr"></div></div></div>
 <div id="tip" role="tooltip"></div>
 <div id="say" role="status" aria-live="polite"></div>
 <script src="../tilebank.js"></script>
@@ -117,6 +133,7 @@ on("hBars",function(){talk("Locked!",2200)});
 on("hKnock",function(){knockGlow(false);if(!window.Assistant){talk("Locked!",2200);return}var sv=document.querySelector("#vDoor svg.ph");Assistant.knock({top:"13%",tail:"64%",shake:function(){sv.classList.remove("kn");void sv.getBoundingClientRect();sv.classList.add("kn");setTimeout(function(){sv.classList.remove("kn")},700)},introDone:function(){introH=null}})});
 setTimeout(maybeIntro,1400);
 on("hBland",function(){show("note")});on("hSkullNote",function(){show("skull")});
+on("hNote2",function(){var item=false,key=false;try{item=TileBank.hasItem("chest-cipher");key=!!TileBank.flag("diaryUnlocked")}catch(e){}if(item&&!key&&window.forceFlow)forceFlow();else show("skull")});
 /* the red skull: three warnings (each within five minutes of the last), then the laser-mice give-up */
 (function(){var KEY="escapeSkull1",WIN=300000,lastHit=0;
  on("hSkullPic",function(){var nowH=Date.now();if(nowH-lastHit<700)return;lastHit=nowH;var safe=false;try{safe=!!TileBank.flag("passcodeDeciphered")||passOK()}catch(e){}
@@ -130,13 +147,13 @@ on("hBland",function(){show("note")});on("hSkullNote",function(){show("skull")})
     try{localStorage.removeItem(KEY)}catch(e){}
     skClose();(window.EscapeLoadLM||function(f){f()})(function(){window.LaserMice&&LaserMice.run()})}],["No, I'll keep playing.",skClose]])}],["Play it safe. And keep playing!",skClose]])})})();
 /* the skull's message box: sits on the door above the password note, stays until the player presses Back */
-function skShow(t,btns){var fo=document.getElementById("skFO"),tx=document.getElementById("skTxt"),bx=document.getElementById("skBtns");tx.textContent=t;bx.innerHTML="";(btns||[]).forEach(function(b){var e=document.createElement("button");e.type="button";e.textContent=b[0];e.style.cssText="font:italic 400 58px/1.2 Fell,'IM Fell English',Georgia,serif;color:#f2dc9a;background:#2a1f15;border:4px solid #d1a94c;border-radius:18px;padding:16px 34px;cursor:pointer;max-width:100%";e.onclick=b[1];bx.appendChild(e)});fo.classList.remove("hidden")}
+function skShow(t,btns){if(window.PU)t="Pusheen says, "+t;var fo=document.getElementById("skFO"),tx=document.getElementById("skTxt"),bx=document.getElementById("skBtns");tx.textContent=t;bx.innerHTML="";(btns||[]).forEach(function(b){var e=document.createElement("button");e.type="button";e.textContent=b[0];e.style.cssText="font:italic 400 58px/1.2 Fell,'IM Fell English',Georgia,serif;color:#f2dc9a;background:#2a1f15;border:4px solid #d1a94c;border-radius:18px;padding:16px 34px;cursor:pointer;max-width:100%";e.onclick=b[1];bx.appendChild(e)});fo.classList.remove("hidden")}
 function skClose(){var fo=document.getElementById("skFO");if(fo)fo.classList.add("hidden")}
 /* arriving from the laser mice: the page dissolves in from black */
-try{if(sessionStorage.getItem("lmDissolve1")){sessionStorage.removeItem("lmDissolve1");showEndCard(false);var dv=document.createElement("div");dv.style.cssText="position:fixed;inset:0;background:#000;z-index:200000;opacity:1;transition:opacity 2200ms ease;pointer-events:none";document.body.appendChild(dv);setTimeout(function(){dv.style.opacity=0},80);setTimeout(function(){dv.remove()},2600)}}catch(e){}
+try{if(sessionStorage.getItem("lmDissolve1")){sessionStorage.removeItem("lmDissolve1");showEndCard(false,3000,true);var dv=document.createElement("div");dv.style.cssText="position:fixed;inset:0;background:#000;z-index:200000;opacity:1;transition:opacity 3000ms ease;pointer-events:none";document.body.appendChild(dv);setTimeout(function(){dv.style.opacity=0},80);setTimeout(function(){dv.remove()},3400)}}catch(e){}
 on("gNote",function(){talk("Looks like we\u2019re stuck here.")});
 /* hover text: every PLACEHOLDER is listed in notes/hover-placeholders.md and gets replaced later */
-var HOVER={HOVER_KNOCK:"Knock?",HOVER_SKULL:"Are you trying to kill us?!? Without the passcode, this will set off the LASER MICE!",HOVER_PASS:"Care to pass? Try a password."};
+var HOVER={HOVER_KNOCK:"Knock?",HOVER_SKULL:"Are you trying to kill us?!? Without the passcode, this will set off the LASER MICE!",HOVER_PASS:"Care to pass? Try a passcode."};
 (function(){var tip=document.getElementById("tip");[].forEach.call(document.querySelectorAll("[data-tip]"),function(e){var t=HOVER[e.getAttribute("data-tip")]||"";
  function mv(k){tip.style.left=Math.min(k.clientX+16,innerWidth-tip.offsetWidth-8)+"px";tip.style.top=(k.clientY+18)+"px"}
  e.addEventListener("mouseenter",function(k){tip.textContent=t;tip.classList.add("on");mv(k)});e.addEventListener("mousemove",mv);e.addEventListener("mouseleave",function(){tip.classList.remove("on")});
@@ -144,48 +161,107 @@ var HOVER={HOVER_KNOCK:"Knock?",HOVER_SKULL:"Are you trying to kill us?!? Withou
 [].forEach.call(document.querySelectorAll(".back"),function(b){b.onclick=function(){show(b.getAttribute("data-to"))}});
 /* decoded passcode -> the skull note -> use the passcode on the door -> the doors swing open */
 on("decHit",function(){show("skull")});
-on("hPass",function(){var dec=false;try{dec=(localStorage.getItem("escapePassEntry1")||"").length==8}catch(e){}
- if(!dec){talk("Care to pass? I\u2019d need a password for that.");return}
+on("hPass",function(){var dec=false;try{dec=(localStorage.getItem("escapePassEntry1")||"").length>=7}catch(e){}
+ if(!dec){talk("Care to pass? I\u2019d need a passcode for that.");return}
  TileBank.ask({title:"The door",text:"Give passcode to assistant behind door?",yes:"Yes",no:"Not yet"},function(){if(!passOK()){shudder();return}var t=false;try{t=!!TileBank.flag("treasureFound")}catch(e){}
   function worked(){asay("It worked!",1900);setTimeout(function(){try{Assistant.hide()}catch(e){}openDoors(t)},1800)}
   if(t)worked();else TileBank.ask({title:"Leaving so soon?",text:"Are you sure? If this works, you\u2019ll be leaving without the treasure!",yes:"Yes, I\u2019m sure. Riches aren\u2019t everything.",no:"Good point. Not yet\u2014I have to find that treasure!"},worked)})});
-function passOK(){var a="",b="";try{a=(localStorage.getItem("escapePassEntry1")||"").toUpperCase();b=(localStorage.getItem("escapePasscode1")||"").toUpperCase()}catch(e){}var nz=function(s){return s.replace(/J/g,"I").replace(/V/g,"U")};var ok=a.length==8&&nz(a)==nz(b);if(ok)try{TileBank.setFlag("passcodeDeciphered",true)}catch(e){}return ok}
+
+/* guessing the passcode without the cipher key: whispers, then the assistant, then the fail safe */
+(function(){var FK="escapeForce1";
+function fget(){try{return JSON.parse(localStorage.getItem(FK))||{n:0}}catch(e){return{n:0}}}
+function fset(o){try{localStorage.setItem(FK,JSON.stringify(o))}catch(e){}}
+function plen(){var l=0;try{l=(localStorage.getItem("escapePasscode1")||"").length}catch(e){}return l>=4?l:8}
+function nz(x){return x.toUpperCase().replace(/J/g,"I").replace(/V/g,"U")}
+function closeD(){var o=document.getElementById("fcOv");if(o)o.remove()}
+function dlg(html,btns,entry){closeD();var o=document.createElement("div");o.id="fcOv";o.style.cssText="position:fixed;inset:0;z-index:99990;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px";
+ var b=document.createElement("div");b.style.cssText="box-sizing:border-box;max-width:min(92vw,640px);background:#0a0604;border:5px solid #d1a94c;border-radius:20px;box-shadow:0 0 50px #000;color:#f2dc9a;font:italic 400 clamp(19px,2.6vw,30px)/1.3 Fell,'IM Fell English',Georgia,serif;text-align:center;padding:26px 28px;display:flex;flex-direction:column;gap:20px;align-items:center";
+ var t=document.createElement("div");t.innerHTML=html;b.appendChild(t);var ins=[];
+ if(entry){var row=document.createElement("div");row.style.cssText="display:flex;gap:6px;flex-wrap:wrap;justify-content:center";var n=plen();
+  for(var i=0;i<n;i++)(function(i){var e=document.createElement("input");e.type="text";e.maxLength=1;e.autocapitalize="characters";e.autocomplete="off";e.setAttribute("aria-label","Letter "+(i+1));e.style.cssText="width:1.5em;height:1.7em;text-align:center;font:600 clamp(20px,3vw,32px) Georgia,serif;text-transform:uppercase;color:#f2dc9a;background:#1c130c;border:3px solid #d1a94c;border-radius:8px;padding:0";
+   e.addEventListener("input",function(){e.value=e.value.replace(/[^A-Za-z]/g,"").toUpperCase();if(e.value&&ins[i+1])ins[i+1].focus()});
+   e.addEventListener("keydown",function(k){if(k.key=="Backspace"&&!e.value&&ins[i-1]){ins[i-1].focus()}else if(k.key=="Enter")sub.click()});ins.push(e);row.appendChild(e)})(i);b.appendChild(row)}
+ var br=document.createElement("div");br.style.cssText="display:flex;flex-direction:column;gap:12px;align-items:center";var sub=null;
+ (btns||[]).forEach(function(x){var e=document.createElement("button");e.type="button";e.textContent=x[0];e.style.cssText="font:italic 400 clamp(17px,2.2vw,26px)/1.2 Fell,'IM Fell English',Georgia,serif;color:#f2dc9a;background:#2a1f15;border:3px solid #d1a94c;border-radius:14px;padding:10px 22px;cursor:pointer;max-width:100%";
+  e.onclick=function(){if(x[2]){var v=ins.map(function(i){return i.value}).join("");if(v.length<ins.length){ins[v.length<ins.length?ins.findIndex(function(i){return!i.value}):0].focus();return}x[1](v)}else x[1]()};if(x[2])sub=e;br.appendChild(e)});
+ b.appendChild(br);o.appendChild(b);document.body.appendChild(o);if(ins[0])ins[0].focus();else if(br.firstChild)br.firstChild.focus()}
+var OK=["OK"];function ok(html,f){dlg(html,[["OK",f||closeD]])}
+var NOREP=["Hm\u2026nothing. Perhaps they are taking a nap? I\u2019ll try again later.","Hm\u2026not there. Perhaps they went up to Brain Break? I\u2019m sure they\u2019ll be back soon.","Hm\u2026there\u2019s no one there. Perhaps they had to sneak people into some other secret room? Guess I\u2019ll try again later.","Hm\u2026where are they? Perhaps they ran to Blue Bottle? Will have to try again later."];
+var HELLO=["Sorry! Had to run to circus class. What\u2019s up?","Sorry! Had to host a Study Break. What\u2019s up?","Sorry! Had to deal with an On Call phone emergency. What\u2019s up?","Sorry! Had to run to a Zoom meeting. What\u2019s up?"];
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function nokey(){return["No, I don\u2019t have the cipher key yet.",closeD]}
+function whisper(){dlg("* *you whisper code to assistant beyond the door* *",[["Submit",function(){var o=fget();o.n=(o.n||0)+1;fset(o);
+  if(o.n==1)ok("Hm\u2026no response. The assistant must have stepped out for a snack? Guess I\u2019ll try again later.");else if(o.n==2)ok(pick(NOREP));else assist()},1]],true)}
+function assist(){ok(pick(HELLO),function(){dlg("Give Assistant a passcode.",[["Yes",function(){
+  dlg("Wow, that was fast. Are you sure?",[["Yes, I\u2019m sure.",function(){
+   dlg("Really? I should probably warn you: Josiah Quincy III <em>hates</em> cheating. If you cracked the code without using the key\u2026 well, let\u2019s just say he planned for that.",[["I don\u2019t care. Let me try passcode.",function(){
+    dlg("Ok, it\u2019s your neck not mine\u2026",[["Submit",function(v){var a=nz(v),b="";try{b=nz(localStorage.getItem("escapePasscode1")||"")}catch(e){}
+     ok(a&&a==b?"That\u2019s correct! But oh no\u2014by force cracking the code, you\u2019ve triggered a fail safe!":"That\u2019s NOT correct. And oh no\u2014by force cracking the code, you\u2019ve triggered a fail safe!",failSafe)},1]],true)}],
+    ["Ok, fine. I\u2019ll find the cipher key and come back later.",closeD]])}],["No, guess not.",closeD]])}],nokey()])})}
+function failSafe(){closeD();var o=document.createElement("div");o.style.cssText="position:fixed;inset:0;z-index:99995;background:#000 url("+"../room2.jpg"+") center/cover no-repeat;transform:translateX(100%);filter:blur(18px);transition:transform .55s cubic-bezier(.7,0,.2,1),filter .55s ease";document.body.appendChild(o);
+ var pg=document.querySelector(".view:not(.hidden)");if(pg){pg.style.transition="transform .55s cubic-bezier(.7,0,.2,1),filter .55s ease";pg.style.transform="translateX(-100%)";pg.style.filter="blur(14px)"}
+ requestAnimationFrame(function(){requestAnimationFrame(function(){o.style.transform="none";o.style.filter="none"})});
+ setTimeout(function(){try{localStorage.removeItem(FK)}catch(e){}(window.EscapeLoadLM||function(f){f()})(function(){window.LaserMice&&LaserMice.run()})},900)}
+window.forceFlow=function(){dlg("Try a passcode?",[["Yes",whisper],nokey()])}})();
+function passOK(){var a="",b="";try{a=(localStorage.getItem("escapePassEntry1")||"").toUpperCase();b=(localStorage.getItem("escapePasscode1")||"").toUpperCase()}catch(e){}var nz=function(s){return s.replace(/J/g,"I").replace(/V/g,"U")};var ok=a.length>=7&&nz(a)==nz(b);if(ok)try{TileBank.setFlag("passcodeDeciphered",true)}catch(e){}return ok}
 var ENDS={poor:"You escaped! Rich in the wisdom that the <em>real</em> treasure is living to see another day.",
  rich:"You did it! You escaped the room WITH Josiah Quincy III\u2019s treasure!",
- richSub:"I just hope he isn\u2019t the type to hold a grudge\u2026"};
-function openDoors(rich){var o=document.getElementById("vOpen"),ds=document.getElementById("dstage"),dl=document.getElementById("dl"),dr=document.getElementById("dr"),tx=document.getElementById("endText");
- if(rich)tx.textContent=ENDS.rich;else tx.innerHTML=ENDS.poor;resetEnd();try{TileBank.setFlag("escaped",true)}catch(e){}
- if(!o.querySelector(".star"))for(var i=0;i<115;i++){var s=document.createElement("i");s.className="star";var z=1+Math.random()*2;s.style.cssText="left:"+(Math.random()*100)+"%;top:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;animation-delay:"+(Math.random()*6).toFixed(2)+"s;animation-duration:"+(3+Math.random()*4).toFixed(2)+"s";o.insertBefore(s,tx)}
+ richSub:"I just hope he isn\u2019t the type to hold a grudge.",
+ richLast:"Perhaps we\u2019ll see you again soon."};
+var _T=[],_fan=null,_cm=null,$g=function(i){return document.getElementById(i)};
+function at(ms,f){_T.push(setTimeout(f,ms))}
+function clr(){_T.forEach(clearTimeout);_T=[]}
+function fadeA(a,to,ms,cb){if(!a)return;var from=a.volume,n=0,N=Math.max(1,ms/50),iv=setInterval(function(){n++;try{a.volume=Math.max(0,Math.min(1,from+(to-from)*n/N))}catch(e){}if(n>=N){clearInterval(iv);if(cb)cb()}},50)}
+function showEl(e){e.style.transition="opacity 1.5s ease";e.style.opacity=1}
+function hideEl(e){e.style.transition="opacity 1.5s ease";e.style.opacity=0}
+function startFan(){try{_fan=new Audio("fanfare.mp3");_fan.volume=.7;_fan.play().catch(function(){})}catch(e){}}
+function fanOut(ms){if(_fan){var f=_fan;fadeA(f,0,ms,function(){try{f.pause()}catch(e){}})}}
+function startCredMusic(ms){try{_cm=new Audio("../ack/music.mp3");_cm.volume=0;_cm.play().catch(function(){});fadeA(_cm,.6,ms||3000);window.addEventListener("pointerdown",function(){if(_cm&&_cm.paused)_cm.play().catch(function(){})},{once:true})}catch(e){}}
+function openDoors(rich){var o=$g("vOpen"),ds=$g("dstage"),dl=$g("dl"),dr=$g("dr"),tx=$g("endText"),st=$g("stars");
+ clr();if(rich)tx.textContent=ENDS.rich;else tx.innerHTML=ENDS.poor;resetEnd();try{TileBank.setFlag("escaped",true)}catch(e){}
+ if(!st.firstChild)for(var i=0;i<110;i++){var s=document.createElement("i");s.className="star";var z=1+Math.random()*2;s.style.cssText="left:"+(Math.random()*100)+"%;top:"+(Math.random()*100)+"%;width:"+z+"px;height:"+z+"px;animation-delay:"+(Math.random()*4).toFixed(2)+"s";st.appendChild(s)}
  var H=Math.min(innerHeight*.9,innerWidth*1.5),k=H/2576,W=1555*k;ds.style.width=W+"px";ds.style.height=H+"px";ds.className="";
  dl.style.width=716*k+"px";dl.style.backgroundSize=(1932*k)+"px "+H+"px";dl.style.backgroundPosition=(-29*k)+"px 0";
  dr.style.left=716*k+"px";dr.style.width=839*k+"px";dr.style.backgroundSize=(1932*k)+"px "+H+"px";dr.style.backgroundPosition=(-745*k)+"px 0";
- tx.style.transition="none";tx.style.opacity=0;tx.style.transform="scale(.03)";o.classList.remove("hidden");
- setTimeout(function(){tx.style.transition="transform 3.4s cubic-bezier(.2,.6,.25,1),opacity 1.4s ease";tx.style.opacity=1;tx.style.transform="scale(1)"},1500);
- setTimeout(function(){ds.classList.add("go")},500);setTimeout(function(){ds.classList.add("gone")},3600);
+ tx.style.transition="none";tx.style.opacity=0;tx.style.transform="scale(.03)";o.classList.remove("hidden");startFan();
+ at(1500,function(){tx.style.transition="transform 3.4s cubic-bezier(.2,.6,.25,1),opacity 1.4s ease";tx.style.opacity=1;tx.style.transform="scale(1)"});
+ at(500,function(){ds.classList.add("go")});at(3600,function(){ds.classList.add("gone")});
  if(rich)richEnd();else poorEnd()}
-function showCard(){var cr=document.getElementById("coinRow");cr.style.transition="opacity 1.2s ease";cr.style.opacity=0;var ids=["endText","endSub"];ids.forEach(function(i){var e=document.getElementById(i);e.style.transition="opacity 1.2s ease";e.style.opacity=0});var k=document.getElementById("endCoin");k.classList.remove("live");k.style.transition="opacity 1.2s ease";k.style.opacity=0;
- setTimeout(function(){showEndCard(true)},1300)}
-/* leaving with the treasure: two sentences, then the last line on its own, then the coin leads to the title card */
-function richEnd(){var sub=document.getElementById("endSub"),k=document.getElementById("endCoin");setTimeout(function(){document.getElementById("coinRow").classList.add("on")},3600);
- setTimeout(function(){k.classList.add("on")},1500);
- setTimeout(function(){sub.textContent=ENDS.richSub;sub.style.transition="opacity 1.6s ease";sub.style.opacity=1},7800);
- setTimeout(function(){k.classList.add("live")},9600);
- k.onclick=showCard}
-function resetEnd(){var cr=document.getElementById("coinRow");cr.classList.remove("on");cr.style.transition="none";cr.style.opacity="";var k=document.getElementById("endCoin");k.classList.remove("on");k.classList.remove("live");k.style.transition="none";k.style.opacity="";document.getElementById("endText").style.opacity=0;var o=document.getElementById("vOpen"),a=document.getElementById("endSub"),c=document.getElementById("endCred");a.style.transition="none";a.style.opacity=0;a.textContent="";c.style.transition="none";c.style.opacity=0;c.style.display="none";o.classList.remove("fin")}
+/* leaving: everything fades to black, a beat of dark, then the credits page fades up slowly with its music */
+function leaveEnd(){clr();var k=$g("endCoin");k.classList.remove("live");k.onclick=null;
+ ["endText","endSub","endSub3","endSub4"].forEach(function(i){hideEl($g(i))});var cr=$g("coinRow");cr.style.transition="opacity 1.5s ease";cr.style.opacity=0;$g("stars").style.opacity=0;fanOut(2500);
+ at(2500,function(){showEndCard(true,3000,true)})}
+/* leaving with the treasure */
+function richEnd(){var cr=$g("coinRow"),k=$g("endCoin"),s2=$g("endSub"),s3=$g("endSub3"),s4=$g("endSub4");
+ $g("stars").style.opacity=1;
+ s2.textContent=ENDS.richSub;s3.innerHTML='That would be\u2026<span id="hn" style="opacity:0;transition:opacity 1.5s ease"> haunting.</span>';s4.textContent=ENDS.richLast;
+ cr.classList.add("show");
+ at(2000,function(){cr.classList.add("on");k.classList.add("on")});
+ at(5500,function(){showEl(s2)});at(8500,function(){showEl(s3)});at(11000,function(){var h=$g("hn");if(h)h.style.opacity=1});at(14500,function(){showEl(s4)});
+ at(7000,function(){k.classList.add("live")});k.onclick=leaveEnd;
+ at(19500,leaveEnd)}
+function resetEnd(){var cr=$g("coinRow");cr.classList.remove("on");cr.classList.remove("show");cr.style.transition="none";cr.style.opacity="";var k=$g("endCoin");k.classList.remove("on");k.classList.remove("live");k.style.transition="none";k.style.opacity="";k.onclick=null;$g("endText").style.opacity=0;var o=$g("vOpen");["endSub","endSub3","endSub4"].forEach(function(i){var a=$g(i);a.style.transition="none";a.style.opacity=0;a.textContent=""});var c=$g("endCred");c.style.transition="none";c.style.opacity=0;c.style.display="none";o.classList.remove("fin");$g("stars").style.opacity=0}
 /* leaving without the treasure: the joke, then the choice to re-enter or truly go */
-function poorEnd(){var tx=document.getElementById("endText"),sub=document.getElementById("endSub");
- setTimeout(function(){sub.textContent="(JK. The real treasure is GOLD! Do you still want to find it?)";sub.style.transition="opacity 1.6s ease";sub.style.opacity=1},7200);
- setTimeout(function(){TileBank.ask({title:"The door",text:"Re-enter the room?",yes:"Yes",no:"No"},
-  function(){try{TileBank.setFlag("escaped",false)}catch(e){}location.href="../index.html#room"},
-  function(){tx.style.transition="opacity 1.4s ease";tx.style.opacity=0;sub.style.transition="opacity 1.4s ease";sub.style.opacity=0;
-   setTimeout(function(){tx.style.transform="scale(1)";tx.textContent="Josiah Quincy III keeps his treasure, but you live to see another day! Well done, and better luck next time\u2026";tx.style.transition="opacity 1.6s ease";tx.style.opacity=1},1700);
-   setTimeout(function(){tx.style.transition="opacity 1.6s ease";tx.style.opacity=0},7800);
-   setTimeout(function(){showEndCard(true)},9600)})},10800)}
-/* the end card (the screengrab of the credits page): once shown, the room is closed; only a small stats link remains */
-function showEndCard(fade){try{localStorage.setItem("escapeEnded1","1");if(!localStorage.getItem("escapeEnd1"))localStorage.setItem("escapeEnd1",JSON.stringify({type:TileBank.flag("treasureFound")?"treasure":"life",t:Date.now()}))}catch(e){}
- var o=document.getElementById("endCard");if(!o){o=document.createElement("div");o.id="endCard";o.style.cssText="position:fixed;inset:0;z-index:100001;background:radial-gradient(ellipse at center,#1d1510,#0a0706);display:flex;align-items:center;justify-content:center;opacity:0";o.innerHTML='<img src="card.jpg" alt="This has been a Katie B. Kohn and Maddi Waskom experience." style="max-height:96vh;max-width:96vw;box-shadow:0 0 50px #000"><a id="endStats" href="../stats/index.html" aria-label="Your stats" style="position:fixed;right:64px;bottom:44px;display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease"><span style="display:block;background:#d1a94c;padding:2px;filter:drop-shadow(0 6px 14px #000c)"><span style="display:block;position:relative;background:#14100c;padding:16px 46px;color:#f1d98c;font:italic 21px IM Fell English,Georgia,serif;letter-spacing:.05em">Your stats</span></span><svg class="esa" viewBox="0 0 120 32" width="120" height="32" aria-hidden="true" style="display:block;overflow:visible"><path d="M4 16H112" stroke="#e8c66a" stroke-width="2.2" stroke-linecap="round"/><path d="M100 6L113 16L100 26" fill="none" stroke="#e8c66a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 16l6-6l6 6l-6 6z" fill="#e8c66a"/><path d="M20 16l3-3l3 3l-3 3z" fill="#e8c66a"/></svg><style>@keyframes esp{0%,100%{filter:drop-shadow(0 0 2px #d1a94c88);opacity:.8}50%{filter:drop-shadow(0 0 8px #ffd76a) drop-shadow(0 0 18px #e8c66a);opacity:1}}.esa{animation:esp 2.2s ease-in-out infinite}#endStats>span{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}#endStats>span>span{clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 13px,100% calc(100% - 13px),calc(100% - 13px) 100%,13px 100%,0 calc(100% - 13px),0 13px)}#endStats>span>span:before{content:"";position:absolute;inset:6px;border:1px solid #d1a94caa;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}@media (min-aspect-ratio:13/10){#endCard{justify-content:flex-start!important;padding-left:8vw!important}#endStats{right:7vw!important;bottom:12vh!important}}@media (max-aspect-ratio:13/10){#endCard{align-items:flex-start!important;padding-top:10px!important}#endCard img{max-height:calc(100vh - 140px)!important}#endStats{left:0!important;right:0!important;margin:0 auto!important;width:max-content!important;bottom:12px!important}#endStats .esa{display:none!important}}</style></a>';document.body.appendChild(o)}
- o.style.transition=fade?"opacity 2s ease":"none";void o.offsetWidth;o.style.opacity=1;
- var a=document.getElementById("endStats");setTimeout(function(){a.style.opacity=1;a.style.transform="none"},fade?2400:900);try{history.replaceState(null,"","#end")}catch(e){}}
+function poorEnd(){var tx=$g("endText"),s2=$g("endSub"),s3=$g("endSub3"),ds=$g("dstage");
+ s2.textContent="(JK. The real treasure is GOLD! Do you still want to find it?)";s3.textContent="Come back again soon\u2026";
+ at(6500,function(){showEl(s2)});
+ at(10500,function(){hideEl(tx);hideEl(s2)});
+ at(11000,function(){TileBank.ask({title:"The door",text:"Re-enter the room?",yes:"Yes",no:"No"},
+  function(){clr();try{if(_fan)_fan.pause()}catch(e){}try{TileBank.setFlag("escaped",false)}catch(e){}location.href="../index.html#room"},
+  function(){ds.classList.add("gone");$g("stars").style.opacity=1;
+   at(1700,function(){tx.style.transition="none";tx.style.transform="scale(1)";tx.textContent="Josiah Quincy III keeps his treasure, but you live to see another day! Well done, and better luck next time\u2026";void tx.offsetWidth;showEl(tx)});
+   at(2700,function(){showEl(s3)});
+   at(7500,leaveEnd)})})}
+/* the end card (the credits page): once shown, the room is closed. Stats and acknowledgments are reached from here */
+function showEndCard(fade,dur,music){try{localStorage.setItem("escapeEnded1","1");if(!localStorage.getItem("escapeEnd1"))localStorage.setItem("escapeEnd1",JSON.stringify({type:TileBank.flag("treasureFound")?"treasure":"life",t:Date.now()}))}catch(e){}
+ var o=$g("endCard");if(!o){o=document.createElement("div");o.id="endCard";o.style.cssText="position:fixed;inset:0;z-index:100001;background:radial-gradient(ellipse at center,#1d1510,#0a0706);display:flex;align-items:center;justify-content:center;opacity:0";
+ o.innerHTML='<style>#endCard .hotk{position:absolute;display:block;border-radius:2px;transition:box-shadow .3s}#endCard .hotk:hover,#endCard .hotk:focus{box-shadow:0 0 0 3px #e8c66a,0 0 24px #ffd76a;outline:none}#endAck{position:fixed;left:77vw;top:calc(34.7vh - 30px);transform:translateX(-50%);opacity:0;transition:opacity .7s ease;display:block}#endAck img{display:block;width:min(22vw,240px);border:1px solid #d1a94c;filter:drop-shadow(0 6px 14px #000c)}@media (max-aspect-ratio:13/10){#endAck{left:5vw;top:auto;bottom:12px;transform:none}#endAck img{width:min(32vw,150px)}}</style>'
+ +'<div id="cw" style="position:relative;line-height:0"><img src="card.jpg" alt="This has been a Katie B. Kohn and Maddi Waskom experience." style="max-height:96vh;max-width:96vw;box-shadow:0 0 50px #000"><a class="hotk" data-go="ack" href="../ack/index.html" aria-label="Acknowledgements" style="left:9.9%;top:19%;width:39.5%;height:30.4%"></a><a class="hotk" data-go="ack" href="../ack/index.html" aria-label="Acknowledgements" style="left:9.9%;top:55.2%;width:39.5%;height:30.4%"></a></div>'
+ +'<a id="endAck" data-go="ack" href="../ack/index.html" aria-label="Acknowledgements"><img src="ack_banner.jpg" alt="Acknowledgements"></a>'
+ +'<a id="endStats" href="../stats/index.html" aria-label="Your stats" style="position:fixed;right:7vw;bottom:12vh;display:flex;flex-direction:column;align-items:center;gap:12px;text-decoration:none;opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease"><span style="display:block;background:#d1a94c;padding:2px;filter:drop-shadow(0 6px 14px #000c)"><span style="display:block;position:relative;background:#14100c;padding:16px 46px;color:#f1d98c;font:italic 21px IM Fell English,Georgia,serif;letter-spacing:.05em">Your stats</span></span><svg class="esa" viewBox="0 0 120 32" width="120" height="32" aria-hidden="true" style="display:block;overflow:visible"><path d="M4 16H112" stroke="#e8c66a" stroke-width="2.2" stroke-linecap="round"/><path d="M100 6L113 16L100 26" fill="none" stroke="#e8c66a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 16l6-6l6 6l-6 6z" fill="#e8c66a"/><path d="M20 16l3-3l3 3l-3 3z" fill="#e8c66a"/></svg><style>@keyframes esp{0%,100%{filter:drop-shadow(0 0 2px #d1a94c88);opacity:.8}50%{filter:drop-shadow(0 0 8px #ffd76a) drop-shadow(0 0 18px #e8c66a);opacity:1}}.esa{animation:esp 2.2s ease-in-out infinite}#endStats>span{clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px)}#endStats>span>span{clip-path:polygon(13px 0,calc(100% - 13px) 0,100% 13px,100% calc(100% - 13px),calc(100% - 13px) 100%,13px 100%,0 calc(100% - 13px),0 13px)}#endStats>span>span:before{content:"";position:absolute;inset:6px;border:1px solid #d1a94caa;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px)}@media (min-aspect-ratio:13/10){#endCard{justify-content:flex-start!important;padding-left:8vw!important}#endStats{left:77vw!important;right:auto!important;translate:-50% 0;bottom:12vh!important}}@media (max-aspect-ratio:13/10){#endCard{align-items:flex-start!important;padding-top:10px!important}#endCard #cw img{max-height:calc(100vh - 140px)!important}#endStats{left:auto!important;right:5vw!important;margin:0!important;bottom:12px!important;width:max-content!important}#endStats .esa{display:none!important}}</style></a>';document.body.appendChild(o);
+ [].forEach.call(o.querySelectorAll("a"),function(a){a.addEventListener("click",function(){try{localStorage.setItem("candlelitT",String(_cm?_cm.currentTime:0));localStorage.setItem("candlelitAt",String(Date.now()))}catch(e){}})})}
+ o.style.transition=fade?"opacity "+(dur||2000)+"ms ease":"none";void o.offsetWidth;o.style.opacity=1;if(music)startCredMusic(dur);
+ var a=$g("endStats"),b=$g("endAck");setTimeout(function(){a.style.opacity=1;a.style.transform="none";b.style.opacity=1},fade?(dur||2000)+400:900);try{history.replaceState(null,"","#end")}catch(e){}}
 var h=location.hash.slice(1);if(V[h])show(h);try{if(h=="end"||localStorage.getItem("escapeEnded1"))showEndCard(false)}catch(e){}if(h=="approach"){show("door");setTimeout(function(){show("skull");setTimeout(function(){document.getElementById("hPass").dispatchEvent(new Event("click"))},500)},1700)}
 </script><svg width="0" height="0" style="position:absolute"><defs>
 <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d98c"/><stop offset=".5" stop-color="#c9a24b"/><stop offset="1" stop-color="#8a6a26"/></linearGradient>

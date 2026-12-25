@@ -55,9 +55,8 @@ svg.tall{max-width:min(100%,calc((100vh - 24px)*.75))}
  <svg class="ph tall" viewBox="0 0 1659 2212"><image href="portrait_side.jpg" width="1659" height="2212"/>
   <polygon class="hot" id="h_ptile" tabindex="0" role="button" aria-label="Scrabble tile" points="518,1550 550,1500 650,1490 702,1545 705,1565 590,1618 540,1590"/></svg></div>
 <div class="view hidden" id="vCandR"><div class="bar"><button class="back" data-to="mantle">&larr; Back to the wall</button></div>
- <svg class="ph" viewBox="0 0 2576 1932" style="max-width:min(100%,1000px)"><image id="candRImg" href="candR.jpg" width="2576" height="1932"/>
-  <polygon class="hot" id="h_cportrait" tabindex="0" role="button" aria-label="Look at the portrait of the woman" points="80,600 280,380 352,336 460,480 560,700 540,1000 448,1520 340,1720 0,1540 0,1000"/>
-  <polygon class="hot" id="h_ctR" tabindex="0" role="button" aria-label="Scrabble tile" points="2022,1334 2136,1366 2126,1486 2008,1456"/></svg></div>
+ <svg class="ph" viewBox="0 0 2576 1932" style="max-width:min(100%,1000px)"><image id="candRImg" href="candR_e.jpg" width="2576" height="1932"/>
+  <polygon class="hot" id="h_cportrait" tabindex="0" role="button" aria-label="Look at the portrait of the woman" points="80,600 280,380 352,336 460,480 560,700 540,1000 448,1520 340,1720 0,1540 0,1000"/></svg></div>
 <div class="view hidden" id="vCandL"><div class="bar"><button class="back" data-to="mantle">&larr; Back to the wall</button></div>
  <svg class="ph" viewBox="0 0 2576 1932" style="max-width:min(100%,1000px)"><image id="candLImg" href="candL.jpg" width="2576" height="1932"/>
   <polygon class="hot" id="h_ctL" tabindex="0" role="button" aria-label="Scrabble tile" points="1110,1496 1244,1491 1246,1580 1108,1582"/></svg></div>
@@ -143,8 +142,9 @@ function setLv(i){curLv=i;var L=LV[i],P=SEX[i+1],k=Math.max(.7,Math.min(1.6,Math
  LINES.forEach(function(l){var a=P[l[0]],b=P[l[1]];[[18*k,.22],[7*k,.5],[3*k,1]].forEach(function(w,j){sexG.appendChild(el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:j==2?"#f4eaff":"#b98cff","stroke-opacity":w[1],"stroke-width":w[0],"stroke-linecap":"round"}))})});
  for(var n in P){var p=P[n];sexG.appendChild(el("circle",{cx:p[0],cy:p[1],r:26*k,fill:"#b98cff","fill-opacity":.2}));sexG.appendChild(el("circle",{cx:p[0],cy:p[1],r:13*k,fill:"#d9c2ff","fill-opacity":.55}));sexG.appendChild(el("circle",{cx:p[0],cy:p[1],r:6.5*k,fill:"#fff"}))}
  var xs=[],ys=[];for(var q in P){xs.push(P[q][0]);ys.push(P[q][1])}
- var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys),cx=(x0+x1)/2,ty=y0-34*k,fs=34*k,tw=UVN.length*(UVN.length>8?19:30)*k;
- var t=el("text",{x:cx,y:ty,"text-anchor":"middle",textLength:tw,lengthAdjust:"spacingAndGlyphs","font-family":"Georgia,serif","font-weight":700,"font-size":fs,fill:"#d9c2ff",stroke:"#b98cff","stroke-width":8*k,"stroke-opacity":.35,"stroke-linejoin":"round","paint-order":"stroke"});t.textContent=UVN.toUpperCase();sexG.appendChild(t);
+ var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys),cx=(x0+x1)/2,fs=34*k,tw=UVN.length*(UVN.length>8?19:30)*k,ty=y0-34*k;
+ if(UVL.length>1){fs=42*k;tw=UVL[0].length*fs*.66;ty=y0-34*k-fs*1.3;UVL.forEach(function(ln,j){var f=j?fs*.8:fs,w=ln.length*f*(j?.5:.66);var t2=el("text",{x:cx,y:ty+j*fs*1.2,"text-anchor":"middle",textLength:w,lengthAdjust:"spacingAndGlyphs","font-family":"Georgia,serif","font-weight":700,"font-size":f,"font-style":j?"italic":"normal",fill:"#d9c2ff",stroke:"#b98cff","stroke-width":8*k,"stroke-opacity":.35,"stroke-linejoin":"round","paint-order":"stroke"});t2.textContent=ln;sexG.appendChild(t2)})}
+ else{var t=el("text",{x:cx,y:ty,"text-anchor":"middle",textLength:tw,lengthAdjust:"spacingAndGlyphs","font-family":"Georgia,serif","font-weight":700,"font-size":fs,fill:"#d9c2ff",stroke:"#b98cff","stroke-width":8*k,"stroke-opacity":.35,"stroke-linejoin":"round","paint-order":"stroke"});t.textContent=UVN.toUpperCase();sexG.appendChild(t)}
  var m=26*k,L=Math.min(x0-m,cx-tw/2-m*.4),R=Math.max(x1+m,cx+tw/2+m*.4),T=ty-fs-m*.3,B=y1+m;
  var uhp=document.getElementById("uvHot");if(uhp){uhp.setAttribute("points",[L,T,R,T,R,B,L,B].join(","));uhp.setAttribute("aria-label","Look closer at "+UVN)}
  [].forEach.call(document.querySelectorAll(".lv button"),function(b){b.classList.toggle("on",+b.getAttribute("data-lv")==i)})}
@@ -152,7 +152,8 @@ function drawSex(g,P,k){g.textContent="";LINES.forEach(function(l){var a=P[l[0]]
  for(var n in P){var p=P[n];g.appendChild(el("circle",{cx:p[0],cy:p[1],r:26*k,fill:"#b98cff","fill-opacity":.2}));g.appendChild(el("circle",{cx:p[0],cy:p[1],r:13*k,fill:"#d9c2ff","fill-opacity":.55}));g.appendChild(el("circle",{cx:p[0],cy:p[1],r:6.5*k,fill:"#fff"}))}}
 /* the one constellation that glows under the UV torch this game (Sextans, or one of four others); positions below are in the full chart photo's coordinates */
 var UVN="Sextans";try{UVN=TileBank.uvConst()||"Sextans"}catch(e){}
-var CC={"Lacerta":{"p":{"a":[459,449],"b":[445,465],"c":[453,484],"d":[505,471]},"l":[["a","b"],["b","c"],["b","d"]]},"Leo Minor":{"p":{"a":[1335,510],"b":[1403,520],"c":[1394,530],"d":[1392,561],"e":[1414,569]},"l":[["a","b"],["b","c"],["c","d"],["d","e"],["e","b"]]},"Corona Borealis":{"p":{"a":[956,610],"b":[960,622],"c":[971,630],"d":[978,628],"e":[986,625],"f":[994,612],"g":[988,595]},"l":[["a","b"],["b","c"],["c","d"],["d","e"],["e","f"],["f","g"]]},"Corona Australis":{"p":{"a":[711,979],"b":[707,984],"c":[706,995],"d":[708,1000],"e":[717,1005],"f":[723,1009],"g":[730,1012],"h":[742,1014],"i":[753,1010]},"l":[["a","b"],["b","c"],["c","d"],["d","e"],["e","f"],["f","g"],["g","h"],["h","i"]]}},HM=[0.7021611691202623,-0.06316108963246805,411.772381082254,-0.005277011272089987,0.6384586463717753,96.10974994404297,4.233741401240163e-06,-5.269420342258758e-05,1],HB=[0.4957155452990046,0.05065374206929764,118.78010934965344,-0.015790531246264644,0.5329349303298151,-74.78715371943088,6.586229640174044e-06,4.53575489325019e-05,1];
+var UVL=UVN=="Orion"?["WALTER'S CONSTELLATION","(aka 'The great poodle')"]:[UVN.toUpperCase()];
+var CC={"Lacerta":{"p":{"a":[459,449],"b":[445,465],"c":[453,484],"d":[505,471]},"l":[["a","b"],["b","c"],["b","d"]]},"Leo Minor":{"p":{"a":[1335,510],"b":[1403,520],"c":[1394,530],"d":[1392,561],"e":[1414,569]},"l":[["a","b"],["b","c"],["c","d"],["d","e"],["e","b"]]},"Corona Borealis":{"p":{"a":[956,610],"b":[960,622],"c":[971,630],"d":[978,628],"e":[986,625],"f":[994,612],"g":[988,595]},"l":[["a","b"],["b","c"],["c","d"],["d","e"],["e","f"],["f","g"]]},"Orion":{"p":{"m":[1777,719],"bt":[1749,734],"bl":[1785,741],"mn":[1779,772],"al":[1772,778],"an":[1765,783],"sa":[1754,824],"ri":[1802,816],"s1":[1771,787],"s2":[1774,802],"h1":[1835,722],"h2":[1839,736],"h3":[1835,743],"h4":[1831,757]},"l":[["m","bt"],["m","bl"],["bt","bl"],["bt","an"],["bl","mn"],["mn","al"],["al","an"],["an","sa"],["mn","ri"],["al","s1"],["s1","s2"],["h1","h2"],["h2","h3"],["h3","h4"],["bl","h1"]]},"Corona Australis":{"p":{"a":[711,979],"b":[707,984],"c":[706,995],"d":[708,1000],"e":[717,1005],"f":[723,1009],"g":[730,1012],"h":[742,1014],"i":[753,1010]},"l":[["a","b"],["b","c"],["c","d"],["d","e"],["e","f"],["f","g"],["g","h"],["h","i"]]}},HM=[0.7021611691202623,-0.06316108963246805,411.772381082254,-0.005277011272089987,0.6384586463717753,96.10974994404297,4.233741401240163e-06,-5.269420342258758e-05,1],HB=[0.4957155452990046,0.05065374206929764,118.78010934965344,-0.015790531246264644,0.5329349303298151,-74.78715371943088,6.586229640174044e-06,4.53575489325019e-05,1];
 function warp(H,p){var w=H[6]*p[0]+H[7]*p[1]+1;return[Math.round((H[0]*p[0]+H[1]*p[1]+H[2])/w*10)/10,Math.round((H[3]*p[0]+H[4]*p[1]+H[5])/w*10)/10]}
 if(UVN!="Sextans"&&CC[UVN]){var C=CC[UVN],xs0=[],ys0=[],q0;for(q0 in C.p){xs0.push(C.p[q0][0]);ys0.push(C.p[q0][1])}
  var ccx=(Math.min.apply(null,xs0)+Math.max.apply(null,xs0))/2,ccy=(Math.min.apply(null,ys0)+Math.max.apply(null,ys0))/2,MS=[1.3,2.2,3.6],KK=[.6,1,2.4];
@@ -164,7 +165,8 @@ if(UVN!="Sextans"&&CC[UVN]){var C=CC[UVN],xs0=[],ys0=[],q0;for(q0 in C.p){xs0.pu
  var vi=document.getElementById("sexImg");if(vi){vi.setAttribute("href","chartfull.jpg");vi.setAttribute("width",2576);vi.setAttribute("height",1932);vi.setAttribute("transform",LV[1].tf)}
  var P2=SEX[2],px=[],py=[];for(var q2 in P2){px.push(P2[q2][0]);py.push(P2[q2][1])}
  var nx=(Math.min.apply(null,px)+Math.max.apply(null,px))/2,ny=Math.min.apply(null,py)-50,nw=UVN.length>8?UVN.length*20:Math.round(300*UVN.length/7);
- [].forEach.call(document.querySelectorAll("#sexName text"),function(t){t.setAttribute("x",nx);t.setAttribute("y",ny);t.setAttribute("textLength",nw);t.textContent=UVN.toUpperCase()})}
+ [].forEach.call(document.querySelectorAll("#sexName text"),function(t){t.setAttribute("x",nx);t.setAttribute("y",ny);t.setAttribute("textLength",nw);t.textContent=UVN.toUpperCase()});
+ if(UVL.length>1){var sn=document.getElementById("sexName");[].slice.call(sn.querySelectorAll("text")).forEach(function(t){var t2=t.cloneNode(true);t.setAttribute("y",ny-52);t.setAttribute("font-size",50);t.setAttribute("textLength",690);t.textContent=UVL[0];t2.setAttribute("y",ny-4);t2.setAttribute("font-size",40);t2.setAttribute("font-style","italic");t2.setAttribute("textLength",500);t2.textContent=UVL[1];sn.appendChild(t2)})}}
 drawSex(document.getElementById("sexBig"),SEX[2],1.5);
 var uh=document.getElementById("uvHot");uh.addEventListener("click",function(){if(uvOn){foundStars();show("sextans")}});
 function foundStars(){try{if(TileBank.hasItem("uv-light")&&!TileBank.flag("uvStars"))TileBank.setFlag("uvStars",true)}catch(e){}}
@@ -185,7 +187,7 @@ function applyHash(){var hv=location.hash.slice(1);
 if(hv=="who-solved"||hv=="who-reset"){TileBank.setFlag("whoAreYou",hv=="who-solved");try{history.replaceState(null,"",location.pathname+location.search)}catch(e){}show("base")}}
 applyHash();window.addEventListener("hashchange",applyHash);
 var tip=document.getElementById("tip");
-function name(){return TileBank.flag("whoAreYou")?"Anna Cabot Lowell Quincy":"unknown woman"}
+function name(){return TileBank.flag("whoAreYou")?"Portrait of Anna Cabot Lowell Quincy":"unknown woman"}
 function tipOn(id,text){var e=document.getElementById(id);
  e.addEventListener("mousemove",function(ev){tip.textContent=typeof text=="function"?text():text;tip.style.left=(ev.clientX+12)+"px";tip.style.top=(ev.clientY+14)+"px";tip.style.opacity=1});
  e.addEventListener("mouseleave",function(){tip.style.opacity=0});
@@ -197,9 +199,9 @@ act("h_frame",function(){show("portrait")});
 act("h_pside",function(){TileBank.ask({title:"The portrait",text:"Inspect portrait?",yes:"Inspect",no:"Not now"},function(){show("portraitside")})});
 act("h_cportrait",function(){show("portrait")});act("h_candL",function(){show("candL")});act("h_candR",function(){show("candR")});
 function refreshCand(){var got=false;try{got=TileBank.has("note-tile")}catch(e){}var i=document.getElementById("candImg");if(i)i.setAttribute("href",got?"cand_note2.jpg":"cand_note.jpg");var t=document.getElementById("h_ntile");if(t)t.style.display=got?"none":"";var n=document.getElementById("h_noteC");if(n)n.setAttribute("points",got?"840,228 2140,180 2068,760 880,760":"772,220 2100,180 2048,768 812,780")}
-function refreshCT(){var tb=window.TileBank;[["L","candle-tile-l","candL"],["R","candle-tile-r","candR"]].forEach(function(c){var got=false;try{got=tb.has(c[1])}catch(e){}var im=document.getElementById(c[2]+"Img"),h=document.getElementById("h_ct"+c[0]);if(im)im.setAttribute("href",got?c[2]+"_e.jpg":c[2]+".jpg");if(c[0]=="L"){var mi=document.getElementById("mantleImg");if(mi)mi.setAttribute("href",got?"mantle_e.jpg":"mantle.jpg");var bi=document.getElementById("baseImg");if(bi)bi.setAttribute("href",got?"base_e.jpg":"base.jpg")}if(h)h.style.display=got?"none":""})}
+function refreshCT(){var tb=window.TileBank;[["L","candle-tile-l","candL"]].forEach(function(c){var got=false;try{got=tb.has(c[1])}catch(e){}var im=document.getElementById(c[2]+"Img"),h=document.getElementById("h_ct"+c[0]);if(im)im.setAttribute("href",got?c[2]+"_e.jpg":c[2]+".jpg");if(c[0]=="L"){var mi=document.getElementById("mantleImg");if(mi)mi.setAttribute("href",got?"mantle_e.jpg":"mantle.jpg");var bi=document.getElementById("baseImg");if(bi)bi.setAttribute("href",got?"base_e.jpg":"base.jpg")}if(h)h.style.display=got?"none":""})}
 refreshCand();refreshCT();try{TileBank.onChange(function(){refreshCand();refreshCT()})}catch(e){}setInterval(function(){refreshCand();refreshCT()},500);
-act("h_noteC",function(){show("note")});act("h_ntile",function(){var id="note-tile";TileBank.offer(id,TileBank.randLetter(id))});act("h_ctR",function(){var id="candle-tile-r";TileBank.offer(id,TileBank.randLetter(id))});act("h_ctL",function(){var id="candle-tile-l";TileBank.offer(id,TileBank.randLetter(id))});
+act("h_noteC",function(){show("note")});act("h_ntile",function(){var id="note-tile";TileBank.offer(id,TileBank.randLetter(id))});act("h_ctL",function(){var id="candle-tile-l";TileBank.offer(id,TileBank.randLetter(id))});
 act("h_ptile",function(){var id="portrait-tile";TileBank.offer(id,TileBank.randLetter(id))});
 tipOn("h_fireE","You found letter to daughter here");
 })();
@@ -231,4 +233,8 @@ function vis(){var has=false;try{has=!!(window.TileBank&&TileBank.hasItem("uv-li
 vis();setInterval(vis,800);window.addEventListener("pageshow",vis);
 })();try{TileBank.zhl(document.querySelector("#vLetter svg"),["1184,266 1252,266 1252,322 1184,322"],null,"rat")}catch(e){}
 </script>
+<script>/* Quistory fact about Anna: earned (once) when the player, having named her on the seals page, steps up to the right-hand candles and the portrait */
+(function(){var _s=window.show;function earnAnna(){try{if(TileBank.flag("whoAreYou")&&window.Quistory&&Quistory.earn)Quistory.earn(5)}catch(e){}}
+window.show=function(v){_s.apply(this,arguments);if(v==="candR")setTimeout(earnAnna,350)};
+try{if(location.hash=="#candR")setTimeout(earnAnna,900)}catch(e){}})();</script>
 </body></html>

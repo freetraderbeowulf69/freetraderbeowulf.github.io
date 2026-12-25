@@ -11,6 +11,7 @@ button{background:none;border:1px solid var(--gold);color:var(--gold);padding:5p
 #jsvg{display:block;width:100%;min-width:1000px;height:auto;touch-action:none;max-width:max(1000px,calc((100vh - 110px)*1.6));margin:0 auto}
 .pz{cursor:grab}
 .pz:hover{filter:drop-shadow(0 0 5px #ffd76a)}
+.pz.kglow{filter:drop-shadow(0 0 7px #ffe27a) drop-shadow(0 0 14px #f6c84a)}
 .pz.drag{cursor:grabbing;filter:drop-shadow(0 6px 8px #0008)}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:14px}
 svg.ph{width:100%;height:auto;display:block;margin:0 auto}
@@ -82,17 +83,21 @@ function bkMark(){try{localStorage.setItem("pzBackHint1","1")}catch(e){}hintNow=
 act("hBowl2",function(){if(bkSeen()&&!hintNow){pzToast("You won\u2019t need these pieces but have you puzzled out the rest?")}else{bkMark();pzToast(BKH)}});
 act("hTurtle",function(){location.href="../left/turtle.html?from=puz"});
 function openPieces(){show(TileBank.flag("puzzleSolved")?"up":"pieces")}
-act0("hPieces",openPieces);wire("hJig","jig");wire("hUp","flip");wire("hFlip","up");
+act0("hPieces",openPieces);wire("hJig","jig");var jigFrom="";(function(){var e=document.getElementById("hUp");function go(){var c="";try{c=TileBank.lbSetup().code}catch(x){}
+ if(c==="YARHR"){show("flip");return}                       /* only the original physical code is shown by the photo of the pieces turned over; any other code is read on the virtual board */
+ jigFrom="up";show("jig");if(window.__pzBack)window.__pzBack()}
+ e.addEventListener("click",go);e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();go()}})})();
+document.getElementById("hJig").addEventListener("click",function(){jigFrom=""});wire("hFlip","up");
 function act0(id,fn){var e=document.getElementById(id);e.addEventListener("click",fn);e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();fn()}})}
 function bankTile(){TileBank.offer("bowl-E","E")}
 if(TileBank.onChange)TileBank.onChange(function(){if(!document.getElementById("vBowl").classList.contains("hidden")&&tileTaken())show("bowl2")});
 var ht=document.getElementById("hTile");ht.addEventListener("click",bankTile);ht.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();bankTile()}});
-[].forEach.call(document.querySelectorAll(".back"),function(b){b.onclick=function(){show(b.closest("#vJig")?"pieces":b.closest("#vFlip")?"up":"wide")}});
+[].forEach.call(document.querySelectorAll(".back"),function(b){b.onclick=function(){show(b.closest("#vJig")?(jigFrom=="up"?"up":"pieces"):b.closest("#vFlip")?"up":"wide")}});
 
 // ===== jigsaw =====
 (function(){
 var NS="http://www.w3.org/2000/svg",KEY="puz-v3",S=0.9,B=100*S,svg=document.getElementById("jsvg");
-var ROWS=TileBank.lbSetup().rows,EXTRA="";
+var SU=TileBank.lbSetup(),ROWS=SU.rows,KASP=SU.kasp||null,KV=!!(KASP&&location.hash=="#jigkasp"),EXTRA="";
 var TYPES=["bulb","star","triangle","square","diamond","hex","cross","dovetail","tee","dome"],combos=[];TYPES.forEach(function(t){[.3,.5,.7].forEach(function(o){[1.15,1.5].forEach(function(k){combos.push({type:t,off:o,k:k})})})});
 // deterministic shuffle
 var seed=7;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646}
@@ -103,11 +108,15 @@ ROWS.forEach(function(row,ri){var prev=null;
   if(prev){var sh=combos[ci++],sg=rnd()<.5?1:-1;prev.right={type:sh.type,off:sh.off,k:sh.k,s:sg};p.left={type:sh.type,off:sh.off,k:sh.k,s:-sg};prev.next=p}
   pcs.push(p);prev=p}});
 EXTRA.split("").forEach(function(c,i){var sh=combos[ci++];pcs.push({ri:20+i,idx:0,n:1,id:"x"+i,L:c,prev:null,next:null,jn:false,flip:false,left:null,right:{type:sh.type,off:sh.off,k:sh.k,s:rnd()<.5?1:-1}})});
+var KL=[];if(KASP){var sg3=KASP.map(function(ri){return pcs.filter(function(p){return p.ri==ri})});
+ for(var kq=0;kq<2;kq++){var ka=sg3[kq][sg3[kq].length-1],kb=sg3[kq+1][0],ksh=combos[ci++],ksg=rnd()<.5?1:-1;ka.right={type:ksh.type,off:ksh.off,k:ksh.k,s:ksg};kb.left={type:ksh.type,off:ksh.off,k:ksh.k,s:-ksg};ka.next=kb;kb.prev=ka;ka.lk=true;KL.push(ka)}}
 // initial positions: scattered loosely, like pieces tossed on a table
 var placed=[],CL=[[430,300,210],[880,430,250],[560,690,200],[1180,260,190],[1250,640,170]];
 pcs.forEach(function(p){var x,y,tries=0,c;do{c=CL[Math.floor(rnd()*CL.length)];var t=rnd()*6.283,q=Math.sqrt(rnd());x=c[0]+Math.cos(t)*q*c[2]-45;y=c[1]+Math.sin(t)*q*c[2]*.8-45;tries++}while(tries<4000&&placed.some(function(o){return Math.hypot(o[0]-x,o[1]-y)<105}));
  placed.push([x,y]);p.x=Math.max(30,Math.min(1480,x));p.y=Math.max(30,Math.min(880,y));p.rot=(rnd()-.5)*110});
 var st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+if(SU.code=="FRANK"?st.__c!=="FRANK":(st.__c&&st.__c!==SU.code))st={};
+if(KV)st={};
 function m(sh,side,u,v){return side=="r"?(100+v*sh.s)+","+u:(-v*sh.s)+","+(100-u)}
 var SH={triangle:[[-6,0],[-6,8],[-17,8],[0,28],[17,8],[6,8],[6,0]],square:[[-6,0],[-6,8],[-15,8],[-15,28],[15,28],[15,8],[6,8],[6,0]],diamond:[[-6,0],[-6,8],[-16,20],[0,34],[16,20],[6,8],[6,0]],hex:[[-6,0],[-6,9],[-14,13],[-14,25],[0,32],[14,25],[14,13],[6,9],[6,0]],cross:[[-6,0],[-6,9],[-15,9],[-15,19],[-6,19],[-6,29],[6,29],[6,19],[15,19],[15,9],[6,9],[6,0]],dovetail:[[-6,0],[-6,4],[-18,26],[18,26],[6,4],[6,0]],tee:[[-6,0],[-6,16],[-16,16],[-16,26],[16,26],[16,16],[6,16],[6,0]]};
 (function(){var st=[[-6,0],[-6,9]];var cy=24,R=15,r=7;function P(a,rad){a=a*Math.PI/180;return [rad*Math.sin(a),cy+rad*Math.cos(a)]}
@@ -159,9 +168,12 @@ pcs.forEach(function(p,i){
  var sv=st[p.id];if(sv){p.x=sv[0];p.y=sv[1];p.flip=!!sv[2];p.jn=!!sv[3];p.rot=sv[4]||0}
  if(p.flip){front.parentNode.querySelector("g[clip-path]").style.display="none";back.style.display=""}
  pos(p)});
+function kUnlock(){KL.forEach(function(a){a.lk=false})}
+var kBoard=false;try{kBoard=!!TileBank.flag("kaspBoard")}catch(e){}if(kBoard)kUnlock();
 function pos(p){p.g.setAttribute("transform","translate("+p.x+" "+p.y+") scale("+S+")"+(p.rot?" rotate("+p.rot+" 50 50)":""))}
-function save(){var o={};pcs.forEach(function(p){o[p.id]=[Math.round(p.x),Math.round(p.y),p.flip?1:0,p.jn?1:0,Math.round(p.rot||0)]});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
-function checkSolved(){if(pcs.every(function(p){return !p.next||p.jn}))TileBank.setFlag("puzzleSolved",true)}
+var noSave=KV;function save(){if(noSave)return;var o={__c:SU.code};pcs.forEach(function(p){o[p.id]=[Math.round(p.x),Math.round(p.y),p.flip?1:0,p.jn?1:0,Math.round(p.rot||0)]});try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+window.__pzBack=function(){pcs.forEach(function(p){if(!p.flip){p.flip=true;setFace(p)}});save();if(KASP&&!kBoard)setTimeout(linkKasp,1100)};
+function checkSolved(){if(KV)return;if(pcs.every(function(p){return !p.next||p.jn||KL.indexOf(p)>=0}))TileBank.setFlag("puzzleSolved",true)}
 function group(p){var h=p;while(h.prev&&h.prev.jn)h=h.prev;var a=[h];while(a[a.length-1].jn&&a[a.length-1].next)a.push(a[a.length-1].next);return a}
 function frontOf(p){return p.fl.querySelector("g[clip-path]")}
 function setFace(p){frontOf(p).style.display=p.flip?"none":"";p.bk.style.display=p.flip?"":"none"}
@@ -182,8 +194,8 @@ svg.addEventListener("pointermove",function(e){if(!drag)return;var q=pt(e),dx=q.
  if(!drag.moved&&Math.hypot(dx,dy)<6)return;if(!drag.moved){drag.G.forEach(function(z){z.rot=0})}drag.moved=true;
  drag.G.forEach(function(z,i){z.x=drag.o[i][0]+dx;z.y=drag.o[i][1]+dy;pos(z)})});
 function snap(G){var h=G[0],t=G[G.length-1],N=44;
- if(h.prev&&!h.prev.jn){var q=h.prev,dx=q.x+B-h.x,dy=q.y-h.y;if(Math.hypot(dx,dy)<N){G.forEach(function(z){z.x+=dx;z.y+=dy;pos(z)});q.jn=true;return true}}
- if(t.next&&!t.jn){var q2=t.next,dx2=t.x+B-q2.x,dy2=t.y-q2.y;if(Math.hypot(dx2,dy2)<N){group(q2).forEach(function(z){z.x+=dx2;z.y+=dy2;pos(z)});t.jn=true;return true}}
+ if(h.prev&&!h.prev.jn&&!h.prev.lk){var q=h.prev,dx=q.x+B-h.x,dy=q.y-h.y;if(Math.hypot(dx,dy)<N){G.forEach(function(z){z.x+=dx;z.y+=dy;pos(z)});q.jn=true;return true}}
+ if(t.next&&!t.jn&&!t.lk){var q2=t.next,dx2=t.x+B-q2.x,dy2=t.y-q2.y;if(Math.hypot(dx2,dy2)<N){group(q2).forEach(function(z){z.x+=dx2;z.y+=dy2;pos(z)});t.jn=true;return true}}
  return false}
 function end(e){if(!drag)return;var d=drag;drag=null;d.G.forEach(function(z){z.g.classList.remove("drag")});
  if(!d.moved){var tgt=!d.p.flip;d.G.forEach(function(z){if(z.flip!==tgt)flip(z)});return}
@@ -194,7 +206,7 @@ svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);
 checkSolved();
 // the Clue Tree's jigsaw help: make five of the connections that are still open, at random (all of them if five or fewer remain)
 function assist(n){
- var open=pcs.filter(function(p){return p.next&&!p.jn});
+ var open=pcs.filter(function(p){return p.next&&!p.jn&&!p.lk});
  for(var i=open.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=open[i];open[i]=open[j];open[j]=t}
  open.slice(0,n).forEach(function(p){
   var q=p.next,Gp=group(p),Gq=group(q),face=p.flip;
@@ -208,6 +220,25 @@ function assist(n){
   all.forEach(function(z){z.x+=sx;z.y+=sy;pos(z)})});
  pcs.forEach(pos);save();checkSolved()}
 if(location.hash=="#jigassist"){assist(5);try{history.replaceState(null,"","#jig")}catch(e){}}
+function linkKasp(){
+ if(!KASP||(kBoard&&!KV))return;var segs=KASP.map(function(ri){return pcs.filter(function(p){return p.ri==ri})});
+ var all=[].concat(segs[0],segs[1],segs[2]);all.forEach(function(z){z.rot=0;if(!z.flip){z.flip=true;setFace(z)};layer.appendChild(z.g);z.g.classList.add("kglow")});
+ var a0=segs[0][0],len=all.length,tx=Math.max(20,Math.min(1600-B*len-30,a0.x)),ty=Math.max(20,Math.min(880,a0.y));
+ var tg=all.map(function(z,i){return[tx+i*B,ty]}),from=all.map(function(z){return[z.x,z.y]}),t0=null;
+ function fin(){KL.forEach(function(a){a.jn=true;a.lk=false});if(!KV){kBoard=true;try{TileBank.setFlag("kaspBoard",true)}catch(e){}}
+  save();checkSolved();
+  setTimeout(function(){all.forEach(function(z){z.g.classList.remove("kglow")});try{TileBank.setFlag("kaspBonus",true)}catch(e){}try{Quistory.bonus("kasp")}catch(e){}},1400)}
+ function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1400),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+  all.forEach(function(z,i){z.x=from[i][0]+(tg[i][0]-from[i][0])*e;z.y=from[i][1]+(tg[i][1]-from[i][1])*e;pos(z)});
+  if(k<1)requestAnimationFrame(step);else fin()}
+ requestAnimationFrame(step)}
+if(KV){
+ var Y0=70,cols=[[60,[0,1,2,3,4]],[780,[5,6,7,8]]],others=[];pcs.forEach(function(p){if(p.next===null||p.prev===null)p.flip=true});
+ var rowsIdx=ROWS.map(function(r,i){return i}),big=rowsIdx.filter(function(i){return KASP.indexOf(i)<0}),seg=KASP.slice();
+ var yy=60;big.forEach(function(ri,n){var col=n<5?0:1,yi=n<5?n:n-5,x0=col?820:60,y0=60+yi*110;pcs.filter(function(p){return p.ri==ri}).forEach(function(p,i){p.x=x0+i*B;p.y=y0;p.rot=0;p.flip=true;p.jn=!!p.next&&!p.lk;setFace(p);pos(p)})});
+ var kx=60,ky=60+5*110;seg.forEach(function(ri,n){var xs=[];var xa=60;KASP.forEach(function(r){xs.push(xa);xa+=pcs.filter(function(p){return p.ri==r}).length*B+30});pcs.filter(function(p){return p.ri==ri}).forEach(function(p,i){p.x=xs[n]+i*B;p.y=ky;p.rot=0;p.flip=true;p.jn=!!p.next&&!p.lk;setFace(p);pos(p)})});
+ var vb=document.querySelector("#vJig .back");vb.textContent="\u2190 Back to chest";vb.onclick=function(){location.href="../lb/index.html"};document.getElementById("jreset").style.display="none";
+ jigFrom="";show("jig");setTimeout(linkKasp,1500)}
 document.getElementById("jreset").onclick=function(){try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
 })();
 var h=location.hash.slice(1);if(V[h])show(h=="bowl"?(tileTaken()?"bowl2":"bowl"):h);

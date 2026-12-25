@@ -12,21 +12,21 @@ a.roomlink,button.btn{display:inline-block;background:none;border:1px solid var(
 a.roomlink:hover,button.btn:hover{background:#c9a45c22}
 button.btn[disabled]{opacity:.4;cursor:default}
 h1{font:700 13px Cinzel,Georgia,serif;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);text-align:center;margin:22px 0 4px}
-.sub{text-align:center;font-style:italic;opacity:.8;margin:0 0 18px;font-size:15px}
+.sub{text-align:center;font:italic 15px Georgia,serif;opacity:.85;margin:0 0 18px}
 .rackbox{margin:18px 0}
 .rack{display:flex;gap:6px;justify-content:center;padding:16px 12px 20px;background:linear-gradient(#7a4a22,#5d3718);border-radius:4px;border-bottom:10px solid #3c2210;box-shadow:inset 0 4px 8px #0008,0 8px 18px #000a}
 .slot{width:min(14vw,66px);aspect-ratio:1;border-radius:5px;background:#0004;box-shadow:inset 0 3px 5px #000a;display:flex;align-items:center;justify-content:center;flex:none}
 .slot.over,.pool.over{outline:2px solid #ffd76a;outline-offset:1px}
 .word{text-align:center;font:700 22px Cinzel,Georgia,serif;letter-spacing:.3em;min-height:30px;margin-top:10px;color:#f1d98c}
 .tile{position:relative;width:100%;height:100%;background:linear-gradient(#f6e6bd,#e3c88f);border-radius:5px;box-shadow:0 2px 0 #9a7438,0 3px 6px #0007;color:#2a1a0d;font:700 clamp(20px,6vw,32px) Georgia,serif;display:flex;align-items:center;justify-content:center;cursor:grab;user-select:none;touch-action:none}
-.tile i{position:absolute;right:4px;bottom:2px;font:normal 10px Georgia,serif}
+.tile i{position:absolute;right:4px;bottom:2px;font:normal 10px Georgia,serif}.tile.blk{background:linear-gradient(#fffaf0,#f1e4c4);box-shadow:inset 0 0 0 3px #b9893a,0 2px 0 #9a7438,0 3px 6px #0007;color:#8a5a14}.tile.blk i{font:700 8px Cinzel,Georgia,serif;letter-spacing:.08em;right:50%;transform:translateX(50%);bottom:3px;color:#8a5a14}
 .tile.sel{outline:3px solid #ffd76a;transform:translateY(-4px)}
 .tile.ghost{position:fixed;z-index:9999;pointer-events:none;box-shadow:0 12px 24px #000b;transform:scale(1.08) rotate(-3deg);cursor:grabbing}
 .tile.drag{opacity:.25}
 .pool{display:flex;flex-wrap:wrap;gap:8px;padding:14px;min-height:84px;justify-content:center;background:linear-gradient(#d9b57a,#c79f63);border-radius:4px;box-shadow:inset 0 3px 6px #0006;margin-top:8px}
 .pool .cell{width:min(14vw,58px);aspect-ratio:1;flex:none}
-.hint{text-align:center;font-style:italic;font-size:14px;opacity:.75;margin:8px 0 0}
-.lab{font:700 11px Cinzel,Georgia,serif;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);text-align:center;margin-top:26px}
+.hint{text-align:center;font:italic 14px/1.5 Georgia,serif;opacity:.85;margin:8px 0 0}
+.lab{font:700 12px Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);text-align:center;margin-top:26px}
 .ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:18px}
 .blankrow{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.blankrow .btn{min-width:36px;padding:6px 0}.blankrow .btn.on{background:#c9a45c;color:#1b1410}
 </style></head><body>
@@ -42,7 +42,7 @@ h1{font:700 13px Cinzel,Georgia,serif;letter-spacing:.34em;text-transform:upperc
  <div class="pool" id="pool"></div>
  <p class="hint" id="hint"></p>
 </div>
-<script src="../tilebank.js"></script>
+<script src="../tilebank.js"></script><script>(function(){try{var f=sessionStorage.getItem("escapeRackFrom1"),b=document.getElementById("toRoom");if(f&&b&&f.indexOf(location.origin)===0&&!/\/rack\//.test(f)){b.href=f;b.textContent="\u2190 Back"}}catch(e){}})()</script>
 <script src="../clues/clues.js"></script>
 <script>
 var KEY="scrabbleRacks1",NR=3,racks=[];
@@ -53,9 +53,9 @@ loadR();
 var VAL={A:1,B:3,C:3,D:2,E:1,F:4,G:2,H:4,I:1,J:8,K:5,L:1,M:3,N:1,O:1,P:3,Q:10,R:1,S:1,T:1,U:1,V:4,W:4,X:8,Y:4,Z:10,"?":0};
 function tileById(id){var a=TileBank.all();for(var i=0;i<a.length;i++)if(a[i].id==id)return a[i];return null}
 function clean(){var used={};racks.forEach(function(r){for(var i=0;i<7;i++){var id=r[i];if(id!=null&&(!tileById(id)||used[id]))r[i]=null;else if(id!=null)used[id]=1}});return used}
-function mk(t){var d=document.createElement("div");d.className="tile";d.setAttribute("data-id",t.id);var bl=t.l=="?";d.appendChild(document.createTextNode(bl?(t.as||""):t.l));var i=document.createElement("i");i.textContent=bl?"":(VAL[t.l]!=null?VAL[t.l]:"");d.appendChild(i);return d}
+function mk(t){var d=document.createElement("div");d.className="tile";d.setAttribute("data-id",t.id);var bl=t.l=="?";if(bl)d.className+=" blk";d.appendChild(document.createTextNode(bl?(t.as||"\u2605"):t.l));var i=document.createElement("i");i.textContent=bl?"BLANK":(VAL[t.l]!=null?VAL[t.l]:"");d.appendChild(i);return d}
 var sel=null,drag=null;
-function draw(){var used=clean();var box=document.getElementById("racks");box.innerHTML="";
+function draw(){var used=clean();/* a wild card that is back in the pool returns to the star */var rs=TileBank.all().filter(function(t){return t.l=="?"&&t.as&&!used[t.id]&&window.__pu&&window.__pu[t.id]});window.__pu=used;if(rs.length){rs.forEach(function(t){TileBank.setAs(t.id,"")});return}var box=document.getElementById("racks");box.innerHTML="";
  racks.forEach(function(r,ri){var wb=document.createElement("div");wb.className="rackbox";var rk=document.createElement("div");rk.className="rack";
   for(var i=0;i<7;i++){var s=document.createElement("div");s.className="slot";s.setAttribute("data-r",ri);s.setAttribute("data-s",i);if(r[i]!=null){var t=tileById(r[i]);if(t){var te=mk(t);if(sel==t.id)te.classList.add("sel");s.appendChild(te)}}rk.appendChild(s)}
   wb.appendChild(rk);var w=document.createElement("div");w.className="word";w.textContent=r.map(function(id){var t=id!=null?tileById(id):null;return t?(t.l=="?"?(t.as||"?"):t.l):""}).join("");wb.appendChild(w);

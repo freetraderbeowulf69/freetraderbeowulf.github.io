@@ -1,7 +1,7 @@
 /* The cipher, shared by every page. One random cipher key per game decides which symbol sits under which letter.
    - K()            how far the symbols are shifted against the letters in this game (0 = the original key, Q = #)
    - keyIndex()     the position on the wheel of the symbol that belongs under Q (the key card shows Q and that symbol)
-   - word()         this game's passcode word (JUNEBUGG for the special player names)
+   - word()         this game's passcode word (JUNEBUGGY / SANDCASTLES for the special player names)
    - noteURL(w,cb)  image of the encrypted passcode: each letter of the word drawn as its symbol under THIS game's key
    - linesURL(cb)   image of the locked-in cipher: every letter with its symbol beneath it under THIS game's key
    - keyCardURL(cb) image of the key card: the original Q with this game's symbol under it
@@ -12,16 +12,16 @@ var CG={"B":["M 8.28 0.00 L 6.39 0.00 L 5.85 0.29 L 5.10 0.29 L 4.46 0.61 L 4.21
 var L="ABCDEFGHIKLMNOPQRSTUWXYZ",N=24,Q=15; /* the paper cipher has 24 boxes: I and J share one, U and V share one */
 /* shifts that give a key symbol that is allowed: 0 = # (the original), 18 = lightning bolt, 23 = circle with a dot, 5 = asterisk, 7 = not-equal */
 var KEYS=[0,18,23,5,7];
-var PWORDS=["Plympton","Beerbohm","Bulfinch","Bagpiper","Henchman"];
-var SPECIAL=["kip","kip and david","david and kip","kip r","hot dads","hot dadz","hot daddies"];
+var PWORDS=["Plympton","Beerbohm","Bulfinch","Bagpiper","SANDCASTLES","SHEPLEY","HARKNESS","KASPRZYK","PIRANESI","DAEDALUS"],PW={"Plympton":4,"Beerbohm":4,"Bagpiper":4,"SHEPLEY":4,"KASPRZYK":7,"Bulfinch":10,"SANDCASTLES":10,"HARKNESS":10,"PIRANESI":10,"DAEDALUS":10};function pickW(){var t=0,i,r;for(i=0;i<PWORDS.length;i++)t+=PW[PWORDS[i]];r=Math.random()*t;for(i=0;i<PWORDS.length;i++){r-=PW[PWORDS[i]];if(r<0)return PWORDS[i]}return PWORDS[0]}
+var JOEN=["joey kohn","joseph kohn","joseph frank kohn","joseph f kohn","joey frank kohn"];var LOWN=["elizabeth and lowell","lowell and elizabeth","maya and zinni","zinni and maya","maya and zinny","zinny and maya","ash and ember","ember and ash"];var TRPN=["troup howard","troup h"];var KIPN=["kip","kip and david","david and kip","kip david","david kip","kip r","hot dads","hot dadz","hot daddies","june dads","june dadz","junebug","junebugg","june bug","june x"],BOBN=["bob kohn","bobby kohn","robert kohn","bobby","bobby k"],MCKN=["mckenna","mc kenna","mckenna r","mckenna roberts","mc kenna r","mc kenna roberts"],MADN=["maddi waskom","maddie waskom","madison waskom","maddi w"],DHN=["coco","peoplesdog","peoples dog","the peoples dog","the peoplesdog","cocothepeoplesdog","coco the peoples dog","coco the peoplesdog","james simmons","ollie","ollie r","ollie roberts","alyssa"];
 var cs=document.currentScript,BASE=cs&&cs.src?cs.src.replace(/enc\/cipher\.js(\?.*)?$/,""):"";
 function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lset(k,v){try{localStorage.setItem(k,v)}catch(e){}}
 function ldel(k){try{localStorage.removeItem(k)}catch(e){}}
-function isSpecial(){var n=(ls("escapePlayerName1")||"").toLowerCase().replace(/&/g," and ").replace(/\./g,"").replace(/\s+/g," ").trim();return SPECIAL.indexOf(n)>-1}
+function prof(){var rw=(ls("escapePlayerName1")||"").toLowerCase().replace(/\s+/g," ").trim();if(["lucy pearl","lucy pearl barlow angowski","walter s. barlow","walter s. barlow,","auggie & lucy","lucy & auggie","trudy b. jones"].indexOf(rw)>-1)return "wal";var n=(ls("escapePlayerName1")||"").toLowerCase().replace(/[&+]/g," and ").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();return KIPN.indexOf(n)>-1?"kip":BOBN.indexOf(n)>-1?"bob":MCKN.indexOf(n)>-1?"mck":TRPN.indexOf(n)>-1?"trp":LOWN.indexOf(n)>-1?"low":DHN.indexOf(n)>-1?"dh":MADN.indexOf(n)>-1?"mad":JOEN.indexOf(n)>-1?"joe":(function(q){var t=q.split(" "),k=0,i;if(!q)return false;for(i=0;i<t.length;i++){if(/^(gershengorn|marcucci|datta|warful|suraj)$/.test(t[i]))k++;else if(t[i]!="and")return false}return k>0})(n)?"hg":""}function isSpecial(){return prof()!=""}
 /* keeps the stored passcode in step with the player's name: the special names always get JUNEBUGG and a 330 diary lock */
-function sync(){if(isSpecial()){lset("escapePasscode1","JUNEBUGG");lset("escapeKip1","1")}else{ldel("escapeKip1");if(ls("escapePasscode1")=="JUNEBUGG")ldel("escapePasscode1")}}
-function word(){sync();var w=ls("escapePasscode1");if(w!="JUNEBUGG"&&PWORDS.indexOf(w)<0){w=PWORDS[Math.floor(Math.random()*PWORDS.length)];lset("escapePasscode1",w)}return w}
+var FW={kip:"JUNEBUGGY",bob:"ARISTOTLE",mck:"SANDCASTLES",dh:"DOOHICKEY",mad:"ROOTOOTH",trp:"DURANGO",low:"DJLOBROW",joe:"ANTILLES",wal:"JEESHERS",hg:"HANGOVER"};function sync(){var p=prof();if(p=="kip"||p=="bob")lset("escapeKip1","1");else ldel("escapeKip1");if(p)lset("escapePasscode1",FW[p]);else if(/^(JUNEBUGGY?|DOOHICKEY|ARISTOTLE|ROOTOOTH|JEESHERS|DURANGO|DJLOBROW|ANTILLES|HANGOVER)$/.test(ls("escapePasscode1")||""))ldel("escapePasscode1")}
+function word(){sync();var w=ls("escapePasscode1");if(w!="JUNEBUGGY"&&w!="DOOHICKEY"&&w!="ARISTOTLE"&&w!="ROOTOOTH"&&w!="DURANGO"&&w!="DJLOBROW"&&w!="JEESHERS"&&w!="HANGOVER"&&PWORDS.indexOf(w)<0){w=pickW();lset("escapePasscode1",w)}return w}
 function K(){var k=parseInt(ls("escapeCipherK1"),10);if(!(KEYS.indexOf(k)>-1)){k=KEYS[Math.floor(Math.random()*KEYS.length)];lset("escapeCipherK1",String(k))}return k}
 function keyIndex(){return(Q+K())%N}
 /* the shift the player locked in on the wheel (it is only right when it equals K) */
@@ -37,7 +37,7 @@ var imgs={};
 function img(src,cb){var u=BASE+src,e=imgs[u];if(e&&e.complete&&e.naturalWidth){cb(e);return}if(!e){e=imgs[u]=new Image();e.src=u}e.addEventListener("load",function(){cb(e)});e.addEventListener("error",function(){cb(null)})}
 function preload(){img("enc/blank.jpg",function(){});img("chest/qkey_blank.jpg",function(){})}
 function noteURL(w,cb){img("enc/blank.jpg",function(bg){var c=document.createElement("canvas");c.width=930;c.height=225;var x=c.getContext("2d");if(bg)x.drawImage(bg,0,0,930,225);
- var t=String(w||"").toUpperCase().replace(/[^A-Z]/g,""),n=t.length,sp=104.5,x0=465-(n-1)*sp/2;
+ var t=String(w||"").toUpperCase().replace(/[^A-Z]/g,""),n=t.length,sp=n>9?840/(n-1):104.5,x0=465-(n-1)*sp/2;
  for(var i=0;i<n;i++){var g=symFor(t[i]);if(g)drawGlyph(x,g,x0+i*sp,113,GSIZE)}
  cb(c.toDataURL("image/jpeg",.92))})}
 var GSIZE=52;

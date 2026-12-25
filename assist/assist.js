@@ -109,8 +109,8 @@
   function intro(opts) {
     opts = opts || {}; var id = ++run, alive = function () { return id === run; }, bx = { top: opts.top, tail: opts.tail };
     function sp(o) { for (var k in bx) o[k] = bx[k]; return say(o); }
-    function third() { if (!alive()) return; sp({ html: "I\u2019ll see if I can help.", ms: 2800, onClose: function () { if (!alive()) return; var s = get(); s.intro = true; put(s); if (opts.done) opts.done(); } }); }
-    function second() { if (!alive()) return; if (opts.reveal) opts.reveal(); sp({ html: "How about this: anytime you could use a tip, just knock.", ms: 4300, onClose: function () { if (alive()) setTimeout(third, 250); } }); }
+    function third() { if (!alive()) return; var s = get(); s.intro = true; s.n = Math.max(s.n, 1); s.t = Date.now(); put(s); bank(0); sp({ title: "Assistant Assistance", html: "Here\u2019s one to get you started: " + TIPS[0].t, buttons: [["Thanks", null]], onClose: function () { if (alive() && opts.done) opts.done(); } }); }
+    function second() { if (!alive()) return; if (opts.reveal) opts.reveal(); sp({ html: "How about this: anytime you could use a tip, just knock. I\u2019ll see if I can help.", ms: 6200, onClose: function () { if (alive()) setTimeout(third, 300); } }); }
     sp({ html: "<div class=\"asDir\">*assistant whispers from beyond the door*</div><em>Pssst!</em> How\u2019s it going in there? Do you need help?", buttons: [["Sure", function () { setTimeout(second, 350); }], ["I\u2019m good", function () { setTimeout(second, 350); }]], onClose: null });
     return { cancel: function () { run++; hide(); } };
   }

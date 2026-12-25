@@ -39,6 +39,7 @@ h1{text-align:center;font:italic 400 28px var(--fell);margin:6px 0 0}
 .red{color:#b3173a}.blk{color:#1a1a1a}
 @keyframes flip{from{transform:rotateY(90deg) scale(.8)}to{transform:none}}
 .row{display:flex;gap:12px}
+#pick,#again{background:#c9a45c;border:2px solid #e6c777;color:#000;font:700 clamp(16px,2.4vw,22px) Cinzel,'IM Fell English',Georgia,serif;letter-spacing:.08em;padding:12px 26px;border-radius:6px;box-shadow:0 3px 10px #0008}#pick:hover,#again:hover{background:#e6c777}#again{color:#b3121c}#again:hover{color:#8f0a13}
 #msg{font:italic 28px var(--fell);color:#f1e3c0;min-height:36px;opacity:0;transition:opacity .6s;text-shadow:0 2px 8px #000}
 #msg.on{opacity:1}
 .card.burning{-webkit-mask-image:linear-gradient(to top,transparent var(--b,0%),#000 calc(var(--b,0%) + 7%));mask-image:linear-gradient(to top,transparent var(--b,0%),#000 calc(var(--b,0%) + 7%))}
@@ -136,7 +137,11 @@ function flipUp(animate){btns.forEach(function(b,i){if(!b)return;b.classList.add
 function reveal(animate){var c=document.getElementById("clue");document.getElementById("head").style.display="none";c.style.display="block";void c.offsetWidth;c.classList.add("on");
  if(animate){setTimeout(function(){var a=document.getElementById("another");a.classList.add("on");setTimeout(function(){flipUp(true)},1200)},2200)}
  else{document.getElementById("another").classList.add("on");flipUp(false)}}
-if(done){setClue();fillHand();reveal(false);if(lv>=5)document.getElementById("another").classList.remove("on");if(lv>=5)finale(false)}
+if(done&&lv>=5){/* the sequence is finished: the table's cards lead straight to the Leverett seal on its own page (no replay of the finale) */
+ var hs=false;try{var gs=JSON.parse(localStorage.getItem("bottle-v3")||"null");hs=!!(gs&&gs.s&&gs.s.indexOf(1)>-1)}catch(e){}
+ document.documentElement.style.background="#0d0907";document.body.style.visibility="hidden";
+ location.replace("../gr/index.html#"+(hs?"seal-1":"restore-1-e0550a63507b"))}
+else if(done){setClue();fillHand();reveal(false)}
 function paint(d){var f=document.getElementById("cardface");f.className="card "+(isRed(d)?"red":"blk");
  f.innerHTML='<i class="tl">'+d.r+'<br>'+d.s+'</i><i class="br">'+d.r+'<br>'+d.s+'</i>'+pipsHTML(d)}
 // the burn, ported from the message-in-a-bottle scroll: a burning line climbs the card, flames and embers rise from it

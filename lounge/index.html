@@ -19,6 +19,8 @@ svg.ph{width:100%;height:auto;display:block;margin:0 auto}
 @media (prefers-reduced-motion:reduce){.al,.ar{animation:none}}
 @keyframes nr{50%{transform:translateX(14px)}}
 .ar{animation:nr 1.8s ease-in-out infinite}
+@keyframes nl{50%{transform:translateX(-14px)}}
+.al{animation:nl 1.8s ease-in-out infinite}
 .cap{position:absolute}
 .wrap{position:relative}
 .sad{position:absolute;left:0;right:0;bottom:7%;text-align:center;color:#fff;font-size:clamp(18px,3.4vw,34px);font-style:italic;text-shadow:0 2px 8px #000,0 0 18px #000;pointer-events:none}
@@ -40,7 +42,19 @@ svg.ph{width:100%;height:auto;display:block;margin:0 auto}
   <polygon class="hot" data-h="cab" tabindex="0" role="link" aria-label="The cabinet, lectern and painting" points="620,0 745,0 738,100 700,250 680,262 618,196"/>
   <polygon class="hot" data-h="luci" data-tip="You found Lucifer P. Bones!" tabindex="0" role="button" aria-label="Luci (Lucifer P. Bones)" points="366,300 426,284 432,322 412,372 374,366"/>
  </g>
-  <a href="../corner/index.html#wide"><g class="arr ar" tabindex="0" role="link" aria-label="Turn right"><g transform="translate(780,700) scale(.75)"><use href="#arrowShape"/></g></g></a>
+  <a href="#globe" id="toGlobe"><g class="arr al" tabindex="0" role="link" aria-label="Turn left toward the globe table"><g transform="translate(220,470) scale(-.75,.75)"><use href="#arrowShape"/></g></g></a>
+  <a href="../corner/index.html#wide"><g class="arr ar" tabindex="0" role="link" aria-label="Turn right"><g transform="translate(780,470) scale(.75)"><use href="#arrowShape"/></g></g></a>
+ </svg>
+ <svg class="ph hidden" id="sGlobe" viewBox="0 0 1000 750"><image id="globeImg" href="globe.jpg" width="1000" height="750"/>
+  <a href="../exit/index.html"><polygon class="hot" id="hDoors" tabindex="0" role="link" aria-label="The double doors" points="0,43 134,19 172,43 207,94 209,235 230,263 230,380 191,356 125,356 59,366 0,366"/></a>
+  <a href="../back/index.html"><polygon class="hot" id="hBack" tabindex="0" role="link" aria-label="The back wall, side table and robes" points="209,94 265,71 434,103 441,235 441,291 417,305 284,314 292,328 289,347 265,347 237,338 235,264 209,235"/></a>
+  <a href="../left/far.html"><polygon class="hot" id="hCourt" tabindex="0" role="link" aria-label="The courtyard door" points="438,89 464,85 495,94 498,286 471,295 443,281"/></a>
+  <a href="../gt/index.html"><polygon class="hot" id="hGT" tabindex="0" role="link" aria-label="The globe table" points="235,394 251,377 312,377 336,403 338,441 345,464 340,492 387,501 411,515 411,553 378,576 345,600 294,614 219,637 191,637 139,600 144,576 186,553 223,525 265,506 265,487 239,464"/></a>
+  <a href="../chess/index.html?from=lounge#note"><polygon class="hot" id="hNoteT" tabindex="0" role="link" aria-label="The note taped to the side of the table" points="253,651 260,640 290,624 312,617 334,605 351,595 368,591 378,598 373,618 357,626 342,635 325,644 303,651 286,657 270,666 256,666"/></a>
+  <polygon class="hot" id="hChess" tabindex="0" role="link" aria-label="The chess table" points="479,295 509,283 574,283 593,309 595,347 631,347 677,366 696,389 762,380 865,378 907,408 911,445 888,515 818,581 724,602 651,604 632,562 631,464 598,470 584,450 546,426 530,403 485,401 479,356"/>
+  <polygon class="hot" id="hBot" tabindex="0" role="button" aria-label="The wine bottle on the table" style="display:none" points="355,368 364,366 373,368 374,381 370,386 368,396 374,403 382,414 383,434 382,457 379,464 368,466 359,466 355,458 356,434 356,414 359,405 361,397 359,387 355,381"/>
+  <a href="../right/index.html"><g class="arr al" tabindex="0" role="link" aria-label="Turn left toward the right wall"><g transform="translate(220,470) scale(-.75,.75)"><use href="#arrowShape"/></g></g></a>
+  <a href="#" id="fromGlobe"><g class="arr ar" tabindex="0" role="link" aria-label="Turn right toward the seating area"><g transform="translate(780,470) scale(.75)"><use href="#arrowShape"/></g></g></a>
  </svg>
  <svg class="ph hidden" id="sOpen" viewBox="0 0 750 1000" style="max-width:min(100%,calc((100vh - 70px)*.75))"><image href="dog_open.jpg" width="750" height="1000"/></svg>
  <div id="sClosed" class="hidden" style="position:relative;max-width:min(100%,calc((100vh - 70px)*.75));margin:0 auto"><svg class="ph" viewBox="0 0 750 1000"><image href="dog_closed.jpg" width="750" height="1000"/></svg><div class="sad">Shame! You've made Luci sad!</div></div>
@@ -58,8 +72,9 @@ document.getElementById("g_"+(flipped?"flipped":"plain")).classList.remove("hidd
 var timers=[];
 function hideLuci(){Array.prototype.forEach.call(document.querySelectorAll('[data-h="luci"]'),function(e){e.style.display="none"})}
 try{if(TileBank.flag("luciPetted"))hideLuci()}catch(e){}
-function show(v){main.classList.toggle("hidden",v!=="main");op.classList.toggle("hidden",v!=="open");cl.classList.toggle("hidden",v!=="closed");pt.classList.toggle("hidden",v!=="pet")}
+var gl=document.getElementById("sGlobe");function show(v){gl.classList.toggle("hidden",v!=="globe");main.classList.toggle("hidden",v!=="main");op.classList.toggle("hidden",v!=="open");cl.classList.toggle("hidden",v!=="closed");pt.classList.toggle("hidden",v!=="pet")}
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
+if(location.hash==="#globe")show("globe");document.getElementById("toGlobe").addEventListener("click",function(e){e.preventDefault();show("globe")});(function(){var h=document.getElementById("hChess");function go(){location.href="../chess/index.html"}h.addEventListener("click",go);h.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}})})();document.getElementById("fromGlobe").addEventListener("click",function(e){e.preventDefault();show("main")});
 var dest={table:"../bgn/index.html",hearth:"../fw/index.html",cab:"../p1n/index.html"};
 function act(h){
  if(h==="luci"){TileBank.ask({title:"Lucifer P. Bones",text:"Pet Luci?",yes:"Yes",no:"No",equal:true},
@@ -84,9 +99,6 @@ document.addEventListener("mousemove",function(ev){var t=ev.target&&ev.target.ge
  <g transform="translate(6 0) scale(1.05)"><path d="M0,-13 Q2,-2 13,0 Q2,2 0,13 Q-2,2 -13,0 Q-2,-2 0,-13Z" fill="#f6e3aa" stroke="#0d0905" stroke-width=".8" stroke-opacity=".6"/></g>
 </g>
 </defs></svg>
-<script>/*UVPATCH:b1*/(function(){function U(sel,o){var e=document.querySelector(sel);if(e&&window.TileBank&&TileBank.uv)TileBank.uv(e,o||{})}
-var s=document.getElementById("sMain");if(s&&window.TileBank&&TileBank.uv){TileBank.uv(s,{overlays:[{href:"luci_p.png",x:0,y:0,w:1000,h:750},{href:"luci_f.png",x:0,y:0,w:1000,h:750}]});
-function sync(){var f=/flipped/.test(document.getElementById("mainImg").getAttribute("href")||"");[].forEach.call(s.querySelectorAll("image"),function(i){var h=i.getAttribute("href")||"";if(h==="luci_p.png")i.style.display=f?"none":"";if(h==="luci_f.png")i.style.display=f?"":"none"})}
-sync();setInterval(sync,200)}
-})();</script>
+
+<script>(function(){function seen(){try{return !!((JSON.parse(localStorage.getItem("escapeItems1")||"{}").flags||{}).bottleSeen)}catch(e){return false}}(function(){var b=document.getElementById("hBot");function go(){try{TileBank.setFlag("bottleSeen",true)}catch(e){}location.href="../bottle/index.html"}b.addEventListener("click",go);b.addEventListener("keydown",function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();go()}})})();function sync(){var g=document.getElementById("globeImg");if(g)g.setAttribute("href",seen()?"globe_b.jpg":"globe.jpg");var hb=document.getElementById("hBot");var s3=false;try{s3=((JSON.parse(localStorage.getItem("bottle-v3")||"{}").s)||[]).indexOf(3)>=0}catch(e){}if(hb)hb.style.display=(seen()&&!s3)?"":"none"}sync();setInterval(sync,500);window.addEventListener("pageshow",sync)})();</script>
 </body></html>

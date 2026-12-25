@@ -33,6 +33,8 @@ svg.ph{max-width:min(100%,calc((100vh - 70px)*.75))}
  <svg class="ph" viewBox="0 0 1932 2576"><image href="near.jpg" width="1932" height="2576"/>
   <a href="../fc/index.html"><polygon class="hot" id="hNWall" tabindex="0" role="link" aria-label="Look at the oval portrait wall" points="253,322 837,326 1417,361 1400,966 1374,1481 1374,1949 966,1964 408,1943 408,1825 354,1288 322,966 290,644"/></a>
   <a href="../bc/index.html"><polygon class="hot" id="hNCage" tabindex="0" role="link" aria-label="Look at the birdcage and cabinet" points="1338,1227 1398,1302 1447,1399 1452,1459 1449,1594 1615,1657 1584,1759 1563,1864 1530,2044 1470,2240 1398,2576 962,2576 962,1722 941,1662 1154,1527 1203,1513 1203,1444 1218,1384 1278,1302"/></a>
+  <a href="../fw/index.html"><g class="arr al" tabindex="0" role="link" aria-label="Turn left towards the fireplace and star chart"><g transform="translate(460,1000) scale(-1.5,1.5)"><use href="#arrowShape"/></g></g></a>
+  <g class="arr ar" id="aRightN" tabindex="0" role="button" aria-label="Turn right towards the paintings"><g transform="translate(1480,1000) scale(1.5)"><use href="#arrowShape"/></g></g>
  </svg></div>
 <div id="ctoast"></div>
 <div class="view hidden" id="vPaint"><div class="bar"><button class="back" data-to="paintW">&larr; Back</button></div>
@@ -70,7 +72,7 @@ function on(id,f){var e=document.getElementById(id);e.addEventListener("click",f
 on("hPaint",function(){show("paint")});on("hPaintAll",function(){show("paint")});on("aLeftW",function(){show("wide")});on("hNote",function(){document.querySelector("#vNote .back").setAttribute("data-to","paint");show("note")});
 [].forEach.call(document.querySelectorAll(".nt"),function(e){var f=function(){document.querySelector("#vNote .back").setAttribute("data-to",e.getAttribute("data-from"));show("note")};e.addEventListener("click",f);e.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();f()}})});
 [].forEach.call(document.querySelectorAll(".back"),function(b){b.onclick=function(){show(b.getAttribute("data-to"))}});
-on("aLeftC",function(){location.href="../lounge/index.html"});
+on("aRightN",function(){show("wide")});on("aLeftC",function(){location.href="../lounge/index.html"});
 var h=location.hash.slice(1);if(V[h])show(h);
 </script><div id="dTip" style="position:fixed;z-index:9999;pointer-events:none;display:none;background:#1a1208ee;color:#f1dca0;border:1px solid #c9a45c;border-radius:6px;padding:4px 10px;font:italic 14px Georgia,serif"></div>
 <script>(function(){var t=document.getElementById("dTip");document.addEventListener("mousemove",function(e){var a=e.target&&e.target.getAttribute&&e.target.getAttribute("data-tip");if(a&&a.indexOf("historic document")==0){var ok=false;try{ok=TileBank.flag("docSeen")}catch(x){}if(!ok)a=null}if(a){t.textContent=a;t.style.display="block";t.style.left=Math.min(e.clientX+14,innerWidth-t.offsetWidth-8)+"px";t.style.top=(e.clientY+16)+"px"}else t.style.display="none"})})();</script>

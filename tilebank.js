@@ -1,3 +1,55 @@
+(function(){if(window.__snd)return;window.__snd=1;
+var SRC=(function(){var s=document.currentScript&&document.currentScript.src;return (s?s.replace(/[^\/]*$/,""):"")+"candlelit_loop.mp3"})(),KM="escapeMute1",KT="escapeSndT1",VOL=.5,au=null,muted=false,ducked=0,started=false,btn,ready=false;
+function lg(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function ls(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+muted=lg(KM)=="1";
+var P=HTMLMediaElement.prototype,op=P.play;
+P.play=function(){var el=this;if(au&&el!==au&&!el.__sd){el.__sd=1;var rel=function(){if(el.__dk){el.__dk=0;ducked=Math.max(0,ducked-1);vol()}};["ended","pause","error"].forEach(function(ev){el.addEventListener(ev,rel)})}
+if(au&&el!==au&&!el.__dk){el.__dk=1;ducked++;vol()}
+
+return op.apply(this,arguments)};
+function vol(){if(!au)return;au.volume=muted?0:(ducked>0?VOL*.12:VOL)}
+function build(){if(au)return;au=new Audio(SRC);au.loop=true;au.preload="auto";au.volume=0;
+var sv=null;try{sv=JSON.parse(lg(KT)||"null")}catch(e){}
+au.addEventListener("loadedmetadata",function(){var t=0;if(sv&&isFinite(sv.t)){t=sv.t+(Date.now()-sv.at<120000?(Date.now()-sv.at)/1000:0)}if(au.duration&&isFinite(au.duration))t=t%au.duration;try{au.currentTime=t}catch(e){}});
+setInterval(function(){if(au&&!au.paused)ls(KT,JSON.stringify({t:au.currentTime,at:Date.now()}))},1000);
+addEventListener("pagehide",function(){if(au&&!au.paused)ls(KT,JSON.stringify({t:au.currentTime,at:Date.now()}))})}
+function fadeIn(){var n=0,iv=setInterval(function(){n++;if(!au||muted){clearInterval(iv);return}var tg=ducked>0?VOL*.12:VOL;au.volume=Math.min(tg,tg*n/16);if(n>=16){clearInterval(iv);vol()}},120)}
+function go(){if(muted||started&&au&&!au.paused)return;build();var pr=au.play();started=true;au.volume=0;
+if(pr&&pr.then)pr.then(function(){fadeIn()},function(){started=false;wait()});else fadeIn()}
+var waiting=false;function wait(){if(waiting)return;waiting=true;var ev=["pointerdown","keydown","touchstart"],h=function(e){if(e.target&&e.target.closest&&e.target.closest("#sndBtn"))return;ev.forEach(function(x){document.removeEventListener(x,h,true)});waiting=false;go()};ev.forEach(function(x){document.addEventListener(x,h,true)})}
+function icon(){return muted?'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" fill-opacity=".25"/><path d="M3 3l18 18" stroke-width="2.2"/></svg>':'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor" fill-opacity=".25"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/></svg>'}
+function draw(){if(!btn)return;btn.innerHTML=icon();var t=muted?"Sound on":"Mute sound";btn.title=t;btn.setAttribute("aria-label",t);btn.setAttribute("aria-pressed",muted?"true":"false")}
+function mk(){if(btn||!document.body)return;var st=document.createElement("style");st.textContent="#sndBtn{position:fixed;top:10px;right:10px;z-index:9550;width:30px;height:30px;padding:0;margin:0;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #c9a45c;background:#1b1410d9;color:#e0bf72;cursor:pointer;opacity:.85;box-shadow:0 2px 8px #0008;-webkit-tap-highlight-color:transparent}#sndBtn:hover{opacity:1;background:#2a1d14}";document.head.appendChild(st);
+btn=document.createElement("button");btn.type="button";btn.id="sndBtn";draw();
+btn.addEventListener("click",function(e){e.stopPropagation();muted=!muted;ls(KM,muted?"1":"0");draw();if(muted){vol();if(au)au.pause();started=false}else{go()}});
+document.body.appendChild(btn)}
+function init(){mk();if(!muted){build();go()}}
+if(document.body)init();else document.addEventListener("DOMContentLoaded",init);
+})();
+
+/* what shows when: Banked clues only after the first banked clue; Tile bank only after the welcome letter close-up has been closed; Notebook only after the player is back in the main room after the welcome table */
+(function(){
+var st=document.createElement("style");st.id="tbGate";
+var CT="escapeClueEver1",NB="escapeNbOK1",G={};
+function fl(k){try{var o=JSON.parse(localStorage.getItem("escapeItems1")||"{}");var f=o.flags||o;return !!f[k]}catch(e){return false}}
+function setf(k){try{var o=JSON.parse(localStorage.getItem("escapeItems1")||"{}");if(o.flags){o.flags[k]=true}else{o[k]=true}localStorage.setItem("escapeItems1",JSON.stringify(o))}catch(e){}}
+function ls(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function tick(){
+ var onWT=/\/wt\/[^\/]*$/.test(location.pathname),rv=document.getElementById("vRoom"),inRoom=rv&&!rv.classList.contains("hidden");
+ if(fl("welcomed")&&!onWT&&!fl("letterClosed")){try{if(window.TileBank&&TileBank.setFlag)TileBank.setFlag("letterClosed",true);else setf("letterClosed")}catch(e){}}
+ if(fl("welcomed")&&inRoom&&!ls(NB)){try{localStorage.setItem(NB,"1")}catch(e){}}
+ try{if(!ls(CT)&&window.ClueTree&&ClueTree.credits()>0)localStorage.setItem(CT,"1")}catch(e){}
+ try{var sh=JSON.parse(ls("seals-hub-v4")||"null");if(sh&&sh.a===true&&!fl("whoAreYou")&&window.TileBank&&TileBank.setFlag)TileBank.setFlag("whoAreYou",true)}catch(e){}
+ var css="";
+ if(!ls(CT))css+="#ctTab{display:none!important}";
+ if(!ls(NB))css+="#nbTab{display:none!important}";
+ if(!fl("letterClosed")&&!fl("took:welcome-Q"))css+="#tbTab{display:none!important}";
+ if(css!==G.c){G.c=css;st.textContent=css}
+}
+(document.head||document.documentElement).appendChild(st);
+tick();setInterval(tick,300);window.addEventListener("storage",tick);window.addEventListener("hashchange",tick);
+})();
 /* the UV star cluster: one large star and two small ones, in UV violet with a UV glow; it stands in for every "UV light" button */
 (function(){function sp(R){return"M0-"+R+"Q0 0 "+R+" 0Q0 0 0 "+R+"Q0 0 -"+R+" 0Q0 0 0-"+R+"Z"}
  window.uvStarsSvg=function(sz){sz=sz||34;var id="uvs"+Math.floor(Math.random()*1e6);
@@ -10,13 +62,46 @@
    - Facilitator reset: open any page with #resetbank on the end, or use the button on the rack page. */
 (function(){
 var KEY="scrabbleBank1",ART=/(?!)/,RACKKEY="scrabbleRacks1";
-function rackHref(){return (/\/(aud|back|bc|bgn|bottle|cards|chess|chest|clock|clues|corner|exit|fc|fw|globe|gr|gt|inf|kd|lb|left|lounge|mj|notes|p1n|puz|rack|ref|reset|right|scroll|shelf|side|st|tea|treasure|wall|wt)\/[^\/]*$/.test(location.pathname)?"../":"")+"rack/index.html"}
+function rackHref(){return (/\/(aud|back|bc|bgn|bottle|cards|chess|chest|clock|clues|compass|corner|exit|fc|fw|globe|gr|gt|inf|kd|lb|left|lounge|mj|notes|p1n|puz|rack|ref|reset|right|scroll|shelf|side|st|tea|treasure|wall|wt)\/[^\/]*$/.test(location.pathname)?"../":"")+"rack/index.html"}
 var RACK_URL=rackHref();
-/* Special-name provision: for these player names the encrypted passcode word is always JUNEBUGG and the diary lock code is always 330 (the chest page reads escapeKip1). */
-(function(){try{var n=(localStorage.getItem("escapePlayerName1")||"").toLowerCase().replace(/&/g," and ").replace(/\./g,"").replace(/\s+/g," ").trim();
-var ok=["kip","kip and david","david and kip","kip r","hot dads","hot dadz","hot daddies"].indexOf(n)>-1;
-if(ok){localStorage.setItem("escapePasscode1","JUNEBUGG");localStorage.setItem("escapeKip1","1")}
-else{localStorage.removeItem("escapeKip1");if(localStorage.getItem("escapePasscode1")=="JUNEBUGG")localStorage.removeItem("escapePasscode1")}}catch(e){}})();
+/* Special-name provisions. Each profile: names, passcode, whether the chest pages use the special diary 330 / animal 367 (escapeKip1), the fixed jigsaw code, and whether Sextans / North Wind / Red Dragon are forced.
+   KIP: JUNEBUGGY, 330/367, PENNY, forced.  BOB KOHN: ARISTOTLE, 330/367, PIPPY, forced.  MCKENNA: SANDCASTLES, standard 367/333, MCKNA, forced.  DOOHICKEY names (CoCo, Peoples Dog, James Simmons, Ollie): DOOHICKEY, everything else random. ALL profiles: the chess match is won by the b1 knight (Ebon has bested bone). */
+(function(){try{var n=(localStorage.getItem("escapePlayerName1")||"").toLowerCase().replace(/[&+]/g," and ").replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
+var ls=localStorage,P={kip:[["kip","kip and david","david and kip","kip david","david kip","kip r","hot dads","hot dadz","hot daddies","june dads","june dadz","junebug","junebugg","june bug","june x"],"JUNEBUGGY",1,"PENNY",1,1],bob:[["bob kohn","bobby kohn","robert kohn","bobby","bobby k"],"ARISTOTLE",1,"PIPPY",1,1],mck:[["mckenna","mc kenna","mckenna r","mckenna roberts","mc kenna r","mc kenna roberts"],"SANDCASTLES",0,"",1,1],dh:[["coco","peoplesdog","peoples dog","the peoples dog","the peoplesdog","cocothepeoplesdog","coco the peoples dog","coco the peoplesdog","james simmons","ollie","ollie r","ollie roberts","alyssa"],"DOOHICKEY",0,"",0,1],low:[["elizabeth and lowell","lowell and elizabeth","maya and zinni","zinni and maya","maya and zinny","zinny and maya","ash and ember","ember and ash"],"DJLOBROW",0,"YARHR",1,1],trp:[["troup howard","troup h"],"DURANGO",0,"YARHR",1,1],joe:[["joey kohn","joseph kohn","joseph frank kohn","joseph f kohn","joey frank kohn"],"ANTILLES",0,"WEDGE",1,1],mad:[["maddi waskom","maddie waskom","madison waskom","maddi w"],"ROOTOOTH",0,"BUTTS",0,0],hg:[[],"HANGOVER",0,"",0,0]},pr=null;
+var rw=(localStorage.getItem("escapePlayerName1")||"").toLowerCase().replace(/\s+/g," ").trim(),isW=["lucy pearl","lucy pearl barlow angowski","walter s. barlow","walter s. barlow,","auggie & lucy","lucy & auggie","trudy b. jones"].indexOf(rw)>-1;
+if(isW)pr=["","JEESHERS",0,"TRUDY",0,0];
+for(var k in P)if(!pr&&P[k][0].indexOf(n)>-1)pr=P[k];
+if(!pr&&(function(q){var t=q.split(" "),k=0,i;if(!q)return false;for(i=0;i<t.length;i++){if(/^(gershengorn|marcucci|datta|warful|suraj)$/.test(t[i]))k++;else if(t[i]!="and")return false}return k>0})(n))pr=P.hg; /* Gershengorn / Marcucci / Datta / Warful / Suraj (alone or in any combination of names): HANGOVER, FRANK jigsaw, every other clue random but never the default */
+if(pr===P.mad||pr===P.hg)ls.setItem("escapeNoSex1","1");else ls.removeItem("escapeNoSex1"); /* Maddi Waskom never gets Sextans */
+var mk=ls.getItem("escapeKipApplied1")||"";
+if(pr){ls.setItem("escapePasscode1",pr[1]);
+ if(pr[4]||pr[5]){var r={};try{r=JSON.parse(ls.getItem("mjRound1"))||{}}catch(e){}if(typeof r!="object")r={};
+  if(pr[5])r.k="b1"; /* the chess match: Ebon has bested bone */
+  if(pr[4]){ls.setItem("escapeUvConst1","Sextans");r.w="wn";r.d="dr";ls.setItem("escapeKipApplied1","1")}
+  else{if(mk=="1"){delete r.w;delete r.d;ls.removeItem("escapeUvConst1")}ls.setItem("escapeKipApplied1","2")}
+  ls.setItem("mjRound1",JSON.stringify(r))}
+ else if(mk){ls.removeItem("escapeKipApplied1");ls.removeItem("escapeUvConst1");ls.removeItem("mjRound1")}}
+else if(mk){ls.removeItem("escapeKipApplied1");ls.removeItem("escapeUvConst1");ls.removeItem("mjRound1")}
+if(pr===P.joe){ls.setItem("escapeCodes1",JSON.stringify({a:"303",d:"713"}));ls.setItem("escapeJoeApplied1","1")}else if(ls.getItem("escapeJoeApplied1")){if(!isW)ls.removeItem("escapeCodes1");ls.removeItem("escapeJoeApplied1")} /* Joey Kohn: animal chest 303, diary 713 */
+if(pr===P.hg){var r2={};try{r2=JSON.parse(ls.getItem("mjRound1"))||{}}catch(e){}if(typeof r2!="object"||!r2)r2={};
+ var Wp=["we","ws","ww"],Dp=["dg","dw"];
+ if(!/^w[esw]$/.test(r2.w)||r2.w=="wn")r2.w=Wp[Math.floor(Math.random()*3)];
+ if(!/^d[gw]$/.test(r2.d)||(r2.w=="ws"&&r2.d=="dw"))r2.d=r2.w=="ws"?"dg":Dp[Math.floor(Math.random()*2)];
+ r2.k="g8"; /* the other knight wins the chess match */
+ ls.setItem("mjRound1",JSON.stringify(r2));
+ var cc2=null;try{cc2=JSON.parse(ls.getItem("escapeCodes1"))}catch(e){}
+ var bd=function(x){return !/^\d{3}$/.test(x||"")||x=="333"||x=="367"},rc=function(){var x;do{x=String(100+Math.floor(Math.random()*900))}while(x=="333"||x=="367");return x};
+ if(!cc2||bd(cc2.a)||bd(cc2.d)||ls.getItem("escapeHgApplied1")!="1"){var ca=rc(),cd=rc();while(cd==ca)cd=rc();ls.setItem("escapeCodes1",JSON.stringify({a:ca,d:cd}))}
+ ls.setItem("escapeHgApplied1","1")}
+else if(ls.getItem("escapeHgApplied1")){ls.removeItem("escapeCodes1");ls.removeItem("escapeHgApplied1")}
+if(pr&&pr[2])ls.setItem("escapeKip1","1");else ls.removeItem("escapeKip1");
+var DEFC=[]; /* "default code games": names of players whose run uses the original physical codes (the jigsaw code YARHR) */var fx=pr?pr[3]:(DEFC.indexOf(n)>-1?"YARHR":"");if(fx)ls.setItem("escapeLbFix1",fx);else ls.removeItem("escapeLbFix1");
+try{var o=JSON.parse(ls.getItem("escapeLbCode2"));if(o&&/^(PENNY|MCKNA|YARHR|PIPPY|BUTTS|TRUDY|WEDGE)$/.test(o.code)&&o.code!=fx)ls.removeItem("escapeLbCode2")}catch(e){}
+if(isW){ls.setItem("escapeUvConst1","Orion");ls.setItem("escapeCodes1",JSON.stringify({a:"621",d:"406"}));ls.setItem("escapePusheen1","1");ls.setItem("escapeWalApplied1","1")}
+else if(ls.getItem("escapeWalApplied1")){ls.removeItem("escapeCodes1");if(!isM)ls.removeItem("escapePusheen1");ls.removeItem("escapeWalApplied1");if(ls.getItem("escapeUvConst1")=="Orion")ls.removeItem("escapeUvConst1")}
+var isM=["maya and zinni","zinni and maya","maya and zinny","zinny and maya","ash and ember","ember and ash"].indexOf(n)>-1; /* Maya & Zinni / Ash & Ember: the Lowell & Elizabeth game plus the Pusheen swap */
+if(isM){ls.setItem("escapePusheen1","1");ls.setItem("escapeMzApplied1","1")}else if(ls.getItem("escapeMzApplied1")){if(!isW)ls.removeItem("escapePusheen1");ls.removeItem("escapeMzApplied1")}
+if(!pr&&/^(JUNEBUGGY?|DOOHICKEY|ARISTOTLE|ROOTOOTH|JEESHERS|DURANGO|DJLOBROW|ANTILLES|HANGOVER)$/.test(ls.getItem("escapePasscode1")||""))ls.removeItem("escapePasscode1")}catch(e){}})();
 var bank=[],listeners=[];
 function find(id){for(var i=0;i<bank.length;i++)if(bank[i].id==id)return bank[i];return null}
 function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&o.bank)bank=o.bank}catch(e){}try{repair()}catch(e){}}
@@ -41,6 +126,7 @@ var css=document.createElement("style");css.textContent=
 ".tbTray{display:flex;flex-wrap:wrap;gap:6px;padding:10px;background:linear-gradient(#d9b57a,#c79f63);border-radius:3px;min-height:58px;box-shadow:inset 0 3px 6px #0006}"+
 ".tbtile{position:relative;width:38px;height:38px;background:linear-gradient(#f6e6bd,#e3c88f);border-radius:4px;box-shadow:0 2px 0 #9a7438,0 3px 5px #0006;color:#2a1a0d;font:700 22px Georgia,serif;display:flex;align-items:center;justify-content:center;user-select:none}"+
 ".tbtile i{position:absolute;right:3px;bottom:1px;font:normal 9px Georgia,serif}"+
+".tbtile.tbBlank{background:linear-gradient(#fffaf0,#f1e4c4);box-shadow:inset 0 0 0 2px #b9893a,0 2px 0 #9a7438,0 3px 5px #0006;color:#8a5a14}.tbtile.tbBlank i{font:700 6px Cinzel,Georgia,serif;letter-spacing:.06em;right:50%;transform:translateX(50%);bottom:2px;color:#8a5a14}"+
 ".tbEmpty{font-style:italic;font-size:13px;opacity:.75;padding:6px;color:#4a3216}"+
 ".tbBtn{display:inline-block;background:none;border:1px solid #c9a45c;color:#e9dcc3;border-radius:3px;padding:7px 14px;font:13px Georgia,serif;cursor:pointer;text-decoration:none}"+
 ".tbBtn:hover{background:#c9a45c22}.tbBtn.pri{background:linear-gradient(#e6c777,#c9a24b 55%,#7a5a1e);color:#1d1006;border-color:#000;font-weight:700}"+
@@ -66,7 +152,7 @@ var css=document.createElement("style");css.textContent=
 "#rsImg{display:block;width:auto;max-width:100%;max-height:72vh;border:1px solid #2c3a33;cursor:zoom-in}#rsImg.zoom{width:min(100%,1100px);max-height:none;cursor:zoom-out}"+
 ".tbfly{position:fixed;z-index:9600;pointer-events:none;transition:transform .7s cubic-bezier(.3,.1,.2,1),opacity .7s}";
 var VAL={A:1,B:3,C:3,D:2,E:1,F:4,G:2,H:4,I:1,J:8,K:5,L:1,M:3,N:1,O:1,P:3,Q:10,R:1,S:1,T:1,U:1,V:4,W:4,X:8,Y:4,Z:10,"?":0};
-function tileEl(t,cls){var d=document.createElement("div");d.className="tbtile"+(cls?" "+cls:"");var bl=t.l=="?";d.appendChild(document.createTextNode(bl?(t.as||""):t.l));var i=document.createElement("i");i.textContent=bl?"":(VAL[t.l]!=null?VAL[t.l]:"");d.appendChild(i);return d}
+function tileEl(t,cls){var d=document.createElement("div");d.className="tbtile"+(cls?" "+cls:"");var bl=t.l=="?";if(bl)d.className+=" tbBlank";d.appendChild(document.createTextNode(bl?(t.as||"\u2605"):t.l));var i=document.createElement("i");i.textContent=bl?"BLANK":(VAL[t.l]!=null?VAL[t.l]:"");d.appendChild(i);return d}
 var tab,panel,over;
 function build(){
  document.head.appendChild(css);
@@ -132,7 +218,7 @@ function drawIPanel(){if(!iPanel)return;iPanel.innerHTML="";
  var x=document.createElement("button");x.type="button";x.className="tbBtn";x.textContent="Close";x.onclick=function(){iPanel.classList.add("tbhide")};h.appendChild(x);iPanel.appendChild(h);
  var l=document.createElement("div");l.className="ibList";
  if(!items.length&&!marks.length){var e=document.createElement("div");e.className="tbEmpty";e.textContent="Nothing yet.";l.appendChild(e)}
- keysFirst().forEach(function(it){if(it.id=="gramo-msg"){var gr=document.createElement("div");gr.className="ibItem";var gim=document.createElement("img");gim.src=it.img;gim.alt="";gim.style.cssText+=";width:54px;height:54px;object-fit:contain;border:0;border-radius:0;background:#e9dcc322";gr.appendChild(gim);var gt=document.createElement("span");gt.style.flex="1";gt.textContent=it.name;gr.appendChild(gt);var gb=document.createElement("button");gb.type="button";gb.className="tbBtn";gb.style.padding="5px 10px";gb.textContent="Listen";gb.onclick=function(){gramoPop()};gr.appendChild(gb);l.appendChild(gr);return}if(isKeyIt(it)){var kr=document.createElement("div");kr.className="ibItem";if(it.img){var kim=document.createElement("img");kim.src=it.id=="cryptex-key"?PFX+"fc/key_th.jpg":it.img;kim.alt="";kim.style.cssText+=";width:54px;height:54px;object-fit:contain;border:0;border-radius:0;flex:none;background:#e9dcc322";kr.appendChild(kim)}var kt=document.createElement("span");kt.style.flex="1";kt.textContent=it.name;kr.appendChild(kt);var kb=document.createElement("button");kb.type="button";kb.className="tbBtn";kb.style.padding="5px 10px";kb.textContent="Use";kb.onclick=function(){keyUsePop()};kr.appendChild(kb);l.appendChild(kr);return}var r=document.createElement("div");r.className="ibItem";var iimg=it.id=="chest-cipher"?PFX+"chest/cipher_th.png":it.img||(it.id=="fire-letter"?PFX+"fw/letter_th.jpg":it.id=="uv-light"?PFX+"lb/uv_th.png":it.id=="chest-diary"?PFX+"chest/diary_th.jpg":it.id=="enc-passcode"?PFX+"chest/pass_th.png":"");if(iimg){var im=document.createElement("img");im.src=iimg;im.alt="";im.style.cssText+=";width:54px;height:54px;object-fit:contain;border:0;border-radius:0;flex:none";if(it.id=="treasure")r.appendChild(spkWrap(im,"width:54px;height:54px;flex:none"));else r.appendChild(im)}var t=document.createElement("span");t.style.flex="1";t.textContent=(it.id=="chest-diary"&&flags.whoAreYou?"Anna Cabot Lowell Quincy\u2019s diary":it.id=="chest-diary"&&sealsCode()?"Anna\u2019s Diary":it.id=="fire-letter"?"Letter from fire":it.name);if(it.id=="uv-light"){t.style.cssText+=";color:#e6d0ff;text-shadow:0 0 6px #a65cff,0 0 14px #7a2cff,0 0 26px #6a1fe0"}r.appendChild(t);if(it.id=="enc-passcode"){encRow(r);l.appendChild(r);return}if(it.id=="chest-cipher"){cipherRow(r);l.appendChild(r);return}if(it.id=="chest-diary"){tbBtn(r,"Take out",function(){location.href=PFX+"chest/index.html#"+(flags.diaryUnlocked?"vdopen":"vdlock")});l.appendChild(r);return}if(it.id=="cryptex"){tbBtn(r,"Take out",function(){location.href=PFX+"fc/index.html#cryalone"});l.appendChild(r);return}if(it.id=="treasure"){tbBtn(r,"Bask",function(){iPanel.classList.add("tbhide");ask({img:it.img,title:"The Treasure!",text:"Bask in the glory of your riches?",yes:"Yes, let\u2019s bask",no:"Not \u2019til I get out of here alive!",gap:true,sparkle:true},function(){location.href=PFX+"treasure/index.html"})});l.appendChild(r);return}if(it.id=="chest-qkey")return;var cu=(it.id=="bottle-message")?[PFX+"bottle/msg.jpg","Message in a bottle"]:(it.id=="fire-letter")?[PFX+"fw/letter.jpg","Letter from fire"]:null;if(cu||it.read){var rb=document.createElement("button");rb.type="button";rb.className="tbBtn";rb.style.padding="5px 10px";rb.textContent="Read";rb.onclick=function(){iPanel.classList.add("tbhide");if(cu)closeUp(cu[0],cu[1]);else openMessage()};r.appendChild(rb)}else if(it.id=="uv-light"){var ub2=document.createElement("button");ub2.type="button";ub2.className="uvStarBtn";ub2.setAttribute("aria-label","About the UV light");ub2.innerHTML=window.uvStarsSvg(42);ub2.onclick=function(){uvStarPop()};r.appendChild(ub2)}else if(it.act){var ab=document.createElement("button");ab.type="button";ab.className="tbBtn";ab.style.padding="5px 10px";ab.textContent=it.act;ab.onclick=function(){consume(it.id)};r.appendChild(ab)}l.appendChild(r)});
+ keysFirst().forEach(function(it){if(it.id=="gramo-msg"){var gr=document.createElement("div");gr.className="ibItem";var gim=document.createElement("img");gim.src=it.img;gim.alt="";gim.style.cssText+=";width:54px;height:54px;object-fit:contain;border:0;border-radius:0;background:#e9dcc322";gr.appendChild(gim);var gt=document.createElement("span");gt.style.flex="1";gt.textContent=it.name;gr.appendChild(gt);var gb=document.createElement("button");gb.type="button";gb.className="tbBtn";gb.style.padding="5px 10px";gb.textContent="Open";gb.onclick=function(){iPanel.classList.add("tbhide");location.href=PFX+"bottle/oliver.html"+(/\/(mj|compass|gr)\/[^\/]*$/.test(location.pathname)?"?norm=1":"")};var gb2=document.createElement("button");gb2.type="button";gb2.className="tbBtn";gb2.style.padding="5px 10px";gb2.textContent="Take out";gb2.onclick=function(){iPanel.classList.add("tbhide");window.__gramClosed=0;openGramophone()};gr.appendChild(gb2);l.appendChild(gr);return}if(isKeyIt(it)){var kr=document.createElement("div");kr.className="ibItem";if(it.img){var kim=document.createElement("img");kim.src=it.id=="cryptex-key"?PFX+"fc/key_th.jpg":it.img;kim.alt="";kim.style.cssText+=";width:54px;height:54px;object-fit:contain;border:0;border-radius:0;flex:none;background:#e9dcc322";kr.appendChild(kim)}var kt=document.createElement("span");kt.style.flex="1";kt.textContent=it.name;kr.appendChild(kt);var kb=document.createElement("button");kb.type="button";kb.className="tbBtn";kb.style.padding="5px 10px";kb.textContent="Use";kb.onclick=function(){keyUsePop()};kr.appendChild(kb);l.appendChild(kr);return}var r=document.createElement("div");r.className="ibItem";var iimg=it.id=="stopwatch"?PFX+"clock/watch_th.png":it.id=="chest-cipher"?PFX+"chest/cipher_th.png":it.img||(it.id=="fire-letter"?PFX+"fw/letter_th.jpg":it.id=="uv-light"?PFX+"lb/uv_th.png":it.id=="chest-diary"?PFX+"chest/diary_th.jpg":it.id=="enc-passcode"?PFX+"chest/pass_th.png":"");if(iimg){var im=document.createElement("img");im.src=iimg;im.alt="";im.style.cssText+=";width:54px;height:54px;object-fit:contain;border:0;border-radius:0;flex:none";if(it.id=="treasure")r.appendChild(spkWrap(im,"width:54px;height:54px;flex:none"));else r.appendChild(im)}var t=document.createElement("span");t.style.flex="1";t.textContent=(it.id=="chest-diary"&&flags.whoAreYou?"Anna Cabot Lowell Quincy\u2019s diary":it.id=="chest-diary"&&sealsCode()?"Anna\u2019s Diary":it.id=="fire-letter"?"Letter from fire":it.id=="stopwatch"?"Pocketwatch":it.name);if(it.id=="uv-light"){t.style.cssText+=";color:#e6d0ff;text-shadow:0 0 6px #a65cff,0 0 14px #7a2cff,0 0 26px #6a1fe0"}r.appendChild(t);if(it.id=="enc-passcode"){encRow(r);l.appendChild(r);return}if(it.id=="chest-cipher"){cipherRow(r);l.appendChild(r);return}if(it.id=="chest-diary"){tbBtn(r,"Take out",function(){location.href=PFX+"chest/index.html#"+(flags.diaryUnlocked?"vdopen":"vdlock")});l.appendChild(r);return}if(it.id=="cryptex"){tbBtn(r,"Take out",function(){location.href=PFX+"fc/index.html#cryalone"});l.appendChild(r);return}if(it.id=="treasure"){tbBtn(r,"Bask",function(){iPanel.classList.add("tbhide");ask({img:it.img,title:"The Treasure!",text:"Bask in the glory of your riches?",yes:"Yes, let\u2019s bask",no:"Not \u2019til I get out of here alive!",gap:true,sparkle:true},function(){location.href=PFX+"treasure/index.html"})});l.appendChild(r);return}if(it.id=="bottle-message"){tbBtn(r,"Open",function(){iPanel.classList.add("tbhide");location.href=PFX+"bottle/oliver.html#burned"});l.appendChild(r);return}if(it.id=="stopwatch"){tbBtn(r,"Inspect",function(){iPanel.classList.add("tbhide");location.href=PFX+"clock/index.html#wclosed"});l.appendChild(r);return}if(it.id=="compass"){tbBtn(r,"Take out",function(){iPanel.classList.add("tbhide");location.href=PFX+"compass/index.html?from=bank"});l.appendChild(r);return}if(it.id=="chest-qkey")return;var cu=(it.id=="bottle-message")?[PFX+"bottle/msg.jpg","Message in a bottle"]:(it.id=="fire-letter")?[PFX+"fw/letter.jpg","Letter from fire"]:null;if(cu||it.read){var rb=document.createElement("button");rb.type="button";rb.className="tbBtn";rb.style.padding="5px 10px";rb.textContent="Read";rb.onclick=function(){iPanel.classList.add("tbhide");if(cu)closeUp(cu[0],cu[1]);else openMessage()};r.appendChild(rb)}else if(it.id=="uv-light"){var ub2=document.createElement("button");ub2.type="button";ub2.className="uvStarBtn";ub2.setAttribute("aria-label","About the UV light");ub2.innerHTML=window.uvStarsSvg(42);ub2.onclick=function(){uvStarPop()};r.appendChild(ub2)}else if(it.act){var ab=document.createElement("button");ab.type="button";ab.className="tbBtn";ab.style.padding="5px 10px";ab.textContent=it.act;ab.onclick=function(){consume(it.id)};r.appendChild(ab)}l.appendChild(r)});
  if(marks.length){var br=document.createElement("div");br.className="ibItem";var bim=document.createElement("img");bim.src=PFX+"shelf/bm_thumb.png";bim.alt="";bim.style.cssText+=";width:66px;height:54px;object-fit:contain;border:0";br.appendChild(bim);var bt=document.createElement("span");bt.style.flex="1";bt.textContent="Bookmarks";br.appendChild(bt);var bv=document.createElement("button");bv.type="button";bv.className="tbBtn";bv.textContent="View";bv.onclick=function(){openBookmarks()};br.appendChild(bv);var lateN=items.filter(function(i){return itemRank(i)>=4}).length;l.insertBefore(br,lateN?l.children[l.children.length-lateN]:null)}
  iPanel.appendChild(l);fitIP()}
 function fitIP(){if(!iPanel)return;try{var b=parseFloat(getComputedStyle(iPanel).bottom)||108;iPanel.style.maxHeight=Math.max(160,innerHeight-b-16)+"px";iPanel.style.overflowY="auto";iPanel.style.overscrollBehavior="contain"}catch(e){}}
@@ -166,17 +252,18 @@ function passPopup(){if(!document.body)return;if(iPanel)iPanel.classList.add("tb
  if(locked){var cap=document.createElement("div");cap.textContent="Your cipher, locked in";cap.style.cssText="font:italic 15px Georgia,serif;color:#c9a45c;margin-bottom:6px";c.appendChild(cap);
   var li=document.createElement("img");withCipher(function(){Cipher.linesURL(function(u){li.src=u})});li.alt="The cipher, locked in: each letter above its symbol";li.style.cssText="width:min(96vw,1100px);border-radius:6px;margin-bottom:26px;box-shadow:0 8px 26px #000a";c.appendChild(li)}
  var sw=document.createElement("div");sw.style.cssText="position:relative;width:min(92vw,760px);margin-bottom:"+(locked?"86px":"26px");
- var si=document.createElement("img");withCipher(function(){Cipher.noteURL(passWord(),function(u){si.src=u})});si.alt="The encrypted passcode: eight symbols";si.style.cssText="display:block;width:100%;border-radius:4px;box-shadow:0 8px 26px #000a";sw.appendChild(si);c.appendChild(sw);
+ var si=document.createElement("img");withCipher(function(){Cipher.noteURL(passWord(),function(u){si.src=u})});si.alt="The encrypted passcode";si.style.cssText="display:block;width:100%;border-radius:4px;box-shadow:0 8px 26px #000a";sw.appendChild(si);c.appendChild(sw);
  if(locked){var boxes=[],part="";try{part=localStorage.getItem("escapePassPart1")||""}catch(e){}var askedFull=false;
   var useB=document.createElement("button");useB.type="button";useB.className="tbBtn";useB.textContent="Use on door?";useB.style.cssText="padding:9px 22px;font-size:14px;letter-spacing:.1em";
-  function changed(typing){var s=boxes.map(function(b){return b.value}).join(""),full=s.length==8;try{localStorage.setItem("escapePassPart1",boxes.map(function(b){return b.value||" "}).join(""));localStorage.setItem("escapePassEntry1",full?s:"")}catch(e){}
-   if(full&&s.toUpperCase().replace(/J/g,"I").replace(/V/g,"U")==passWord().toUpperCase().replace(/J/g,"I").replace(/V/g,"U")){flags.passcodeDeciphered=true;isave()}useB.style.display=full?"":"none";
+  var NB=Math.max(4,passWord().toUpperCase().replace(/[^A-Z]/g,"").length),NSP=NB>9?840/(NB-1):104.5,NX0=465-(NB-1)*NSP/2;
+  function changed(typing){var s=boxes.map(function(b){return b.value}).join(""),full=s.length==NB;try{localStorage.setItem("escapePassPart1",boxes.map(function(b){return b.value||" "}).join(""));localStorage.setItem("escapePassEntry1",full?s:"")}catch(e){}
+   if(full&&s.toUpperCase().replace(/J/g,"I").replace(/V/g,"U")==passWord().toUpperCase().replace(/J/g,"I").replace(/V/g,"U")){flags.passcodeDeciphered=true;isave();if(passWord().toUpperCase()=="KASPRZYK"){try{Quistory.bonus("kasp")}catch(e){}}}useB.style.display=full?"":"none";
    if(!full)askedFull=false;else if(typing&&!askedFull){askedFull=true;ask({title:"The door",text:"Use on door?",yes:"Yes",no:"Not yet"},function(){goDoor()})}}
-  for(var i=0;i<8;i++)(function(i){var b=document.createElement("input");b.type="text";b.maxLength=1;b.autocomplete="off";b.setAttribute("aria-label","Letter "+(i+1));b.value=(part.charAt(i)||"").trim();
-   b.style.cssText="position:absolute;top:calc(100% + 10px);left:"+((95+105.3*i)/930*100)+"%;transform:translateX(-50%);width:clamp(30px,8.6%,62px);aspect-ratio:1;text-align:center;text-transform:uppercase;font:700 clamp(18px,3.4vw,30px) Cinzel,Georgia,serif;color:#f1d98c;background:#000;border:2px solid #d1a94c;border-radius:4px;outline:none;padding:0;box-sizing:border-box";
+  for(var i=0;i<NB;i++)(function(i){var b=document.createElement("input");b.type="text";b.maxLength=1;b.autocomplete="off";b.setAttribute("aria-label","Letter "+(i+1));b.value=(part.charAt(i)||"").trim();
+   b.style.cssText="position:absolute;top:calc(100% + 10px);left:"+((NX0+NSP*i)/930*100)+"%;transform:translateX(-50%);width:clamp(30px,8.6%,62px);aspect-ratio:1;text-align:center;text-transform:uppercase;font:700 clamp(18px,3.4vw,30px) Cinzel,Georgia,serif;color:#f1d98c;background:#000;border:2px solid #d1a94c;border-radius:4px;outline:none;padding:0;box-sizing:border-box";
    b.onfocus=function(){b.style.boxShadow="0 0 0 3px #d1a94c88";b.select()};b.onblur=function(){b.style.boxShadow=""};
-   b.oninput=function(){b.value=b.value.replace(/[^a-zA-Z]/g,"").toUpperCase().slice(-1);changed(true);if(b.value&&i<7)boxes[i+1].focus()};
-   b.onkeydown=function(e){if(e.key=="Backspace"&&!b.value&&i>0){boxes[i-1].focus();boxes[i-1].value="";changed(false);e.preventDefault()}else if(e.key=="ArrowLeft"&&i>0)boxes[i-1].focus();else if(e.key=="ArrowRight"&&i<7)boxes[i+1].focus()};
+   b.oninput=function(){b.value=b.value.replace(/[^a-zA-Z]/g,"").toUpperCase().slice(-1);changed(true);if(b.value&&i<NB-1)boxes[i+1].focus()};
+   b.onkeydown=function(e){if(e.key=="Backspace"&&!b.value&&i>0){boxes[i-1].focus();boxes[i-1].value="";changed(false);e.preventDefault()}else if(e.key=="ArrowLeft"&&i>0)boxes[i-1].focus();else if(e.key=="ArrowRight"&&i<NB-1)boxes[i+1].focus()};
    boxes.push(b);sw.appendChild(b)})(i);
   useB.onclick=function(){goDoor()};c.appendChild(useB);changed(false);if(!boxes[0].value)setTimeout(function(){boxes[0].focus()},50)}
  else if(hasC){var ub=document.createElement("button");ub.type="button";ub.className="tbBtn";ub.textContent="Use cipher on encrypted passcode?";ub.style.cssText="padding:9px 20px;font-size:14px";
@@ -190,7 +277,7 @@ function consume(id){for(var i=0;i<items.length;i++)if(items[i].id==id){items.sp
 function hold(id,on){var it=ifind(id);if(!it)return false;it.held=!!on;isave();drawItems();drawIPanel();return true}
 function spkWrap(im,css){var w=document.createElement("div");w.className="tbSpkW";w.style.cssText=css;im.style.margin="0";w.appendChild(im);["a","b","c","d"].forEach(function(k){var s=document.createElement("i");s.className="tbS "+k;w.appendChild(s)});return w}
 function ask(o,yes,noFn){over.innerHTML="";var b=document.createElement("div");b.id="tbBox";b.setAttribute("role","dialog");
- if(o.img){var im=document.createElement("img");im.src=o.img;im.alt="";im.style.cssText="display:block;margin:0 auto 14px;width:84px;height:108px;object-fit:cover;border-radius:5px;border:1px solid #7a5a1e;box-shadow:0 3px 8px #0006";if(o.sparkle)b.appendChild(spkWrap(im,"width:84px;height:108px;margin:0 auto 14px"));else b.appendChild(im)}
+ if(o.img){var im=document.createElement("img");im.src=o.img;im.alt="";im.style.cssText="display:block;margin:0 auto 14px;width:84px;height:108px;object-fit:"+(id=="stopwatch"?"contain":"cover")+";border-radius:5px;border:1px solid #7a5a1e;box-shadow:0 3px 8px #0006";if(o.sparkle)b.appendChild(spkWrap(im,"width:84px;height:108px;margin:0 auto 14px"));else b.appendChild(im)}
  var h=document.createElement("h3");h.textContent=o.title||"";b.appendChild(h);
  var p=document.createElement("p");if(o.under&&o.under.length){var rest=String(o.text||"");while(rest){var bi=-1,bl=0;o.under.forEach(function(u){var i=rest.indexOf(u);if(i>=0&&(bi<0||i<bi)){bi=i;bl=u.length}});if(bi<0){p.appendChild(document.createTextNode(rest));break}if(bi>0)p.appendChild(document.createTextNode(rest.slice(0,bi)));var ue=document.createElement("u");ue.textContent=rest.substr(bi,bl);p.appendChild(ue);rest=rest.slice(bi+bl)}}else p.textContent=o.text||"";if(o.pre)p.style.whiteSpace="pre-line";b.appendChild(p);
  function close(){over.className="tbhide"}
@@ -219,7 +306,7 @@ function uvStarPop(){if(!document.body)return;if(iPanel)iPanel.classList.add("tb
  n.onclick=close;o.addEventListener("click",function(e){if(e.target===o)close()});document.addEventListener("keydown",esc);b.appendChild(n);o.appendChild(b);document.body.appendChild(o);n.focus()}
 function isKeyIt(i){return /key/i.test(i.id)&&!/qkey/i.test(i.id)}
 /* bank order: keys, letter from fire, message in a bottle, everything else, bookmarks, then the diary, the cipher and the encrypted passcode (always last) */
-function itemRank(i){return isKeyIt(i)?0:i.id=="fire-letter"?1:i.id=="bottle-message"||i.id=="gramo-msg"?2:i.id=="cryptex"?3.5:i.id=="chest-diary"?4:i.id=="chest-cipher"?5:i.id=="enc-passcode"?6:i.id=="treasure"?7:3}
+function itemRank(i){return isKeyIt(i)?0:i.id=="fire-letter"?1:i.id=="bottle-message"||i.id=="gramo-msg"||i.id=="compass"?2:i.id=="cryptex"?3.5:i.id=="chest-diary"?4:i.id=="chest-cipher"?5:i.id=="enc-passcode"?6:i.id=="treasure"?7:3}
 /* the Dunster (stag) seal has been earned: the gramophone message has done its work and leaves the bank */
 function dunsterSeal(){try{var st=JSON.parse(localStorage.getItem("bottle-v3")||"{}");return Array.isArray(st.s)&&st.s.indexOf(3)>=0}catch(e){return false}}
 function keysFirst(){var src=items;if(flags.gramoSeen){src=items.filter(function(i){return i.id!="bottle-message"});if(!dunsterSeal())src.push({id:"gramo-msg",name:"Gramophone message",img:PFX+"bottle/gramo_icon.svg"})}return src.map(function(i,n){return[i,n]}).sort(function(a,b){return itemRank(a[0])-itemRank(b[0])||a[1]-b[1]}).map(function(p){return p[0]})}
@@ -252,8 +339,8 @@ function pickKey(o){var ks=keyItems();over.innerHTML="";var b=document.createEle
  var n=document.createElement("button");n.type="button";n.className="tbBtn";n.textContent="Not now";n.onclick=close;b.appendChild(n);
  over.appendChild(b);over.className=""}
 function useKey(o){o=o||{};var ks=keyItems();
- if(!ks.length){ukToast(o.none||"Looks like you\u2019ll need a key...",2800);return}
- ask({title:o.title||"The lock",text:"Use key on lock?",yes:"Yes",no:"Not now"},function(){pickKey(o)})}
+ if(!ks.length){ukToast(o.none||"It\u2019s locked.",2800);return}
+ ask({title:o.title||"The lock",text:"Try key on lock?",yes:"Yes",no:"Not now"},function(){pickKey(o)})}
 function askText(o,submit,noFn){over.innerHTML="";var b=document.createElement("div");b.id="tbBox";b.setAttribute("role","dialog");
  var h=document.createElement("h3");h.textContent=o.title||"";b.appendChild(h);
  var p=document.createElement("p");p.textContent=o.text||"";b.appendChild(p);
@@ -270,7 +357,7 @@ function offerItem(id,name,askName,img,opts){opts=opts||{};
  var have=!!ifind(id),gone=!!flags["gone:"+id];over.innerHTML="";var b=document.createElement("div");b.id="tbBox";b.setAttribute("role","dialog");
  if(img){var im=document.createElement("img");im.src=img;im.alt="";im.style.cssText="display:block;margin:0 auto 14px;width:84px;height:108px;object-fit:cover;border-radius:5px;border:1px solid #7a5a1e;box-shadow:0 3px 8px #0006";if(id=="treasure")b.appendChild(spkWrap(im,"width:84px;height:108px;margin:0 auto 14px"));else b.appendChild(im)}
  var h=document.createElement("h3");h.textContent=gone?"All gone":(have?"Already in your items":"An item");b.appendChild(h);
- var p=document.createElement("p");p.textContent=gone?(opts.goneText||"You have already used this."):(have?(opts.haveText||"You are already carrying this."):"Bank "+askName+"?");b.appendChild(p);
+ var p=document.createElement("p");p.textContent=gone?(opts.goneText||"You have already used this."):(have?(opts.haveText||"You are already carrying this."):(opts.prompt||"Bank "+askName+"?"));b.appendChild(p);
  function close(){over.className="tbhide"}
  if(have||gone){var c=document.createElement("button");c.type="button";c.className="tbBtn pri";c.textContent="Close";c.onclick=close;b.appendChild(c)}
  else{var y=document.createElement("button");y.type="button";y.className="tbBtn pri";y.textContent="Bank it";
@@ -369,9 +456,9 @@ function burnMessage(){var w=msgWin;if(!w)return;msgWin=null;w.style.pointerEven
  requestAnimationFrame(function(){w.style.filter="sepia(1) saturate(4) brightness(1.8) contrast(1.4) blur(2px)";w.style.opacity="0";w.style.transform="scale(.96) translateY(-6px)"});
  setTimeout(function(){try{w.remove()}catch(e){}},1500)}
 function openMessage(o){if(!document.body)return;if(msgWin)return;try{localStorage.removeItem("msgPutAway1")}catch(e){}
- var vw=window.innerWidth,vh=window.innerHeight,W=Math.max(260,Math.min(380,vw-24)),H=Math.round((W-12)*954/1080)+46,RH=118,BOT=vh-84;
+ var vw=window.innerWidth,vh=window.innerHeight,W=Math.max(260,Math.min(380,vw-24)),H=Math.round((W-12)*954/1080)+46,RH=118,BOT=vh-84,TOPW=/\/oliver\.html$/.test(location.pathname);
  var w=document.createElement("div");w.id="msgWin";w.setAttribute("role","dialog");w.setAttribute("aria-label","Message in a bottle");
- w.style.cssText="left:"+Math.max(0,vw-W-12)+"px;top:"+Math.max(8,BOT-RH)+"px;width:"+W+"px;height:"+RH+"px";
+ w.style.cssText="left:"+Math.max(0,vw-W-12)+"px;top:"+(TOPW?12:Math.max(8,BOT-RH))+"px;width:"+W+"px;height:"+RH+"px";
  var hd=document.createElement("div");hd.className="rfH";var ti=document.createElement("span");ti.textContent="Message in a bottle";hd.appendChild(ti);
  var cl=document.createElement("button");cl.type="button";cl.className="tbBtn";cl.textContent="Put away";cl.onclick=function(){try{localStorage.setItem("msgPutAway1","1")}catch(e){}closeMessage()};hd.appendChild(cl);w.appendChild(hd);
  var body=document.createElement("div");body.className="rfB";w.appendChild(body);
@@ -380,7 +467,7 @@ function openMessage(o){if(!document.body)return;if(msgWin)return;try{localStora
  var drag=null,unrolled=false,busy=false,rz=null,sheet=null,ru=null,D=1700,ih=Math.round((W-12)*954/1080);
  function anim(from,to,done){busy=true;var bottom=w.offsetTop+w.offsetHeight,t0=performance.now();
   (function step(t){if(msgWin!==w)return;var p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3),k=from+(to-from)*e;
-   sheet.style.height=Math.round(ih*k)+"px";var h=Math.round(RH+(H-RH)*k);w.style.height=h+"px";w.style.top=Math.max(0,bottom-h)+"px";
+   sheet.style.height=Math.round(ih*k)+"px";var h=Math.round(RH+(H-RH)*k);w.style.height=h+"px";if(!TOPW)w.style.top=Math.max(0,bottom-h)+"px";
    if(p<1)requestAnimationFrame(step);else{busy=false;done()}})(t0)}
  rolled.onclick=function(){if(unrolled||busy)return;unrolled=true;
   var img=document.createElement("img");img.src=PFX+"bottle/msg.jpg";img.alt="The message from the bottle";img.style.cssText="display:block;width:100%;height:auto";
@@ -486,13 +573,21 @@ function drawBMView(){if(!bmView)return;bmView.innerHTML="";var bgd=document.cre
  function layout(){var bw=board.clientWidth||900,per=Math.max(1,Math.min(4,Math.floor((bw-GAP)/(TW+GAP)))),rows=Math.ceil(NT/per);geo.per=per;
   function rowLeft(n){return Math.max(0,Math.round((bw-(n*TW+(n-1)*GAP))/2))}
   trays.forEach(function(T,t){var r=Math.floor(t/per),n=Math.min(per,NT-r*per),left=rowLeft(n);T.x=left+(t%per)*(TW+GAP);T.y=GAP+Math.floor(t/per)*(TH+GAP+BX);T.ans.style.cssText="left:"+T.x+"px;top:"+(T.y+TH+4)+"px;width:"+TW+"px;height:"+(BX-8)+"px;"+(T.idx>=0?"display:flex":"");T.el.style.cssText="left:"+T.x+"px;top:"+T.y+"px;width:"+TW+"px;height:"+TH+"px";T.el.className="bmTray"});
-  geo.pool=GAP+rows*(TH+GAP+BX)+8;var pp=Math.max(1,Math.floor((bw-GAP)/(CW+GAP))),free=0;
-  board.style.height=Math.max(geo.pool+Math.ceil(Math.max(1,marks.length)/pp)*(CH+GAP)+GAP,Math.round(innerHeight*.6))+"px";
+  geo.pool=GAP+rows*(TH+GAP+BX)+8;var pp=Math.max(1,Math.floor((bw-GAP)/(CW+GAP))),placed=0,bot=0;
+  /* a bookmark that has not been moved yet is given its own place on the first free spot of the pool and keeps it, so one card moving never shuffles the others or hides one behind another */
+  marks.forEach(function(m){if(!m.sl&&typeof m.x!="number"){var sp=freeSpot(m,pp);m.x=sp[0];m.y=sp[1];placed=1}});if(placed)msave();
+  marks.forEach(function(m){var r=rectOf(m);if(r&&r[1]>bot)bot=r[1]});
+  board.style.height=Math.max(geo.pool+Math.ceil(Math.max(1,marks.length)/pp)*(CH+GAP)+GAP,bot+CH+GAP,Math.round(innerHeight*.6))+"px";
   marks.forEach(function(m,i){var c=cards[i];if(!c)return;var px,py;
    if(m.sl){var p=slotPos(m.sl[0],m.sl[1]);px=p.x;py=p.y}
-   else if(typeof m.x=="number"){px=m.x;py=m.y}
-   else{var k=free++;px=GAP+(k%pp)*(CW+GAP);py=geo.pool+Math.floor(k/pp)*(CH+GAP)}
+   else{px=m.x;py=m.y}
    c.style.left=Math.max(0,Math.min(board.clientWidth-CW,px))+"px";c.style.top=Math.max(0,Math.min(board.clientHeight-CH,py))+"px";c.style.zIndex=(typeof m.z=="number")?m.z:i+1})}
+ function rectOf(m){if(m.sl){var p=slotPos(m.sl[0],m.sl[1]);return[p.x,p.y]}return typeof m.x=="number"?[m.x,m.y]:null}
+ function clash(px,py,except,fx,fy){for(var i=0;i<marks.length;i++){var o=marks[i];if(o===except)continue;var r=rectOf(o);if(r&&Math.abs(r[0]-px)<CW*fx&&Math.abs(r[1]-py)<CH*fy)return true}return false}
+ function freeSpot(m,pp){for(var k=0;k<600;k++){var px=GAP+(k%pp)*(CW+GAP),py=geo.pool+Math.floor(k/pp)*(CH+GAP);if(!clash(px,py,m,.9,.9))return[px,py]}return[GAP,geo.pool]}
+ function nudge(m){if(m.sl||!clash(m.x,m.y,m,.6,.6))return;var bw=board.clientWidth,bh=board.clientHeight,best=null,bd=1e9;
+  for(var dy=-4;dy<=8;dy++)for(var dx=-8;dx<=8;dx++){var px=m.x+dx*26,py=m.y+dy*26;if(px<0||py<0||px>bw-CW||py>bh-CH)continue;if(clash(px,py,m,.6,.6))continue;var d=dx*dx+dy*dy;if(d<bd){bd=d;best=[px,py]}}
+  if(best){m.x=Math.round(best[0]);m.y=Math.round(best[1])}}
  function slotOf(cx,cy){for(var t=0;t<NT;t++)for(var q=0;q<3;q++){var p=slotPos(t,q);if(cx>=p.x-10&&cx<=p.x+CW+10&&cy>=p.y-10&&cy<=p.y+CH+10)return[t,q]}return null}
  function occupant(sl,except){for(var i=0;i<marks.length;i++){var m=marks[i];if(m!==except&&m.sl&&m.sl[0]==sl[0]&&m.sl[1]==sl[1])return m}return null}
  function buildAns(T,ix){var el=T.ans;try{ansDone=JSON.parse(localStorage.getItem(AKEY)||"{}")||{}}catch(e){}
@@ -515,14 +610,15 @@ function drawBMView(){if(!bmView)return;bmView.innerHTML="";var bgd=document.cre
    function pos(){var nx=Math.max(0,Math.min(board.clientWidth-CW,last.clientX-ox)),ny=Math.max(0,Math.min(board.clientHeight-CH,last.clientY-oy+(bmView.scrollTop-sy0)));c.style.left=nx+"px";c.style.top=ny+"px";m.x=Math.round(nx);m.y=Math.round(ny);m.sl=null}
    function mv(ev){last=ev;pos()}
    tk=setInterval(function(){var y=last.clientY,d=y>innerHeight-70?16:(y<70?-16:0);if(d){bmView.scrollTop+=d;pos()}},30)
-   function up(){clearInterval(tk);c.removeEventListener("pointermove",mv);c.removeEventListener("pointerup",up);c.removeEventListener("pointercancel",up);c.classList.remove("drag");
+   function up(){if(!tk)return;clearInterval(tk);tk=0;c.removeEventListener("pointermove",mv);c.removeEventListener("pointerup",up);c.removeEventListener("pointercancel",up);c.classList.remove("drag");
     var sl=slotOf(c.offsetLeft+CW/2,c.offsetTop+CH/2);
     if(sl){var o=occupant(sl,m);
      if(o){if(from.sl){o.sl=from.sl}else{o.sl=null;o.x=from.x;o.y=from.y}}m.sl=sl}
     if(!sl)m.sl=null;
     if(typeof m.x!="number"){m.x=c.offsetLeft;m.y=c.offsetTop}
+    nudge(m);
     layout();checkLocks();msave()}
-   c.addEventListener("pointermove",mv);c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up)};
+   c.addEventListener("pointermove",mv);c.addEventListener("pointerup",up);c.addEventListener("pointercancel",up);c.addEventListener("lostpointercapture",function(){if(tk)up()})};
   board.appendChild(c);cards.push(c)});
  layout();checkLocks();bmView._relayout=layout}
 function openBookmarks(){if(!document.body)return;if(panel)panel.classList.add("tbhide");if(iPanel)iPanel.classList.add("tbhide");
@@ -570,24 +666,24 @@ var used=baseUsed(),total=bank.length;bank.forEach(function(x){if(!FIX[x.id])use
 var l=pickLetter(used,total);P[id]=l;try{localStorage.setItem("scrabblePend1",JSON.stringify(P))}catch(e){}return l}
 /* repair a bank saved before these rules: fixed tiles get their fixed letters, random tiles that break a rule are re-rolled */
 function repair(){var used=baseUsed(),ch=false,rnd=[];
- bank.forEach(function(x){if(FIX.hasOwnProperty(x.id)){if(x.l!=FIX[x.id]){x.l=FIX[x.id];ch=true}}else rnd.push(x)});
+ bank.forEach(function(x){if(FIX.hasOwnProperty(x.id)){if(x.l!=FIX[x.id]){x.l=FIX[x.id];ch=true}}else if(x.l=="?"||/blank/i.test(x.id)){if(x.l!="?"){x.l="?";ch=true}}else rnd.push(x)});
  var total=0;for(var k in FIX)if(find(k))total++;
  rnd.forEach(function(x){if(x.id=="puzzle-hard"){used[x.l]=(used[x.l]||0)+1;total++;return}if(!okLetter(x.l,used,total)){x.l=pickLetter(used,total);ch=true}used[x.l]=(used[x.l]||0)+1;total++});
  if(ch)save()}
 try{repair();notify&&0}catch(e){}
 (function(){var st=document.createElement("style");st.textContent=".uvGlowBtn:not(.on){color:#f0e2ff!important;border-color:#b57cff!important;text-shadow:0 0 3px #b98cff55;animation:uvPulse 3.2s ease-in-out infinite}@keyframes uvPulse{0%,100%{box-shadow:0 0 2px #8a3cff33}50%{box-shadow:0 0 5px #a65cff55}}";(document.head||document.documentElement).appendChild(st);function g(){[].forEach.call(document.querySelectorAll("button,a"),function(b){if(b.classList.contains("uvGlowBtn")||b.closest&&b.closest("#ibPanel"))return;var t=b.textContent||"";if(t.length<40&&/UV light/i.test(t)&&!/Shine/i.test(t)){if(b.tagName=="BUTTON"&&!b.querySelector("svg")){b.classList.add("uvStarBtn");if(!b.getAttribute("aria-label"))b.setAttribute("aria-label","UV light");b.innerHTML=window.uvStarsSvg(34)}else b.classList.add("uvGlowBtn")}})}setInterval(g,800);g()})();
 /* the one constellation that glows under the UV torch this game: chosen once (weighted) and kept until the whole game is reset */
-function uvConst(){var K="escapeUvConst1",L=["Sextans","Lacerta","Leo Minor","Corona Borealis","Corona Australis"],W=[40,25,18,9,8],v="";try{v=localStorage.getItem(K)||""}catch(e){}if(L.indexOf(v)>=0)return v;var r=Math.random()*100,i=0;for(;i<W.length-1;i++){if(r<W[i])break;r-=W[i]}v=L[i];try{localStorage.setItem(K,v)}catch(e){}return v}
-window.TileBank={uvConst:uvConst,passPopup:function(){passPopup()},cipherNoKey:function(){cipherNoKey()},
+function uvConst(){var K="escapeUvConst1",L=["Sextans","Lacerta","Leo Minor","Corona Borealis","Corona Australis"],W=[40,25,18,9,8],v="",ns=false;try{v=localStorage.getItem(K)||"";ns=localStorage.getItem("escapeNoSex1")==="1"}catch(e){}if(ns){L=L.slice(1);W=W.slice(1);if(v=="Sextans")v=""}if(L.indexOf(v)>=0||v=="Orion")return v;var tot=0,q;for(q=0;q<W.length;q++)tot+=W[q];var r=Math.random()*tot,i=0;for(;i<W.length-1;i++){if(r<W[i])break;r-=W[i]}v=L[i];try{localStorage.setItem(K,v)}catch(e){}return v}
+window.TileBank={say:function(t,ms){ukToast(t,ms)},uvConst:uvConst,passPopup:function(){passPopup()},cipherNoKey:function(){cipherNoKey()},
  bankBookmarks:bankBookmarks,onBookmarks:function(f){bmWatch.push(f)},hasChest:hasChest,offerChest:offerChest,chestBack:chestBackGo,chests:function(){return chestsL.slice()},
  randLetter:randLetter,
  offerBookmark:offerBookmark,openBookmarks:openBookmarks,hasBookmark:function(id){return marks.some(function(m){return m.id==id})},bookmarks:function(){return marks.slice()},
  has:function(id){return !!find(id)},
  unbank:function(id){var n=bank.length;bank=bank.filter(function(x){return x.id!=id});if(bank.length!=n){save();notify();return true}return false},
- add:function(id,letter){letter=String(letter).toUpperCase();if(find(id))return false;bank.push({id:id,l:letter});save();notify();return true},
+ add:function(id,letter){letter=String(letter).toUpperCase();if(FIX[id])letter=FIX[id];if(find(id))return false;bank.push({id:id,l:letter});save();notify();return true},
  offer:function(id,letter,opts){prompt(id,letter,null,opts)},
  offerItem:offerItem,
- silentItem:silentItem,openGramophone:openGramophone,closeGramophone:closeGramophone,openMessage:openMessage,messageOpen:function(){return !!msgWin},closeMessage:closeMessage,burnMessage:burnMessage,
+ silentItem:silentItem,syncSeqItem:function(id,name,img,want){var have=ifind(id);if(have&&want&&img&&have.img!==img){have.img=img;isave();drawItems()}if(want&&!have&&!flags["gone:"+id]){silentItem(id,name,img,{})}else if(!want&&have){items=items.filter(function(x){return x.id!=id});isave();drawItems();drawIPanel()}},openGramophone:openGramophone,closeGramophone:closeGramophone,openMessage:openMessage,messageOpen:function(){return !!msgWin},closeMessage:closeMessage,burnMessage:burnMessage,
  hasSheets:function(){return !!flags.refSheets},
  bankSheets:function(){flags.refSheets=true;isave();drawRS()},
  openSheets:openSheets,
@@ -611,12 +707,12 @@ if(document.readyState!="loading")loadClues();else document.addEventListener("DO
 function loadAssist(){if(window.Assistant||document.querySelector('script[src*="assist/assist.js"]'))return;var sc=document.createElement("script");sc.src=PFX+"assist/assist.js";document.head.appendChild(sc)}
 if(document.readyState!="loading")loadAssist();else document.addEventListener("DOMContentLoaded",loadAssist);
 /* once the credits screengrab has been shown the room is closed: every room page sends the player back to it (only the stats page and the reset page stay open) */
-try{if(localStorage.getItem("escapeEnded1")&&!/\/(exit|stats|reset)\//i.test(location.pathname)){location.replace(PFX+"exit/index.html#end")}}catch(e){}
+try{if(localStorage.getItem("escapeEnded1")&&!/\/(exit|stats|reset|ack)\//i.test(location.pathname)){location.replace(PFX+"exit/index.html#end")}}catch(e){}
 function loadLM(f){if(window.LaserMice){f&&f();return}var s=document.querySelector('script[src*="lm/lasermice.js"]');if(s){f&&s.addEventListener("load",f);return}s=document.createElement("script");s.src=PFX+"lm/lasermice.js";if(f)s.onload=f;document.head.appendChild(s)}
 window.EscapeLoadLM=loadLM;
 try{if(sessionStorage.getItem("lmRun1"))loadLM()}catch(e){}
 function loadQuistory(){if((window.Quistory&&!window.Quistory._stub)||document.querySelector('script[src*="quistory/quistory.js"]'))return;var sc=document.createElement("script");sc.src=PFX+"quistory/quistory.js";document.head.appendChild(sc)}
-if(!window.Quistory){var qq0=[];window.Quistory={_stub:true,_q:qq0,earn:function(n){qq0.push(n);return true}}}
+if(!window.Quistory){var qq0=[];window.Quistory={_stub:true,_q:qq0,earn:function(n){qq0.push(n);return true},bonus:function(k){qq0.push(String(k));return true}}}
 if(document.readyState!="loading")loadQuistory();else document.addEventListener("DOMContentLoaded",loadQuistory);
 if(document.body)build();else document.addEventListener("DOMContentLoaded",build)
 window.addEventListener("storage",function(e){if(e.key==KEY){load();notify()}});
@@ -691,7 +787,7 @@ function saveUI(){
   }).catch(function(){armed=false;ld.textContent="Load game";m2.style.color="#e0836e";m2.textContent="That code did not work. Check that you copied all of it."})};
  inp.addEventListener("input",function(){armed=false;ld.textContent="Load game";m2.textContent=""})}
 window.escapeSaveUI=saveUI;
-function backDoor(){var v=ta.value,u=bdUsed();if(v.indexOf("BEETLEJUICE BEETLEJUICE BEETLEJUICE#")>=0){adminReset();return}for(var i=0;i<BD.length;i++){var k=BD[i]+"#";if(u.indexOf(BD[i])>=0||v.indexOf(k)<0)continue;
+function backDoor(){var v=ta.value,u=bdUsed();if(v.indexOf("BEETLEJUICE BEETLEJUICE BEETLEJUICE#")>=0){adminReset();return}var RK="ITS RAINING TILES HALLELUJAH ITS RAINING TILES AMEN#",vn=v.replace(/[\u2019']/g,"");if(vn.indexOf(RK)>=0){ta.value=vn.split(RK).join("");flush();["welcome-Q","cabinet-O","whalebox-blank","elephant-C","mobybox-E","bowl-E","oldbook-o","box-O","box-X","veritas-tile","globe-tile","p1-booktile","note-tile","candle-tile-l","portrait-tile","cage-tile","thermo-tile","butter-tile","lightbox-tile-a","lightbox-tile-b","puzzle-hard","bgn-die-L","bgn-die-R","chess-rook","clock-t1","clock-t3","turtle-1","turtle-2"].forEach(function(id){try{window.TileBank.add(id,window.TileBank.randLetter(id))}catch(e){}});return}var UK="ALL HAIL LUCIFER THE LIGHTBRINGER#";if(v.indexOf(UK)>=0){ta.value=v.split(UK).join("");flush();try{TileBank.silentItem("uv-light","UV light","",{act:"Shine it on the star chart, globe, lunar chart, posters and more"})}catch(e){}return}for(var i=0;i<BD.length;i++){var k=BD[i]+"#";if(u.indexOf(BD[i])>=0||v.indexOf(k)<0)continue;
   u.push(BD[i]);if(u.length>=BD.length)u=[];try{localStorage.setItem(BK,JSON.stringify(u))}catch(e){}
   ta.value=v.replace(k,"");flush();close();var p=BD[i],n=0,t=setInterval(function(){n++;if(window.ClueTree&&ClueTree.cheat){clearInterval(t);ClueTree.cheat(p)}else if(n>40)clearInterval(t)},150);return}}
 function flush(){clearTimeout(tm);if(ta){saved.textContent=put(ta.value)?"Saved":"Could not save in this browser"}}
@@ -845,6 +941,7 @@ css.textContent="#sbTab{position:fixed;left:14px;bottom:106px;z-index:9000;displ
 "#sbPanel .sbH{display:flex;justify-content:space-between;align-items:center;font:700 12px Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#c9a45c;margin-bottom:12px}#sbPanel .sbX{background:none;border:1px solid #c9a45c;color:#c9a45c;border-radius:3px;font:inherit;font-size:11px;padding:3px 9px;cursor:pointer;letter-spacing:.1em}"+
 "#sbPanel .sbL{font:italic 15px Georgia,serif;color:#ecd9a6;margin:10px 0 6px}#sbPanel .sbR{display:flex;gap:10px}#sbPanel .sbS{width:78px;height:92px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:radial-gradient(#0000004d,#00000080);box-shadow:inset 0 2px 8px #000c,0 0 0 1px #c9a45c33}#sbPanel .sbS img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 3px 5px #000a)}#sbPanel .sbS i{width:34px;height:42px;border-radius:3px 3px 17px 17px;background:#0000005c;box-shadow:inset 0 2px 6px #000}";
 css.textContent+="#sbPanel .sbSA{display:flex;align-items:center;justify-content:center;width:100%;height:100%;cursor:pointer;border-radius:6px}#sbPanel .sbSA:hover{box-shadow:0 0 0 2px #c9a45c,0 0 14px #ffd76a88}#sbPanel .sbA{color:#ecd9a6;text-decoration:underline;text-decoration-color:#c9a45c;text-underline-offset:3px;cursor:pointer}#sbPanel .sbA:hover{color:#fff}";
+css.textContent+="#sbPanel .sbBox{cursor:pointer;justify-content:center;padding:14px 12px;margin:6px 0;border-radius:7px;box-shadow:inset 0 0 0 1px #c9a45c55}#sbPanel .sbBox:hover{box-shadow:inset 0 0 0 1px #c9a45c,0 0 12px #ffd76a55}";
 document.head.appendChild(css);
 function build(){
  tab=document.createElement("button");tab.id="sbTab";tab.type="button";tab.setAttribute("aria-label","Earned seals");document.body.appendChild(tab);
@@ -853,17 +950,18 @@ function build(){
 }
 function draw(){
  var tot=0,html='<div class="sbH"><span>Earned Seals</span><button type="button" class="sbX">Close</button></div>',parts=[];
- SETS.forEach(function(S){
+ var act=SETS.filter(function(S){return earned(S.key).some(function(n){return n>=1&&n<=3})}),multi=act.length>1;
+ act.forEach(function(S){
   var e=earned(S.key).filter(function(n){return n>=1&&n<=3}),all=e.indexOf(1)>=0&&e.indexOf(2)>=0&&e.indexOf(3)>=0;tot+=e.length;
-  html+='<div class="sbL">'+(e.length?'<a class="sbA" href="'+SBROOT+S.href+'">'+(all?S.done:S.plain)+'</a>':(all?S.done:S.plain))+'</div><div class="sbR">';
-  [1,2,3].forEach(function(n){var got=e.indexOf(n)>=0,tip=got?TIPS[S.id][n].replace(/"/g,"&quot;"):"",inner=(got?'<img alt="" src="'+TH[S.id+n]+'">':'<i></i>');html+='<div class="sbS"'+(got?' title="'+tip+'"':'')+'>'+(e.length?'<a class="sbSA"'+(got?' title="'+tip+'"':'')+' href="'+SBROOT+S.href+'" aria-label="'+(all?S.done:S.plain)+'">'+inner+'</a>':inner)+'</div>'});
+  html+=(multi?'<div class="sbL"><a class="sbA" href="'+SBROOT+S.href+'">'+(all?S.done:S.plain)+'</a></div>':'')+'<div class="sbR sbBox" data-href="'+SBROOT+S.href+'" style="'+(multi?'':'margin-top:4px')+'">';
+  [1,2,3].forEach(function(n){var got=e.indexOf(n)>=0,inner=(got?'<img alt="" src="'+TH[S.id+n]+'">':'<i></i>');html+='<div class="sbS">'+(got?'<a class="sbSA" href="'+SBROOT+S.href.replace(/#.*$/,"")+'#seal-'+n+'" aria-label="Seal '+n+'">'+inner+'</a>':inner)+'</div>'});
   html+='</div>';parts.push(S.id+e.sort().join(""));
  });
- var s=parts.join("|");
+ var s=parts.join("|")+(multi?"M":"");
  if(tot<1){if(tab){tab.style.display="none";panel.classList.add("sbhide")}return}
  if(!tab)build();
  tab.style.display="flex";tab.innerHTML='Earned Seals <b>'+tot+'</b>';
- if(s!==sig){sig=s;panel.innerHTML=html;panel.querySelector(".sbX").onclick=function(){panel.classList.add("sbhide")}}
+ if(s!==sig){sig=s;panel.innerHTML=html;panel.querySelector(".sbX").onclick=function(){panel.classList.add("sbhide")};[].forEach.call(panel.querySelectorAll(".sbBox"),function(bx){bx.onclick=function(ev){if(ev.target.closest&&ev.target.closest("a"))return;location.href=bx.getAttribute("data-href")}})}
 }
 function init(){draw();setInterval(draw,1500);window.addEventListener("storage",draw)}
 if(document.body)init();else document.addEventListener("DOMContentLoaded",init);
@@ -878,6 +976,7 @@ var st=document.createElement("style");
 st.textContent="@keyframes lgPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,214,110,0);background:rgba(255,214,110,0)}50%{box-shadow:0 0 12px 7px rgba(255,214,110,.9),0 0 28px 12px rgba(255,190,70,.55);background:radial-gradient(circle,rgba(255,236,176,.5),rgba(255,214,110,0) 72%)}}"+
 "@keyframes lgPic{0%,100%{filter:drop-shadow(0 0 0 rgba(255,214,110,0))}50%{filter:drop-shadow(0 0 5px #ffe08a) drop-shadow(0 0 14px #ffb84a) brightness(1.3)}}"+
 "#msgWin .lgO{position:absolute;left:0;top:0;width:100%;aspect-ratio:1006/902;pointer-events:none}#msgWin .lgI{position:absolute;width:7.6%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}#msgWin .lgU{position:absolute;pointer-events:auto;cursor:help}"+
+"#msgWin .lgI .lgP{display:block;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.6);transition:opacity 2.6s ease,transform 2.6s ease}#msgWin .lgI .lgP.show{opacity:.92;transform:none}"+
 "#msgWin[data-lg=moon] .lgI.moon,#msgWin[data-lg=globe] .lgI.globe,#msgWin[data-lg=fire] .lgI.fire{animation:lgPulse 1.5s ease-in-out}"+
 "html[data-lg=moon] #v-bottle .pic.moon,html[data-lg=globe] #v-bottle .pic.globe,html[data-lg=fire] #v-bottle .pic.flame{animation:lgPic 1.5s ease-in-out}"+
 "#v-bottle .verse u{cursor:help}#lgTip{position:fixed;z-index:9700;max-width:min(300px,86vw);background:#1b1410f2;border:1px solid #c9a45c;color:#ecd9a6;font:italic 15px Georgia,serif;padding:7px 13px;border-radius:4px;pointer-events:none;opacity:0;transition:opacity .2s;box-shadow:0 6px 20px #000a}#lgTip.on{opacity:1}";
@@ -891,7 +990,7 @@ function overlay(){
  if(!window.TileBank||!TileBank.messageOpen||!TileBank.messageOpen())return null;
  var w=document.getElementById("msgWin");if(!w)return null;var img=w.querySelector('img[alt="The message from the bottle"]');if(!img)return null;
  var sh=img.parentNode;if(!sh.querySelector(".lgO")){sh.style.position="relative";var o=document.createElement("div");o.className="lgO";
-  NAMES.forEach(function(k){var d=document.createElement("i");d.className="lgI "+k;d.style.left=MSGBOX[k][0]+"%";d.style.top=MSGBOX[k][1]+"%";o.appendChild(d)});
+  NAMES.forEach(function(k,ix){var d=document.createElement("i");d.className="lgI "+k;try{if(window.__msgPics&&window.__msgPics[ix]){var pi=document.createElement("img");pi.alt="";pi.className="lgP";pi.src=window.__msgPics[ix];d.appendChild(pi)}}catch(e){}d.style.left=MSGBOX[k][0]+"%";d.style.top=MSGBOX[k][1]+"%";o.appendChild(d)});
   WORDS.forEach(function(p){var d=document.createElement("i");d.className="lgU";d.style.cssText="left:"+p[0]+"%;top:"+p[1]+"%;width:"+p[2]+"%;height:"+p[3]+"%";bindTip(d);o.appendChild(d)});
   sh.appendChild(o)}
  return w}
@@ -901,6 +1000,7 @@ function tick(){
  if(!w){h.removeAttribute("data-lg");var m=document.getElementById("msgWin");if(m)m.removeAttribute("data-lg");return}
  var ph=NAMES[Math.floor(Date.now()/PERIOD)%3];h.setAttribute("data-lg",ph);w.setAttribute("data-lg",ph);
  [].forEach.call(document.querySelectorAll("#v-bottle .verse .pic"),function(p){p.classList.add("show")});
+ [].forEach.call(w.querySelectorAll(".lgP"),function(p){p.classList.add("show")});
  [].forEach.call(document.querySelectorAll("#v-bottle .verse u"),bindTip)}
 setInterval(tick,250);
 })();
@@ -912,23 +1012,28 @@ function rint(n){return Math.floor(Math.random()*n)}
 function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=rint(i+1),t=a[i];a[i]=a[j];a[j]=t}return a}
 function des(i,c){return SP[i].indexOf(c)>=0}
 function pick(pool,n){var p=shuf(pool);return p.slice(0,n).join("")}
-function gen(){
+function gen(fixed){
  for(var tr=0;tr<20000;tr++){
   var yp=rint(5),used={Y:1},code=[],i;
-  for(i=0;i<5;i++){if(i==yp){code.push("Y");continue}var pool=AL.split("").filter(function(c){return !used[c]});var c=pool[rint(pool.length)];used[c]=1;code.push(c)}
-  if(code.join("")=="YVSCK")continue;
+  if(fixed){code=fixed.split("");yp=code.indexOf("Y")}else
+  if(!fixed)for(i=0;i<5;i++){if(i==yp){code.push("Y");continue}var pool=AL.split("").filter(function(c){return !used[c]});var c=pool[rint(pool.length)];used[c]=1;code.push(c)}
+  if(!fixed&&code.join("")=="YVSCK")continue;
   var bad=false;for(i=0;i<4;i++)if(des(i,code[i])&&des(i+1,code[i+1]))bad=true;
   if(bad)continue;
   var wheels=code.map(function(cc,i){var s=SP[i].slice();if(s.indexOf(cc)<0)s.push(cc);while(s.length<4){var r=AL[rint(26)];if(s.indexOf(r)<0)s.push(r)}return shuf(s).join("")});
   var others=AL.split("").filter(function(c){return code.indexOf(c)<0}),cs=code.join("");
-  var rows=shuf([cs,cs,cs,pick(others,5),pick(others,3),pick(others,4),pick(others,4),pick(others,3),pick(others,3)]);
+  if(cs=="FRANK"){var kr=shuf([cs,cs,cs,"KASP","RZ","YK","KAS","ZYK","SPRZ"]);return {code:cs,wheels:wheels,rows:kr,kasp:[kr.indexOf("KASP"),kr.indexOf("RZ"),kr.indexOf("YK")]}}
+  var rows=shuf([cs,cs,cs,pick(others,2),pick(others,3),pick(others,4),pick(others,4),pick(others,3),pick(others,3)]);
   return {code:cs,wheels:wheels,rows:rows}}
- return {code:"MYRTE",wheels:["YABC","XVMD","SMNO","CDEF","KRGH"].map(String),rows:["MYRTE","MYRTE","MYRTE","BDGHJ","FLN","UWZQ","IPOA","BDF","HJL"]}}
-function ok(o){try{return o&&typeof o.code=="string"&&/^[A-Z]{5}$/.test(o.code)&&o.wheels&&o.wheels.length==5&&o.wheels.every(function(w,i){return /^[A-Z]{4}$/.test(w)&&w.indexOf(o.code[i])>=0})&&o.rows&&o.rows.length==9&&o.rows.every(function(r){return /^[A-Z]{3,5}$/.test(r)})}catch(e){return false}}
+ return {code:"MYRTE",wheels:["YABC","XVMD","SMNO","CDEF","KRGH"].map(String),rows:["MYRTE","MYRTE","MYRTE","BD","FLN","UWZQ","IPOA","BDF","HJL"]}}
+function ok(o){try{return o&&typeof o.code=="string"&&/^[A-Z]{5}$/.test(o.code)&&o.wheels&&o.wheels.length==5&&o.wheels.every(function(w,i){return /^[A-Z]{4}$/.test(w)&&w.indexOf(o.code[i])>=0})&&o.rows&&o.rows.length==9&&o.rows.every(function(r){return /^[A-Z]{2,5}$/.test(r)})&&(o.code!="FRANK"||(o.kasp&&o.kasp.length==3&&o.kasp.map(function(k){return o.rows[k]}).join("")=="KASPRZYK"))}catch(e){return false}}
+function special(){try{return localStorage.getItem("escapeLbFix1")||""}catch(e){return ""}}
+function want(){var sp=special();if(sp)return sp;var pc="";try{pc=(localStorage.getItem("escapePasscode1")||"").toUpperCase()}catch(e){}return pc&&pc!="KASPRZYK"?"FRANK":""}   /* every game without a custom chest code and without KASPRZYK as its passcode uses FRANK */
 window.TileBank.lbSetup=function(){
  if(mem)return mem;
- try{var o=JSON.parse(localStorage.getItem(KEY));if(ok(o))return mem=o}catch(e){}
- mem=gen();try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}return mem};
+ var sp=want();
+ try{var o=JSON.parse(localStorage.getItem(KEY));if(ok(o)&&(sp?o.code==sp:o.code!="FRANK"||!localStorage.getItem("escapePasscode1")))return mem=o}catch(e){}
+ mem=gen(sp||null);try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}return mem};
 })();
 
 /* ---- Final bonus puzzle: signalled by a glowing birdcage with a spinning Quincy diamond ---- */
@@ -957,3 +1062,49 @@ mark();setInterval(mark,500);window.addEventListener("pagehide",mark);
 var sf=TB.setFlag;if(sf)TB.setFlag=function(k,v){var r=sf.apply(this,arguments);mark();return r};
 TB.statUv=function(key){try{var s=get();s.uv=s.uv||[];if(s.uv.indexOf(key)<0){s.uv.push(key);put(s)}}catch(e){}};
 })();
+
+/* Pusheen swap loader (Lucy/Auggie/Trudy game only) */
+(function(){try{if(localStorage.getItem("escapePusheen1")!=="1")return;var cs=document.currentScript,b=cs&&cs.src?cs.src.replace(/tilebank\.js(\?.*)?$/,""):"";window.PUBASE=b;document.write('<script src="'+b+'pu.js"><\/script>')}catch(e){}})();
+
+
+/* ---- the wine bottle / gramophone / mahjong compass / chess scroll sequence: ways back in at every stage ----
+   the compass is a banked item from the moment it has been reached until it is solved; a compass pop-up sits on the virtual mahjong board during that time;
+   once the compass is solved, a scroll pop-up sits on the chess table until the scroll has been passed (the stags seal) */
+(function(){
+if(window.__seqSync)return;window.__seqSync=1;
+var ROOT=(function(){try{var sc=document.querySelector('script[src$="tilebank.js"]');return sc?sc.src.replace(/tilebank\.js([?#].*)?$/,""):""}catch(e){return""}})();
+var ICON="data:image/jpeg;base64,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";
+function bv(){try{return JSON.parse(localStorage.getItem("bottle-v3")||"{}")||{}}catch(e){return{}}}
+function fl(k){try{return !!((JSON.parse(localStorage.getItem("escapeItems1")||"{}").flags||{})[k])}catch(e){return false}}
+function stage(){var st=bv(),sealed=Array.isArray(st.s)&&st.s.indexOf(3)>=0;return{sealed:sealed,compass:!sealed&&fl("compassSeen")&&!st.c,scroll:!sealed&&!!st.c}}
+function sync(){try{var T=window.TileBank;if(!T||!T.syncSeqItem)return;T.syncSeqItem("compass","Compass",ICON,stage().compass)}catch(e){}popSync()}
+/* ---- the pop-up ---- */
+var KIND=/\/mj\/(index\.html)?$/.test(location.pathname)?"compass":/\/chess\/(index\.html)?$/.test(location.pathname)?"scroll":"";
+var CFG={compass:{title:"Compass",href:ROOT+"compass/index.html?from=bank",em:"Click to take out the compass"},scroll:{title:"Scroll",href:ROOT+"gr/index.html#scroll",em:"Click to unfurl the scroll"}}[KIND],win=null,away=false;
+function css(){if(document.getElementById("sqStyle"))return;var st=document.createElement("style");st.id="sqStyle";st.textContent="#sqWin{position:fixed;right:12px;bottom:84px;z-index:9150;width:min(260px,calc(100vw - 24px));height:118px;display:flex;flex-direction:column;background:#0d0a08f2;border:1px solid #c9a45c;border-radius:6px;box-shadow:0 10px 34px #000c;font-family:Georgia,serif;color:#e9dcc3;overflow:hidden;transition:width .9s cubic-bezier(.2,.7,.2,1),height .9s cubic-bezier(.2,.7,.2,1)}"+
+"#sqWin .sqH{display:flex;align-items:center;gap:8px;padding:6px 8px;background:linear-gradient(#2a1d14,#1b1410);border-bottom:1px solid #c9a45c66}#sqWin .sqH span{flex:1;font:700 12px Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#c9a45c;white-space:nowrap}#sqWin .sqH .tbBtn{padding:4px 10px;font-size:12px}"+
+"#sqWin .sqB{all:unset;box-sizing:border-box;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;cursor:pointer;color:#c9a45c;background:#000}#sqWin .sqB em{font:italic 13px Georgia,serif;letter-spacing:.05em}#sqWin .sqB:hover .sqS,#sqWin .sqB:focus-visible .sqS{filter:brightness(1.2) drop-shadow(0 0 8px #e0b25a)}"+
+"#sqWin .sqS{display:block;width:70%;height:34px;border-radius:17px;background:linear-gradient(#a98d5f,#efe0b8 30%,#e2cf9f 55%,#8e7344);box-shadow:0 4px 10px #000a,inset 6px 0 0 #7a6238,inset -6px 0 0 #7a6238;transition:filter .2s}"+
+"#sqWin.sqAway{width:62px;height:62px;cursor:pointer}#sqWin.sqAway .sqH{display:none}#sqWin.sqAway .sqB em{display:none}#sqWin.sqAway .sqS{width:44px;height:20px;border-radius:10px}";(document.head||document.documentElement).appendChild(st)}
+function mk(){css();var w=document.createElement("div");w.id="sqWin";w.setAttribute("role","dialog");w.setAttribute("aria-label",CFG.title);
+ var hd=document.createElement("div");hd.className="sqH";var ti=document.createElement("span");ti.textContent=CFG.title;hd.appendChild(ti);
+ var pa=document.createElement("button");pa.type="button";pa.className="tbBtn";pa.textContent="Put away";pa.onclick=function(e){e.stopPropagation();away=true;w.classList.add("sqAway");b.setAttribute("aria-label","Take the "+CFG.title.toLowerCase()+" out again")};hd.appendChild(pa);w.appendChild(hd);
+ var b=document.createElement("button");b.type="button";b.className="sqB";b.setAttribute("aria-label","Open the "+CFG.title.toLowerCase());b.innerHTML='<span class="sqS"></span><em>'+CFG.em+'</em>';
+ b.onclick=function(){if(away){away=false;w.classList.remove("sqAway");b.setAttribute("aria-label","Open the "+CFG.title.toLowerCase());return}location.href=CFG.href};
+ w.appendChild(b);document.body.appendChild(w);if(away)w.classList.add("sqAway");return w}
+function popSync(){if(!KIND||!document.body)return;var st=stage(),want=KIND=="compass"?st.compass:st.scroll;
+ if(want&&!win){win=mk()}else if(!want&&win){win.remove();win=null}}
+function go(){sync();setInterval(sync,1500);window.addEventListener("storage",sync)}
+if(document.body)go();else document.addEventListener("DOMContentLoaded",go);
+})();
+
+/* the tabs on the left (Notebook, Banked clues, Assistant tips, Seal bank) stack upward from the bottom corner, so that no two ever sit on top of each other */
+(function(){
+function stack(){try{var b=14,ids=["nbTab","atTab","ctTab","sbTab"];
+ ids.forEach(function(id){var e=document.getElementById(id);if(!e||!e.getClientRects().length)return;
+  e.style.setProperty("bottom",b+"px","important");b+=e.offsetHeight+10})}catch(e){}}
+setInterval(stack,300);window.addEventListener("resize",stack);stack()})();
+
+/* remember the page the player came from when they go to the tile racks, so that the racks' Back button returns there */
+(function(){try{if(/\/rack\/[^\/]*$/.test(location.pathname))return;
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a)return;var h=a.href||"";if(/\/rack\/index\.html(#.*)?$/.test(h)){try{sessionStorage.setItem("escapeRackFrom1",location.href)}catch(x){}}},true)}catch(e){}})();

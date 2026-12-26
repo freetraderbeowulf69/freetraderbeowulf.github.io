@@ -20,7 +20,7 @@ svg.wide{max-width:min(100%,calc((100vh - 70px)*1.2))}
 #tSky{position:absolute;inset:0;pointer-events:none}#tSky .ring{position:absolute;left:50%;top:50%;width:min(135vmax,1000px);height:min(135vmax,1000px);margin:calc(min(135vmax,1000px)/-2) 0 0 calc(min(135vmax,1000px)/-2);color:#c9a24b;opacity:.3;animation:tspin 360s linear infinite}
 @keyframes tspin{to{transform:rotate(360deg)}}.tstar{position:absolute;background:#f6e3aa;border-radius:50%;opacity:.3;animation:ttw 4s ease-in-out infinite}@keyframes ttw{0%,100%{opacity:.12;transform:scale(.8)}50%{opacity:.85;transform:scale(1.25)}}
 #vTitle svg.ph{position:relative;z-index:1;filter:drop-shadow(0 14px 30px #000c)}#vTitle:not(.hidden){display:flex;align-items:center;justify-content:center}
-.keyhot{animation:keyp 2.6s ease-in-out infinite}@keyframes keyp{0%,100%{fill:#ffd76a00}50%{fill:#ffd76a33}}.keyglow{opacity:.15;animation:keyg 2.6s ease-in-out infinite;mix-blend-mode:multiply}@keyframes keyg{0%,100%{opacity:.12;transform:scale(.9)}50%{opacity:.72;transform:scale(1.06)}}.keyglow{transform-box:fill-box;transform-origin:center}
+.keyhot{animation:keyp 2.6s ease-in-out infinite}@keyframes keyp{0%,100%{fill:#ffd76a00}50%{fill:#ffd76a00}}.keyglow{opacity:.15;animation:keyg 2.6s ease-in-out infinite;mix-blend-mode:multiply}@keyframes keyg{0%,100%{opacity:.12;transform:scale(.9)}50%{opacity:.72;transform:scale(1.06)}}.keyglow{transform-box:fill-box;transform-origin:center}
 .hot:hover,.hot:focus{fill:#ffd76a26;stroke-width:6;outline:none}
 #vRoom.intro .hot,#vRoom.intro #aLeft{display:none}#vRoom:not(.intro) .wel{display:none}
 .arrows{opacity:0;pointer-events:none;transition:opacity 1.2s ease}

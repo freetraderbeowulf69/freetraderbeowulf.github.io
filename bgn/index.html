@@ -141,7 +141,7 @@ var cur="room",box={};
 function mk(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
 function build(name){var v=VIEWS[name],d=document.createElement("div");d.className="view hidden";d.id="v_"+name;
  var bar=document.createElement("div");bar.className="bar";
- if(v.back){var b=v.back[1].indexOf(".")>0?document.createElement("a"):document.createElement("button");
+ if(v.back){var b=v.back[1].indexOf(".")>=0?document.createElement("a"):document.createElement("button");
   if(b.tagName=="A"){b.className="roomlink";b.href=v.back[1]}else{b.onclick=function(){show(v.back[1])}}
   b.innerHTML=v.back[0];bar.appendChild(b)}
  d.appendChild(bar);if(v.custom){v.custom(d);root.appendChild(d);box[name]={d:d,im:null,g:null,v:v};return}

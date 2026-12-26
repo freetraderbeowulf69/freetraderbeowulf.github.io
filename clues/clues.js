@@ -15,7 +15,7 @@
      missing:A|B  at least one of these tiles is NOT banked yet                         tiles>=N  / tiles<=N   how many tiles are banked
      sheets       the reference sheets have been banked                                taken:ID  a clue (thread.tier, e.g. "uv.1") has been taken
      seen:PREFIX  the player has visited a page or view whose key starts with PREFIX. Keys look like "dir/", "dir/#view" or "dir/file.html" (see seenKey)
-     seenre:REGEX the same, matched with a regular expression                                found:ID  a chest has been found (lightbox | animal | cipher | whale), banked or not
+     seenre:REGEX the same, matched with a regular expression                                found:ID  a chest has been found (lightbox | animal | cipher | whale), banked or not          banked:ID  a chest has been banked (same ids)
      paintings>=N / paintings<=N  how many of the three portrait puzzles have a correct answer (and so a seal)
      jigflipped   a whole five-piece strip of the jigsaw has been turned over to show its letters
      chests>=N / chests<=N  how many of the three hidden chests (lightbox, animal, cipher) have been found
@@ -47,7 +47,8 @@
   function hasSeen(prefix) { return seenList().some(function (k) { return k.indexOf(prefix) === 0; }); }
   function hasSeenRe(re) { var r = new RegExp(re); return seenList().some(function (k) { return r.test(k); }); }
   var CHEST_SEEN = { lightbox: "^(fc/#(inner|lbclose|lbnote)|lb/)", animal: "^bc/#(chest|aopen)", cipher: "^chest/", whale: "^p1n/#(box|lock|open)" };
-  function chestFound(id) { var f = false; try { f = TB().hasChest(id); } catch (e) {} return f || hasSeenRe(CHEST_SEEN[id] || "$^"); }
+  /* a chest counts as found only once the player has BANKED it (so a clue never names a chest the player has not yet claimed) */
+  function chestFound(id) { var f = false; try { f = TB().hasChest(id); } catch (e) {} return f; }
   function paintingsSolved() { try { var st = JSON.parse(localStorage.getItem("seals-hub-v4") || "null"); return st && Array.isArray(st.s) ? st.s.filter(function (n, i, a) { return a.indexOf(n) === i; }).length : 0; } catch (e) { return 0; } }
   /* has the player flipped over all five pieces of one of the five-letter strips (the strips that spell the clear chest's code)? */
   function jigFlipped() { try { var o = JSON.parse(localStorage.getItem("puz-v3") || "null"); if (!o) return false; return [0, 1, 2].some(function (r) { return [0, 1, 2, 3, 4].every(function (i) { var p = o["p" + r + "_" + i]; return p && p[2] === 1; }); }); } catch (e) { return false; } }
@@ -165,14 +166,14 @@
       custom: function (c, word, done, back) { return starsFlow(c, word, done, back); } },
     { id: "anna", area: "Anna’s code", label: "Anna’s code", when: ["flag:whoAreYou", "!flag:chestOpen"], tiers: TD(),
       custom: function (c, word, done, back) { return annaFlow(c, word, done, back); } },
-    { id: "veritas", area: "The “Veritas” chest", label: "The “Veritas” chest", when: ["seenre:^(fc/#(inner|chest|chestclose|lock)|chest/)"], hide: ["flag:chestOpen"], tiers: [
+    { id: "veritas", area: "The “Veritas” chest", label: "The “Veritas” chest", when: ["banked:cipher|zodiac"], hide: ["flag:chestOpen"], tiers: [
       { when: ["!flag:chestNoteSeen"], text: "Can you open a thing you haven’t properly inspected?" } ] },
-    { id: "clearchest", area: "The clear chest", label: "The clear chest", when: ["seenre:^(fc/#(inner|lbclose|lbnote)|lb/)"], hide: ["flag:lightboxOpen", "taken:clearchest.2"], tiers: [
+    { id: "clearchest", area: "The clear chest", label: "The clear chest", when: ["banked:lightbox"], hide: ["flag:lightboxOpen", "taken:clearchest.2"], tiers: [
       { opt: true, when: ["!seen:fc/#lbnote"], text: "You can see right through this chest! But have you looked *inside* it?" },
       { when: ["seen:fc/#lbnote", "!jigflipped"], text: "Seems like you have all the pieces you need. If you need help putting them together, give me another word. I love a good puzzle." } ] },
     { id: "jigsaw", area: "Jigsaw puzzle", label: "Jigsaw puzzle", when: ["taken:clearchest.2"], hide: ["flag:lightboxOpen"], tiers: [{ todo: true }],
       action: { ask: "Exchange clue for help with jigsaw puzzle?", log: "I put five more of the jigsaw pieces together for you.", intro: "Great. Give me one second…(I’m good at puzzles)", go: "puz/index.html#jigassist" } },
-    { id: "zlock", area: "The zodiac lock", label: "The zodiac lock", when: ["flag:animalChestOpen", "seenre:^fc/#(chestclose|lock|slid|chestopen)"], hide: ["flag:zodiacHelp", "flag:zodiacLock"], tiers: [{ todo: true }],
+    { id: "zlock", area: "The zodiac lock", label: "The zodiac lock", when: ["flag:animalChestOpen", "banked:zodiac", "seenre:^fc/#(chestclose|lock|slid|chestopen)"], hide: ["flag:zodiacHelp", "flag:zodiacLock"], tiers: [{ todo: true }],
       custom: function (c, word, done, back) { return zlockFlow(c, word, done, back); },
       _old: { ask: "Care for help with this one? Happy to do it. Just give me your word…", yes: "Exchange word for help with zodiac lock", no: "Not now",
         log: "Excellent. Sure enough, six animals that appear on this lock still remain on the loose. But I’ve tagged them throughout this room. Should be easy enough to find them…if you know where to look.",
@@ -327,6 +328,7 @@
     else if (c.indexOf("seen:") === 0) r = hasSeen(c.slice(5));
     else if (c.indexOf("seenre:") === 0) r = hasSeenRe(c.slice(7));
     else if (c.indexOf("found:") === 0) r = chestFound(c.slice(6));
+    else if (c.indexOf("banked:") === 0) { r = c.slice(7).split("|").some(function (id) { try { return TB().hasChest(id); } catch (e) { return false; } }); }
     else if ((m = c.match(/^chests(>=|<=)(\d+)$/))) r = m[1] === ">=" ? chestsFound() >= +m[2] : chestsFound() <= +m[2];
     else if (c.indexOf("taken:") === 0) r = taken().indexOf(c.slice(6)) >= 0;
     else if (c.indexOf("ls:") === 0) { try { r = !!localStorage.getItem(c.slice(3)); } catch (e) { r = false; } }          /* a plain saved key exists (e.g. the chess table: a knight has taken a king) */

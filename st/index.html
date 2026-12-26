@@ -324,7 +324,14 @@ return (function () {
   var ANS_FULL = {"s": "ig+0TwY1CgaaiXFl1dyulg==", "items": [{"i": "CPlC7ChADO05GXbY", "c": "gVu6F+Ypy9o9PjlwPf7UUhOd"}]};                              // "Anna Cabot Lowell Quincy", kept scrambled
   var ANS_SHORT = {"s": "QHQmt1Igoaj1XdNoylGJFg==", "items": [{"i": "/PmyLa93XTa3G5PW", "c": "hN0aHZczxRVTAmUBHqXdJ0j9"}, {"i": "E9QxLvNjKht0mVY/", "c": "twdesxdYR+16M8j4sAIZ3gaB"}, {"i": "zgieWJFvKU0bB2ch", "c": "MvMsL1Naz8zFsU5WozAJXmCH"}, {"i": "R4l2svBUyuQvsJgL", "c": "wqWApMfsZ8Sw7kFaagkZZ9O6"}]};                             // the shorter ways of saying it, kept scrambled (every answer needs the seals in order)
   var NEED = "answer";                            // a right answer turns the seals over, but no answer counts until the seals are in the right order
-  var NUMS = ["3", "6", "7"];                     // shown on the backs of the seals, left to right
+  var NUMS = (function () {                        // shown on the backs of the seals, left to right: the DIARY code of this game (standard 367)
+    try {
+      var cc = JSON.parse(localStorage.getItem("escapeCodes1") || "null");
+      var d = cc && cc.d ? String(cc.d) : (localStorage.getItem("escapeKip1") == "1" ? "330" : "367");
+      if (/^\d{3}$/.test(d)) return d.split("");
+    } catch (e) {}
+    return ["3", "6", "7"];
+  })();
   var NEXT_URL = "";                              // the page that follows once everything is right
   var $ = function (id) { return root.getElementById(id); };
   var board = $("board"), stage = $("stage"), hint = $("hint"), go = $("go"), note = $("note"), cues = [$("cueTop")], entry = $("entry"), input = $("ans"), send = $("send"), msg = $("msg");

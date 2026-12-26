@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pick a card</title>
+<style>
+:root{--bg:#1b1410;--ink:#e9dcc3;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+.view{max-width:1100px;margin:0 auto;padding:12px 16px 40px}
+a.roomlink{display:inline-block;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font-size:12px;border-radius:3px;text-decoration:none}
+a.roomlink:hover{background:#c9a45c22}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:14px}
+svg.ph{width:100%;height:auto;display:block;margin:0 auto;max-width:min(100%,calc((100vh - 70px)*1.333))}
+.hot{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0;cursor:pointer;transition:all .2s;stroke-linejoin:round}
+.hot:hover,.hot:focus{fill:#ffd76a30;stroke-width:8;outline:none}
+</style></head><body>
+<div class="view">
+ <div class="bar"><a class="roomlink" href="../index.html#room">&larr; Back to the room</a></div>
+ <svg class="ph" viewBox="0 0 2576 1932"><image href="fan.jpg" width="2576" height="1932"/>
+<polygon class="hot" id="hDeck" tabindex="0" role="link" aria-label="Look through the deck" points="2575,912 2544,902 2393,804 2379,788 2370,754 2326,735 2312,694 1870,504 1669,453 1591,447 1552,424 1403,416 1385,395 1338,392 1014,439 651,590 446,705 358,781 290,816 255,849 173,901 72,997 51,1046 515,1534 535,1538 753,1355 1001,1198 1190,1119 1311,1090 1480,1117 1699,1177 1809,1228 2141,1438 2208,1439 2556,953 2575,947"/></svg>
+</div>
+<script>
+function go(){location.href="deck.html"}
+[].forEach.call(document.querySelectorAll(".hot"),function(c){c.addEventListener("click",go);c.addEventListener("keydown",function(k){if(k.key=="Enter"||k.key==" "){k.preventDefault();go()}})});
+</script><script src="../tilebank.js"></script></body></html>

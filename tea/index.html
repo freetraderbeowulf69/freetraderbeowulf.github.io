@@ -1,0 +1,98 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Tea Tray</title>
+<meta name="claude:search" content="The tea tray on the robe wall: a butter dish, a honey pot, a mortar of sea salt, a wooden tea jar and a corked vial of water, each with a riddle on a note. Open the butter dish and bank the tile hidden beneath it; pour the vial into the glass and drink.">
+<style>
+:root{--bg:#1b1410;--ink:#e9dcc3;--gold:#c9a45c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Georgia,serif}
+button,a.roomlink{display:inline-block;background:none;border:1px solid var(--gold);color:var(--gold);padding:5px 12px;font:inherit;font-size:12px;cursor:pointer;border-radius:3px;text-decoration:none}
+.view{max-width:1100px;margin:0 auto;padding:12px 16px 40px}.hidden{display:none}
+.bar{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+svg.ph{width:100%;height:auto;display:block;margin:0 auto}
+.hot{fill:#ffd76a00;stroke:#ffd76a;stroke-width:0;cursor:pointer;transition:all .2s;stroke-linejoin:round}
+.hot:hover,.hot:focus{fill:#ffd76a26;stroke-width:6;outline:none}
+#tip{position:fixed;z-index:5;pointer-events:none;background:#1b1410ee;border:1px solid var(--gold);color:var(--ink);padding:4px 10px;border-radius:3px;font:italic 14px Georgia,serif;opacity:0;transition:opacity .12s;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:rgba(10,6,4,.94);border:1px solid #d1a94c;color:#f3e6bf;font-style:italic;font-size:19px;padding:12px 24px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:20;max-width:90vw;text-align:center}#toast.on{opacity:1}
+#pop{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(8,4,2,.55)}#pop.on{display:flex}
+#pbox{background:linear-gradient(#f1e3bd,#e3cf9c);color:#2a1a0c;border:2px solid #8d6a2c;border-radius:10px;box-shadow:0 10px 40px #000a,inset 0 0 40px #b8923a55;padding:22px 30px 20px;min-width:280px;max-width:90vw;text-align:center;font-family:Georgia,serif}
+#pbox h3{margin:0 0 14px;font-size:21px;font-style:italic;font-weight:normal}
+#pbox .opts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#pbox button{border:1px solid #6b4a1c;background:#f8edcf;color:#2a1a0c;font:italic 18px Georgia,serif;padding:7px 18px;border-radius:4px;cursor:pointer}#pbox button:hover{background:#fff6dc;box-shadow:0 0 8px #c9a45c}
+#pbox .msg{margin-top:12px;min-height:24px;font-style:italic;color:#7a1f14;font-size:17px}
+#pbox svg.ink{width:96px;height:80px;display:block;margin:0 auto 4px}#pbox svg.ink path{fill:none;stroke:#1d1a2b;stroke-width:9;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:140;stroke-dashoffset:140;animation:inkd .7s .1s ease-out forwards}@keyframes inkd{to{stroke-dashoffset:0}}
+#pbox .x{position:absolute}
+</style></head><body>
+<div id="app"></div><div id="pop" role="dialog" aria-modal="true"><div id="pbox"></div></div><div id="tip"></div><div id="toast" role="status" aria-live="polite"></div>
+<script src="../tilebank.js"></script>
+<script>
+(function(){
+var NS="http://www.w3.org/2000/svg",app=document.getElementById("app"),VIEWS={},tip=document.getElementById("tip"),toast=document.getElementById("toast"),tt=0;
+var IMGS={tray:[2000,1500],jar_closed:[1500,2000],tea_open:[1500,2000],bottle:[1500,2000],honey_closed:[2000,1500],honey_open:[2000,1500],salt:[2000,1500],butter_closed:[2000,1500],butter_tile:[2000,1500],butter_empty:[2000,1500],vial_full:[1659,2212],glass_full:[2000,1500],glass_empty:[2000,1500]};
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function say(t){toast.textContent=t;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("on")},3200)}
+function show(v){for(var k in VIEWS)VIEWS[k].classList.toggle("hidden",k!=v);window.scrollTo(0,0);tip.style.opacity=0;toast.classList.remove("on");try{history.replaceState(null,"",v=="tray"?location.pathname:"#"+v)}catch(e){}}
+function view(id,backTo){var d=document.createElement("div");d.className="view hidden";d.id="v_"+id;var b=document.createElement("div");b.className="bar";
+ if(!backTo){var a=document.createElement("a");a.className="roomlink";a.href="../side/index.html";a.innerHTML="&larr; Back";b.appendChild(a)}else{var x=document.createElement("button");x.type="button";x.innerHTML="&larr; Back";x.onclick=function(){show(backTo)};b.appendChild(x)}
+ d.appendChild(b);var d2=IMGS[id],s=el("svg",{"class":"ph",viewBox:"0 0 "+d2[0]+" "+d2[1]});s.style.maxWidth="min(100%,calc((100vh - 70px)*"+(d2[0]/d2[1]).toFixed(3)+"))";
+ el("image",{href:id+".jpg",width:d2[0],height:d2[1]},s);d.appendChild(s);app.appendChild(d);VIEWS[id]=d;return s}
+function spot(s,id,label,polys,fn,tt2){var out=[];polys.forEach(function(pts,i){var p=el("polygon",{"class":"hot",id:id+(i?"_"+i:""),tabindex:0,role:"button","aria-label":label,points:pts},s);
+ p.addEventListener("click",fn);p.addEventListener("keydown",function(e){if(e.key=="Enter"||e.key==" "){e.preventDefault();fn()}});
+ if(tt2){p.addEventListener("mousemove",function(e){tip.textContent=tt2;tip.style.left=(e.clientX+14)+"px";tip.style.top=(e.clientY+16)+"px";tip.style.opacity=1});p.addEventListener("mouseleave",function(){tip.style.opacity=0})}out.push(p)});return out}
+var T={"butter": ["436,600 500,570 880,570 910,660 910,800 840,860 520,840 460,740", "780,830 960,804 990,864 820,884", "330,910 430,910 430,990 344,996"], "honey": ["1006,510 1080,436 1320,424 1400,520 1400,680 1280,770 1120,780 1020,660", "1300,510 1490,370 1520,400 1340,536"], "bottle": ["1400,740 1480,600 1540,430 1550,280 1660,270 1660,460 1590,800 1480,850 1400,790", "1530,910 1760,924 1760,1010 1550,996"], "jar": ["1104,910 1200,816 1440,810 1540,940 1530,1140 1440,1240 1200,1250 1110,1140"], "salt": ["430,980 520,860 740,850 810,940 790,1090 680,1156 520,1120 436,1040", "380,1180 444,1130 1044,1240 1010,1400 400,1210"]};
+
+var pop=document.getElementById("pop"),pbox=document.getElementById("pbox"),popT=0;
+function closePop(){pop.classList.remove("on");clearTimeout(popT)}
+pop.addEventListener("click",function(e){if(e.target===pop)closePop()});
+document.addEventListener("keydown",function(e){if(e.key=="Escape")closePop()});
+function popAsk(title,opts,onPick){pbox.innerHTML="";var h=document.createElement("h3");h.innerHTML=title;pbox.appendChild(h);var o=document.createElement("div");o.className="opts";pbox.appendChild(o);var m=document.createElement("div");m.className="msg";pbox.appendChild(m);
+ opts.forEach(function(t){var b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=function(){onPick(t,m)};o.appendChild(b)});pop.classList.add("on");o.firstChild.focus()}
+function inkCheck(word){pbox.innerHTML='<svg class="ink" viewBox="0 0 96 80"><path d="M10 44 C20 50 28 60 36 70 C50 44 70 22 88 8"/></svg><h3 style="margin:6px 0 0">'+word+'</h3>';clearTimeout(popT);popT=setTimeout(closePop,2400)}
+function quiz(title,opts,right){popAsk(title,opts,function(t,m){if(t==right)inkCheck(t);else m.textContent="Sorry, try again."})}
+function drank(){return TileBank.flag("tea:drank")}
+function vialGo(){show(drank()?"bottle":"vial_full")}
+var t=view("tray");
+spot(t,"hButter","The butter dish",T.butter,function(){show("butter_closed")},"Open butter dish?");
+spot(t,"hHoney","The honey pot",T.honey,function(){show("honey_closed")},"Open pot?");
+spot(t,"hBottle","The vial",T.bottle,vialGo,"Pour into glass?");
+spot(t,"hJar","The wooden jar",T.jar,function(){show("jar_closed")},"Smell loose leaf?");
+spot(t,"hSalt","The mortar of sea salt",T.salt,function(){show("salt")},"Take a pinch?");
+// honey
+var hc=view("honey_closed","tray");spot(hc,"hHoneyLid","Lift the lid",["380,600 480,380 680,208 820,200 940,300 1140,440 1208,600 1000,780 520,760"],function(){show("honey_open")},"Open pot?");
+view("honey_open","honey_closed");
+// wooden jar
+var jc=view("jar_closed","tray");spot(jc,"hJarLid","Lift the lid",["352,640 450,600 600,600 780,650 1000,700 1250,770 1256,930 1000,1030 540,1040 360,940"],function(){show("tea_open")},"Smell loose leaf?");
+var to=view("tea_open","jar_closed");
+
+view("bottle","tray");view("salt","tray");
+// vial: full vial -> pour -> full glass -> drink -> empty glass -> back to the vial with its note
+var vf=view("vial_full","tray");
+function noteGo(n,b){return function(){location.href="notes.html?n="+n+"&b="+b}}
+spot(vf,"hVialNote","Read the note",["130,1545 1235,1755 1235,1965 30,1745"],noteGo("vial","vial_full"),"Read the note");
+var POUR=["610,320 905,330 915,640 895,720 880,800 830,900 830,1000 850,1200 870,1330 865,1450 865,1600 800,1700 640,1690 500,1580 470,1480 520,1400 580,1300 600,1000 570,880 550,760 590,690 600,640"];
+spot(vf,"hVial","The vial",POUR,function(){show("glass_full")},"Pour into glass?");
+var gf=view("glass_full","vial_full");
+spot(gf,"hGlassFull","The full glass",["506,63 1121,63 1148,452 1148,705 1067,859 907,904 907,1150 1000,1190 1062,1320 1030,1420 880,1472 760,1440 705,1320 740,1190 824,1150 824,904 633,868 534,751 497,452"],function(){TileBank.setFlag("tea:drank",true);show("glass_empty");clearTimeout(gt);gt=setTimeout(function(){if(!VIEWS.glass_empty.classList.contains("hidden"))show("bottle")},3600)},"drink water?");
+var ge=view("glass_empty","vial_full"),gt=0;
+(function(){var g=el("g",{},ge);el("rect",{x:560,y:130,width:880,height:200,rx:20,fill:"rgba(10,6,4,.82)",stroke:"#d1a94c","stroke-width":4},g);var x=el("text",{x:1000,y:262,"text-anchor":"middle",fill:"#f3e6bf","font-size":100,"font-style":"italic","font-family":"Georgia,serif"},g);x.textContent="Refreshing!";g.style.pointerEvents="none"})();
+ge.addEventListener("click",function(){clearTimeout(gt);show("bottle")});
+
+// butter dish
+function tileTaken(){if(TileBank.has("butter-tile"))TileBank.setFlag("took:butter-tile",true);return TileBank.flag("took:butter-tile")}
+var bc=view("butter_closed","tray");
+spot(bc,"hButterLid","Open butter dish?",["512,520 600,480 1540,480 1608,600 1592,800 1488,944 620,960 540,860"],function(){show(tileTaken()?"butter_empty":"butter_tile")},"Open butter dish?");
+var bt=view("butter_tile","butter_closed"),be=view("butter_empty","butter_closed");
+spot(bt,"hTile","Scrabble tile",["1170,850 1330,815 1400,905 1215,948"],function(){TileBank.offer("butter-tile",TileBank.randLetter("butter-tile"))});
+
+// identify / smell / taste
+var SALTPOLY=["810,600 1000,520 1250,560 1370,700 1300,860 1150,900 900,890 810,760"];
+spot(VIEWS.salt.querySelector("svg"),"hSaltId","Identify substance",SALTPOLY,function(){quiz("Identify substance?",["Sugar","Salt","Something illegal"],"Salt")},"Identify substance?");
+spot(to,"hLeaves","Loose leaf tea",["330,1000 450,880 700,830 950,820 1080,900 1090,1020 1000,1130 700,1160 450,1120"],function(){quiz("Smells like\u2026",["Coffee","Tea","Tobacco"],"Tea")},"smell leaves");
+var BUTTERPAT="610,700 700,620 860,590 1000,640 1030,740 980,880 840,940 700,930 620,840";
+function taste(){popAsk("What vitamin <em>am</em> I highest in?",["Vitamin D","Vitamin A","Vitamin E","Calcium"],function(t,m){if(t=="Vitamin A")inkCheck(t);else m.textContent=t=="Calcium"?"Not a vitamin!":"Sorry, try again."})}
+spot(bt,"hButterPat","Butter",[BUTTERPAT],taste,"What vitamin am I highest in?");spot(be,"hButterPat2","Butter",[BUTTERPAT],taste,"What vitamin am I highest in?");
+if(TileBank.onChange)TileBank.onChange(function(){if(!VIEWS.butter_tile.classList.contains("hidden")&&tileTaken())show("butter_empty")});
+/* the riddle notes: each links to the notes page (the oval of notes on the green background), with that note framed; Back returns here */
+[["bottle","vial","140,1395 1110,1545 1115,1745 30,1600"],["salt","salt","520,900 1660,1140 1650,1440 415,1150"],["butter_closed","butter","400,1015 1705,1075 1710,1310 370,1285"],["butter_tile","butter","375,1075 1760,1110 1805,1365 345,1335"],["butter_empty","butter","375,1075 1760,1110 1805,1365 345,1335"],["honey_closed","honey","330,880 1245,870 1215,1130 1130,1175 380,1105"],["honey_open","honey","355,968 1290,990 1240,1170 1120,1310 640,1315 470,1245"],["jar_closed","jar","370,1040 1195,1110 1150,1440 1100,1495 385,1340"],["tea_open","jar","175,1115 1225,1195 1160,1560 1100,1600 215,1470"]].forEach(function(n){spot(VIEWS[n[0]].querySelector("svg"),"hNote_"+n[0],"Read the note",[n[2]],noteGo(n[1],n[0]),"Read the note")});
+var h=location.hash.slice(1);if(h=="butter_tile"&&tileTaken())h="butter_empty";show(VIEWS[h]?h:"tray");
+})();
+</script></body></html>

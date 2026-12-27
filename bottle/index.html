@@ -307,7 +307,7 @@ function lt(){try{return JSON.parse(localStorage.getItem("lockTries1")||"{}")}ca
 function wineBad(){return lt().wine||0}
 function WLM(){var s=Math.max(0,Math.ceil(((lt().wineT||0)-Date.now())/1000));return WM[2]+" ("+Math.floor(s/60)+":"+("0"+s%60).slice(-2)+")"}
 var wtm=null;function wtick(){if(wineLocked()&&!isOpen()){if(!wtm)wtm=setInterval(wtick,500);msg.textContent=WLM()}else if(wtm){clearInterval(wtm);wtm=null;if(!isOpen())msg.textContent=""}}
-function wineWrong(){var o=lt();o.wine=(o.wine||0)+1;if(o.wine>=3)o.wineT=Date.now()+10*60000;try{localStorage.setItem("lockTries1",JSON.stringify(o))}catch(e){}if(o.wine>=3){setTimeout(wtick,0);return WLM()}return WM[o.wine-1]}
+function wineWrong(){var o=lt();if(o.wineT&&o.wineT<=Date.now()){o.wine=0;delete o.wineT}o.wine=(o.wine||0)+1;if(o.wine>=3)o.wineT=Date.now()+10*60000;try{localStorage.setItem("lockTries1",JSON.stringify(o))}catch(e){}if(o.wine>=3){setTimeout(wtick,0);return WLM()}return WM[o.wine-1]}
 function wineLocked(){return(lt().wineT||0)>Date.now()}
 function turn(i,d){vals[i]=(vals[i]+d+10)%10;draw();msg.textContent=wineLocked()?WLM():""}
 for(let i=0;i<3;i++){

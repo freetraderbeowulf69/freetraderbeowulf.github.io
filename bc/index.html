@@ -251,7 +251,7 @@ function lt(){try{return JSON.parse(localStorage.getItem("lockTries1")||"{}")}ca
 function ALk(){return (lt().animalT||0)>Date.now()}
 function ALM(){var s=Math.max(0,Math.ceil(((lt().animalT||0)-Date.now())/1000));return AM[2]+" ("+Math.floor(s/60)+":"+("0"+s%60).slice(-2)+")"}
 var atm=null;function atick(){if(ALk()){if(!atm)atm=setInterval(atick,500);if(!done)msg.textContent=ALM()}else if(atm){clearInterval(atm);atm=null;if(!done)msg.textContent=""}}
-function ANW(){var o=lt();o.animal=(o.animal||0)+1;if(o.animal>=3)o.animalT=Date.now()+12*60000;try{localStorage.setItem("lockTries1",JSON.stringify(o))}catch(e){}if(o.animal>=3){setTimeout(atick,0);return ALM()}return AM[o.animal-1]}
+function ANW(){var o=lt();if(o.animalT&&o.animalT<=Date.now()){o.animal=0;delete o.animalT}o.animal=(o.animal||0)+1;if(o.animal>=3)o.animalT=Date.now()+12*60000;try{localStorage.setItem("lockTries1",JSON.stringify(o))}catch(e){}if(o.animal>=3){setTimeout(atick,0);return ALM()}return AM[o.animal-1]}
 function turn(i,d){if(done)return;AV[i]=(AV[i]+d+10)%10;document.getElementById("abtn").classList.add("pulse");draw();msg.textContent=ALk()?ALM():""}
 function check(){if(AV.join("")==ACODE){done=true;try{TileBank.setFlag("animalChestOpen",true)}catch(e){}document.getElementById("alock").classList.add("aok");msg.textContent="Click! The lock springs open.";setTimeout(function(){show("aopen")},1800)}else{var am=ANW();if(AV.join("")==DCODE_&&!ALk())msg.innerHTML="Hm, that may be the code to <em>a</em> lock, but not for this one.";else msg.textContent=am}}
 for(let i=0;i<3;i++){var c=document.createElement("div");c.className="aw";c.tabIndex=0;c.setAttribute("role","spinbutton");c.setAttribute("aria-label","Wheel "+(i+1));

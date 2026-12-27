@@ -72,6 +72,7 @@ var rw=(localStorage.getItem("escapePlayerName1")||"").toLowerCase().replace(/\s
 if(isW)pr=["","JEESHERS",0,"TRUDY",0,0];
 for(var k in P)if(!pr&&P[k][0].indexOf(n)>-1)pr=P[k];
 if(!pr&&(function(q){return q=="madeleine delaney"||/^(madeleine|delaney)( (d|delaney))? (woods|w)$/.test(q)})(n))pr=["","NIGHTTOOTS",0,"SHAMS",0,0]; /* Madeleine Delaney Woods (any combination of the name): NIGHTTOOTS, SHAMS jigsaw code, everything else default */
+if(!pr&&n=="sam reiss")pr=["","LUCINDALACE",0,"SIMON",0,0]; /* Sam Reiss: LUCINDALACE passcode, SIMON jigsaw / clear chest code, everything else default */
 if(!pr&&n=="nathan gershengorn")pr=P.hg; /* Nathan Gershengorn: the Gershengorn game */
 if(!pr&&(function(q){var t=q.split(" "),k=0,i;if(!q)return false;for(i=0;i<t.length;i++){if(/^(gershengorn|marcucci|datta|warful|suraj)$/.test(t[i]))k++;else if(t[i]!="and")return false}return k>0})(n))pr=P.hg; /* Gershengorn / Marcucci / Datta / Warful / Suraj (alone or in any combination of names): HANGOVER, FRANK jigsaw, every other clue random but never the default */
 if(pr===P.mad||pr===P.hg)ls.setItem("escapeNoSex1","1");else ls.removeItem("escapeNoSex1"); /* Maddi Waskom never gets Sextans */
@@ -98,14 +99,14 @@ if(pr===P.hg){var r2={};try{r2=JSON.parse(ls.getItem("mjRound1"))||{}}catch(e){}
 else if(ls.getItem("escapeHgApplied1")){ls.removeItem("escapeCodes1");ls.removeItem("escapeHgApplied1")}
 if(pr&&pr[2])ls.setItem("escapeKip1","1");else ls.removeItem("escapeKip1");
 var DEFC=[]; /* "default code games": names of players whose run uses the original physical codes (the jigsaw code YARHR) */var fx=pr?pr[3]:(DEFC.indexOf(n)>-1?"YARHR":"");if(fx)ls.setItem("escapeLbFix1",fx);else ls.removeItem("escapeLbFix1");
-try{var o=JSON.parse(ls.getItem("escapeLbCode2"));if(o&&/^(PENNY|MCKNA|YARHR|PIPPY|BUTTS|TRUDY|WEDGE|SHAMS|MALTA)$/.test(o.code)&&o.code!=fx)ls.removeItem("escapeLbCode2")}catch(e){}
+try{var o=JSON.parse(ls.getItem("escapeLbCode2"));if(o&&/^(PENNY|MCKNA|YARHR|PIPPY|BUTTS|TRUDY|WEDGE|SHAMS|MALTA|SIMON)$/.test(o.code)&&o.code!=fx)ls.removeItem("escapeLbCode2")}catch(e){}
 if(isW){ls.setItem("escapeUvConst1","Orion");ls.setItem("escapeCodes1",JSON.stringify({a:"621",d:"406"}));ls.setItem("escapePusheen1","1");ls.setItem("escapeWalApplied1","1")}
 else if(ls.getItem("escapeWalApplied1")){ls.removeItem("escapeCodes1");if(!isM)ls.removeItem("escapePusheen1");ls.removeItem("escapeWalApplied1");if(ls.getItem("escapeUvConst1")=="Orion")ls.removeItem("escapeUvConst1")}
 var isG=(n=="gershengorn"||n=="nathan gershengorn"); /* Gershengorn: the whale chest wears a whale shark, and the UV constellation is both bears (FAT BEARS) */
 if(isG){ls.setItem("escapeUvConst1","Fat Bears");ls.setItem("escapeShark1","1");ls.setItem("escapeGApplied1","1")}else if(ls.getItem("escapeGApplied1")){if(ls.getItem("escapeUvConst1")=="Fat Bears")ls.removeItem("escapeUvConst1");ls.removeItem("escapeShark1");ls.removeItem("escapeGApplied1")}
 var isM=["maya and zinni","zinni and maya","maya and zinny","zinny and maya","maya and zinn","zinn and maya","ash and ember","ember and ash"].indexOf(n)>-1; /* Maya & Zinni / Ash & Ember: the Lowell & Elizabeth game plus the Pusheen swap */
 if(isM){ls.setItem("escapePusheen1","1");ls.setItem("escapeMzApplied1","1")}else if(ls.getItem("escapeMzApplied1")){if(!isW)ls.removeItem("escapePusheen1");ls.removeItem("escapeMzApplied1")}
-if(!pr&&/^(JUNEBUGGY?|DOOHICKEY|ARISTOTLE|ROOTOOTH|JEESHERS|DURANGO|DJLOBROW|ANTILLES|HANGOVER|NIGHTTOOTS|SARAHAISHA)$/.test(ls.getItem("escapePasscode1")||""))ls.removeItem("escapePasscode1")}catch(e){}})();
+if(!pr&&/^(JUNEBUGGY?|DOOHICKEY|ARISTOTLE|ROOTOOTH|JEESHERS|DURANGO|DJLOBROW|ANTILLES|HANGOVER|NIGHTTOOTS|SARAHAISHA|LUCINDALACE)$/.test(ls.getItem("escapePasscode1")||""))ls.removeItem("escapePasscode1")}catch(e){}})();
 var bank=[],listeners=[];
 function find(id){for(var i=0;i<bank.length;i++)if(bank[i].id==id)return bank[i];return null}
 function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&o.bank)bank=o.bank}catch(e){}try{repair()}catch(e){}}
@@ -500,7 +501,7 @@ function openMessage(o){if(!document.body)return;if(msgWin)return;try{localStora
 /* Bookmarks: a fourth bank; players can look at and rearrange the bookmarks they have found */
 /* Chests bank: the four chests the player has found; each opens the closed photo of that chest */
 var CKEY="escapeChests1",chestsL=[],cbTab,cbPanel;
-var CHEST_DEFS={lightbox:["The lightbox chest","fc/index.html#lbclose","fc/lb_close.jpg","lightboxOpen","lb/index.html","lb/open1.jpg"],animal:["The animal chest","bc/index.html#chest","bc/chest.jpg","animalChestOpen","bc/index.html#aopen","bc/ao_open.jpg"],whale:["The whale chest","p1n/index.html#box","p1n/box.jpg","whaleOpen","p1n/index.html#whale","p1n/box_open.jpg"],cipher:["The cipher chest","chest/index.html#v3","chest/closed.jpg","chestOpen","chest/index.html#v6","chest/open1.jpg"],zodiac:["The zodiac chest","fc/index.html#chestclose","fc/z_closed.jpg","zodiacLock","fc/index.html#chestopen","fc/z_open.jpg"]};
+var CHEST_DEFS={lightbox:["The clear chest","fc/index.html#lbclose","fc/lb_close.jpg","lightboxOpen","lb/index.html","lb/open1.jpg"],animal:["The animal chest","bc/index.html#chest","bc/chest.jpg","animalChestOpen","bc/index.html#aopen","bc/ao_open.jpg"],whale:["The whale chest","p1n/index.html#box","p1n/box.jpg","whaleOpen","p1n/index.html#whale","p1n/box_open.jpg"],cipher:["The “Veritas” chest","chest/index.html#v3","chest/closed.jpg","chestOpen","chest/index.html#v6","chest/open1.jpg"],zodiac:["The zodiac chest","fc/index.html#chestclose","fc/z_closed.jpg","zodiacLock","fc/index.html#chestopen","fc/z_open.jpg"]};
 var CHEST_ORDER=["lightbox","animal","whale","cipher","zodiac"];
 function cload(){try{var o=JSON.parse(localStorage.getItem(CKEY)||"null");if(o&&o.length)chestsL=o.filter(function(x){return x!="whale"})}catch(e){}}          /* the whale chest is never banked: its key is used on the chest itself, under painting 1 */
 function csave(){try{localStorage.setItem(CKEY,JSON.stringify(chestsL))}catch(e){}}

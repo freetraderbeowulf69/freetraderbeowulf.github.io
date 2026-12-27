@@ -231,7 +231,7 @@ function lt(){try{return JSON.parse(localStorage.getItem("lockTries1")||"{}")}ca
 function locked(){return(lt().diaryT||0)>Date.now()}
 function DLM(){var s=Math.max(0,Math.ceil(((lt().diaryT||0)-Date.now())/1000));return DM[2]+" ("+Math.floor(s/60)+":"+("0"+s%60).slice(-2)+")"}
 var dtm=null;function dtick(){if(locked()){if(!dtm)dtm=setInterval(dtick,500);if(!done)msg.textContent=DLM()}else if(dtm){clearInterval(dtm);dtm=null;if(!done)msg.textContent=""}}
-function wrong(){var o=lt();o.diary=(o.diary||0)+1;if(o.diary>=3)o.diaryT=Date.now()+12*60000;try{localStorage.setItem("lockTries1",JSON.stringify(o))}catch(e){}if(o.diary>=3){setTimeout(dtick,0);return DLM()}return DM[o.diary-1]}
+function wrong(){var o=lt();if(o.diaryT&&o.diaryT<=Date.now()){o.diary=0;delete o.diaryT}o.diary=(o.diary||0)+1;if(o.diary>=3)o.diaryT=Date.now()+12*60000;try{localStorage.setItem("lockTries1",JSON.stringify(o))}catch(e){}if(o.diary>=3){setTimeout(dtick,0);return DLM()}return DM[o.diary-1]}
 function draw(){els.forEach(function(o,i){var v=DV[i];o.cur.textContent=v;o.up.textContent=(v+9)%10;o.dn.textContent=(v+1)%10})}
 function turn(i,d){if(done)return;DV[i]=(DV[i]+d+10)%10;$("dbtn").classList.add("pulse");draw();msg.textContent=locked()?DLM():""}
 for(var i=0;i<3;i++)(function(i){var c=document.createElement("div");c.className="dw";c.tabIndex=0;c.setAttribute("role","spinbutton");c.setAttribute("aria-label","Wheel "+(i+1));

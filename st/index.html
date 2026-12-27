@@ -92,7 +92,7 @@ return (function () {
     return new TextDecoder().decode(pt);
   }
 
-  function curStar() { try { if (window.TileBank && TileBank.uvConst) return TileBank.uvConst(); } catch (e) {} var K = "escapeUvConst1", L = ["Sextans", "Lacerta", "Leo Minor", "Corona Borealis", "Corona Australis"], W = [40, 25, 18, 9, 8], v = ""; try { v = localStorage.getItem(K) || ""; } catch (e) {} if (L.indexOf(v) >= 0 || v == "Orion" || v == "Fat Bears") return v; var r = Math.random() * 100, i = 0; for (; i < W.length - 1; i++) { if (r < W[i]) break; r -= W[i]; } v = L[i]; try { localStorage.setItem(K, v); } catch (e) {} return v; }
+  function curStar() { try { if (window.TileBank && TileBank.uvConst) return TileBank.uvConst(); } catch (e) {} var K = "escapeUvConst1", L = ["Sextans", "Lacerta", "Leo Minor", "Corona Borealis", "Corona Australis"], W = [40, 25, 18, 9, 8], v = ""; try { v = localStorage.getItem(K) || ""; if (localStorage.getItem("escapeNoSex1") === "1") { L = L.slice(1); W = W.slice(1); if (v == "Sextans") v = ""; } } catch (e) {} if (L.indexOf(v) >= 0 || v == "Orion" || v == "Fat Bears") return v; var tw = 0, q; for (q = 0; q < W.length; q++) tw += W[q]; var r = Math.random() * tw, i = 0; for (; i < W.length - 1; i++) { if (r < W[i]) break; r -= W[i]; } v = L[i]; try { localStorage.setItem(K, v); } catch (e) {} return v; }
   async function solve(code) {
     if (curStar() === "Orion") {   /* the Walter game: Orion, Walter's constellation, Walter, Walter S. Barlow, poodle, the great poodle */
       var oc = String(code).toLowerCase().replace(/[\u2019']/g, "").replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
@@ -139,6 +139,7 @@ return (function () {
     btn.disabled = false;
     if (!res) {
       var hasUv = false; try { hasUv = !!(window.TileBank && TileBank.hasItem && TileBank.hasItem("uv-light")); } catch (e) {}
+      if (!hasUv) try { var ib = JSON.parse(localStorage.getItem("escapeItems1") || "null"); hasUv = !!(ib && ib.items && ib.items.some(function (it) { return it && it.id == "uv-light"; })); } catch (e) {}   /* this page does not load the item bank itself, so it reads the banked items directly */
       msg.textContent = hasUv ? "What does your light reveal in the sky?" : "Try again, daughter.";   /* anyone carrying the UV light gets pointed at the star chart */
       var el = $("entry"); el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake");
       return;

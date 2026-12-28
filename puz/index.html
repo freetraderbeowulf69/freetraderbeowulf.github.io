@@ -247,7 +247,7 @@ U("#vPieces svg");
 })();</script>
 <script>/*UVPATCH:b2*/(function(){function U(sel,o){var e=document.querySelector(sel);if(e&&window.TileBank&&TileBank.uv)TileBank.uv(e,o||{})}
 
-(function(){var sv=document.querySelector("#vPieces svg"),im=sv&&sv.querySelector("image");if(!sv||!im)return;
+(function(){var sv=document.querySelector("#vPieces svg.ph"),im=sv&&sv.querySelector("image");if(!sv||!im)return;
 var NS="http://www.w3.org/2000/svg",p=document.createElementNS(NS,"polygon");p.setAttribute("class","hot");p.setAttribute("tabindex","0");p.setAttribute("role","button");p.setAttribute("aria-label","A wooden tile among the puzzle pieces");p.setAttribute("points","1348,422 1394,376 1450,412 1404,484");sv.appendChild(p);
 function has(){try{return TileBank.has("puzzle-hard")}catch(e){return false}}
 function go(){try{TileBank.offer("puzzle-hard",TileBank.randLetter("puzzle-hard"))}catch(e){}}

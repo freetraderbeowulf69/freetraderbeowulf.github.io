@@ -167,4 +167,4 @@ b.onclick=function(){var on=!V.classList.contains("uvon");V.classList.toggle("uv
 function vis(){var h=false;try{h=hasUv()}catch(e){}b.style.display=h?"":"none";if(!h&&V.classList.contains("uvon")){V.classList.remove("uvon");b.classList.remove("on");document.body.classList.remove("mjuv")}}
 vis();setInterval(vis,700)})();
 })();</script>
-</body></html>
+<script>/*PLAYCLOCK*/(function(){var K="escapeStats1",IDLE=300000,LA=Date.now();function ev(){LA=Date.now()}["pointerdown","pointermove","keydown","touchstart","wheel","scroll","click"].forEach(function(e){addEventListener(e,ev,{capture:true,passive:true})});setInterval(function(){try{var n=Date.now();if(document.visibilityState=="hidden"||n-LA>=IDLE)return;var s=JSON.parse(localStorage.getItem(K)||"{}")||{},p=s.lt||0;if(p&&n-p<=3000)s.act=(s.act||0)+(n-p);s.lt=n;localStorage.setItem(K,JSON.stringify(s))}catch(e){}},1000)})();</script></body></html>

@@ -196,7 +196,7 @@ function refreshMoby(){var st=mobyState();if(st=="empty"){try{TileBank.setFlag("
  hq.style.display=st=="empty"?"":"none";smo.dataset.st=st;
  if(st=="empty"&&!smo.__uv&&TileBank.uv)TileBank.uv(smo,{overlays:[{href:"moby_harpoon_uv.png",x:0,y:0,w:864,h:1152}]})}
 smo.addEventListener("click",function(e){if(smo.dataset.st=="empty"&&!(e.target.closest&&e.target.closest("#hMobyQuote")))show("set_right")});
-refreshMoby();if(TileBank.onChange)TileBank.onChange(refreshMoby);
+refreshMoby();if(TileBank.onChange)TileBank.onChange(refreshMoby);setInterval(refreshMoby,500);
 Object.keys(VIEWS).forEach(function(k){if(/^(book_|moby)/.test(k))roomBtn(VIEWS[k])});
 // the table: elephant and tic-tac-toe box
 var w=div("table","wall"),sw=pic(w,"wide","wide.jpg",true);try{TileBank.zicon(sw,1150,790,130)}catch(e){}function wideRef(){sw.querySelector("image").setAttribute("href",took("elephant-C",false)?"wide_notile.jpg":"wide.jpg")}

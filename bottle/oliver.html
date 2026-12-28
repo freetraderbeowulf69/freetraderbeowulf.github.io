@@ -637,6 +637,9 @@ var BUILD={
     if (i === 2) return "Would a reference book help?";
     return "Try again.";
   }
+  var ANSKEY = "escapeOliver1";
+  function loadAns() { try { var a = JSON.parse(localStorage.getItem(ANSKEY) || "[]"); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+  function saveAns(i, v) { try { var a = loadAns(); while (a.length < 3) a.push(""); a[i] = String(v).slice(0, 120); localStorage.setItem(ANSKEY, JSON.stringify(a)); } catch (e) {} }
   function addRow(i) {
     var row = document.createElement("div"); row.className = "entry new";
     var input = document.createElement("input");
@@ -653,6 +656,13 @@ var BUILD={
 
     var busy = false;
     input.addEventListener("input", function () { msg.textContent = ""; });
+    (async function () {                          // a correct answer saved earlier comes back filled in and locked (checked again first, so nothing wrong can come back)
+      var sv = loadAns()[i];
+      if (typeof sv !== "string" || !sv || loadAns().filter(Boolean).length >= 3) return;
+      var good = false; try { good = await matches(sv, ENTRIES[i], NORMS[i]); } catch (e) {}
+      if (!good || ended || done[i]) return;
+      input.value = sv; input.disabled = true; row.classList.add("locked"); done[i] = true;
+    })();
     async function submit() {
       if (busy || ended) return;
       if (!norm(input.value)) { msg.textContent = "The page is blank. Write something first."; return; }
@@ -668,6 +678,7 @@ var BUILD={
       msg.textContent = "";
       input.disabled = true; row.classList.add("locked"); input.blur();
       try { TileBank.setFlag(["owWhen", "owWhere", "owWhat"][i], true); } catch (e) {}          // (the clue tree reads which parts are solved)
+      saveAns(i, input.value);                    // only a correct answer is ever saved: it is still here after a reload
       done[i] = true;                             // this box is solved; the page is solved when all three are, in any order
       if (done[0] && done[1] && done[2]) { ended = true; revealImage(); return; }
       var nextBox = [i + 1, i + 2, 0, 1].filter(function (k) { return k < 3 && !done[k]; })[0];       // the next box still waiting, the ones below this one first

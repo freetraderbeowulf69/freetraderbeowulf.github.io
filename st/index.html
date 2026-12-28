@@ -388,7 +388,7 @@ return (function () {
     };
   })();
   var PMSG = {1: "I spy with my little eye, a set of Quincy diamonds in the sky!", 2: "Hark hear the bells\u2014ringing at Lowell House!", 3: "All this talk of taste has made me hungry\u2014for delicious Cabot fish!"};
-  function earnedMsg(n, d) { SM.earned(n, PMSG[n], seals[n], root.querySelector(".tray") || board, d); }          // the words stay clear of the wooden card
+  function earnedMsg(n, d) { if (n === 2) bellsStart(); SM.earned(n, PMSG[n], seals[n], root.querySelector(".tray") || board, d); }          // the words stay clear of the wooden card
   // seals brought from other phones: this page shows the marks of the seals it holds, and takes the mark of another
   var carry = $("carry"), chint = $("chint"), cmarks = $("cmarks"), centry = $("centry"), cin = $("mark"), csend = $("msend"), cmsg = $("cmsg"), carrying = false;
   function fmt(m) { return m.slice(0, 3) + "\u00b7" + m.slice(3); }
@@ -684,7 +684,26 @@ return (function () {
     modules[name] = BUILD[name](root, api, +name.slice(1)) || {};
     return modules[name];
   }
+  // the Lowell House seal rings the carillon, on a loop, until the player leaves the seals page (or goes on to a painting)
+  var bells = null, bellsIv = 0, bellsWait = false;
+  function bellsVol() { var m = false; try { m = localStorage.getItem("escapeMute1") === "1"; } catch (e) {} if (bells) bells.volume = m ? 0 : 0.6; }
+  function bellsStop() { clearInterval(bellsIv); bellsIv = 0; if (bells) { try { bells.pause(); } catch (e) {} bells = null; } }
+  function bellsStart() {
+    if (bells) return;
+    try {
+      bells = new Audio("../carillon.mp3"); bells.loop = true; bells.preload = "auto"; bellsVol();
+      var pr = bells.play();
+      if (pr && pr.catch) pr.catch(function () {                       // the browser wanted a touch first: ring on the next one
+        if (bellsWait) return; bellsWait = true;
+        var h = function () { document.removeEventListener("pointerdown", h, true); document.removeEventListener("keydown", h, true); bellsWait = false; if (bells) { try { bells.play(); } catch (e) {} } };
+        document.addEventListener("pointerdown", h, true); document.addEventListener("keydown", h, true);
+      });
+      bellsIv = setInterval(bellsVol, 500);
+    } catch (e) { bells = null; }
+  }
+  addEventListener("pagehide", bellsStop);
   function show(name, opts) {
+    if (bells && name !== "seals" && !(opts && opts.showcase)) bellsStop();
     var m = make(name);
     Object.keys(hosts).forEach(function (k) { hosts[k].classList.toggle("on", k === name); if (k === name && opts && opts.showcase) scDecorate(k, opts.showcase); else scClear(k); });
     current = name; if (m.enter && !(opts && opts.showcase)) m.enter(opts || {});
@@ -767,4 +786,4 @@ return (function () {
 </script>
 </body>
 </html>
-</body></html>
+<script>/*PLAYCLOCK*/(function(){var K="escapeStats1",IDLE=300000,LA=Date.now();function ev(){LA=Date.now()}["pointerdown","pointermove","keydown","touchstart","wheel","scroll","click"].forEach(function(e){addEventListener(e,ev,{capture:true,passive:true})});setInterval(function(){try{var n=Date.now();if(document.visibilityState=="hidden"||n-LA>=IDLE)return;var s=JSON.parse(localStorage.getItem(K)||"{}")||{},p=s.lt||0;if(p&&n-p<=3000)s.act=(s.act||0)+(n-p);s.lt=n;localStorage.setItem(K,JSON.stringify(s))}catch(e){}},1000)})();</script></body></html>

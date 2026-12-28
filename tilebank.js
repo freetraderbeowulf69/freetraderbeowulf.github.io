@@ -1062,8 +1062,11 @@ sync();setInterval(sync,700);window.addEventListener("storage",sync);
 var TB=window.TileBank,K="escapeStats1";if(!TB)return;
 function get(){try{return JSON.parse(localStorage.getItem(K)||"{}")||{}}catch(e){return{}}}
 function put(o){try{localStorage.setItem(K,JSON.stringify(o))}catch(e){}}
-function mark(){try{var s=get(),ch=0;if(!s.t0){s.t0=Date.now();ch=1}if(!s.tT&&TB.flag("treasureFound")){s.tT=Date.now();ch=1}if(!s.tE&&TB.flag("passcodeDeciphered")){s.tE=Date.now();ch=1}if(ch)put(s)}catch(e){}}
+function mark(){try{var s=get(),ch=0;if(!s.t0){s.t0=Date.now();ch=1}if(!s.tT&&TB.flag("treasureFound")){s.tT=Date.now();s.aT=s.act||0;ch=1}if(!s.tE&&TB.flag("passcodeDeciphered")){s.tE=Date.now();s.aE=s.act||0;ch=1}if(ch)put(s)}catch(e){}}
 mark();setInterval(mark,500);window.addEventListener("pagehide",mark);
+/* the game clock counts only time spent actually playing: this page showing, and a touch, click, key or scroll within the last 5 minutes */
+(function(){var IDLE=300000,LA=Date.now();function ev(){LA=Date.now()}["pointerdown","pointermove","keydown","touchstart","wheel","scroll","click"].forEach(function(e){window.addEventListener(e,ev,{capture:true,passive:true})});
+setInterval(function(){try{var n=Date.now();if(document.visibilityState=="hidden"||n-LA>=IDLE)return;var s=get(),p=s.lt||0;if(p&&n-p<=3000)s.act=(s.act||0)+(n-p);s.lt=n;put(s)}catch(e){}},1000)})();
 var sf=TB.setFlag;if(sf)TB.setFlag=function(k,v){var r=sf.apply(this,arguments);mark();return r};
 TB.statUv=function(key){try{var s=get();s.uv=s.uv||[];if(s.uv.indexOf(key)<0){s.uv.push(key);put(s)}}catch(e){}};
 })();

@@ -72,6 +72,7 @@ var rw=(localStorage.getItem("escapePlayerName1")||"").toLowerCase().replace(/\s
 if(isW)pr=["","JEESHERS",0,"TRUDY",0,0];
 for(var k in P)if(!pr&&P[k][0].indexOf(n)>-1)pr=P[k];
 if(!pr&&(function(q){return q=="madeleine delaney"||/^(madeleine|delaney)( (d|delaney))? (woods|w)$/.test(q)})(n))pr=["","NIGHTTOOTS",0,"SHAMS",0,0]; /* Madeleine Delaney Woods (any combination of the name): NIGHTTOOTS, SHAMS jigsaw code, everything else default */
+if(!pr&&(function(q){var t=q.split(" "),k=0,i;if(!q)return false;for(i=0;i<t.length;i++){if(/^capstone(26|27|2026|2027|rs)?$/.test(t[i]))k++;else if(!/^(26|27|2026|2027|and|lily|ember|engel|chandler|cyrus|glam|glamaris|avital|sabrina|rowan|suzi|morgan)$/.test(t[i]))return false}return k>0})(n)){var CW=["PERSPECTIVE","NARRATION","PERSISTENCE","DEVELOPMENT","GRADUATION"],cw0=ls.getItem("escapePasscode1");pr=["",CW.indexOf(cw0)>-1?cw0:CW[Math.floor(Math.random()*CW.length)],0,"PROSE",0,0]} /* Capstone (Capstone26/27, Capstone 2026/2027, Capstoners, plus Lily, Ember, Engel, Chandler, Cyrus, Glam, Glamaris, Avital, Sabrina, Rowan, Suzi, Morgan in any order): random passcode of five, PROSE jigsaw code, everything else default */
 if(!pr&&n=="sam reiss")pr=["","LUCINDALACE",0,"SIMON",0,0]; /* Sam Reiss: LUCINDALACE passcode, SIMON jigsaw / clear chest code, everything else default */
 if(!pr&&n=="nathan gershengorn")pr=P.hg; /* Nathan Gershengorn: the Gershengorn game */
 if(!pr&&(function(q){var t=q.split(" "),k=0,i;if(!q)return false;for(i=0;i<t.length;i++){if(/^(gershengorn|marcucci|datta|warful|suraj)$/.test(t[i]))k++;else if(t[i]!="and")return false}return k>0})(n))pr=P.hg; /* Gershengorn / Marcucci / Datta / Warful / Suraj (alone or in any combination of names): HANGOVER, FRANK jigsaw, every other clue random but never the default */
@@ -99,14 +100,14 @@ if(pr===P.hg){var r2={};try{r2=JSON.parse(ls.getItem("mjRound1"))||{}}catch(e){}
 else if(ls.getItem("escapeHgApplied1")){ls.removeItem("escapeCodes1");ls.removeItem("escapeHgApplied1")}
 if(pr&&pr[2])ls.setItem("escapeKip1","1");else ls.removeItem("escapeKip1");
 var DEFC=[]; /* "default code games": names of players whose run uses the original physical codes (the jigsaw code YARHR) */var fx=pr?pr[3]:(DEFC.indexOf(n)>-1?"YARHR":"");if(fx)ls.setItem("escapeLbFix1",fx);else ls.removeItem("escapeLbFix1");
-try{var o=JSON.parse(ls.getItem("escapeLbCode2"));if(o&&/^(PENNY|MCKNA|YARHR|PIPPY|BUTTS|TRUDY|WEDGE|SHAMS|MALTA|SIMON)$/.test(o.code)&&o.code!=fx)ls.removeItem("escapeLbCode2")}catch(e){}
+try{var o=JSON.parse(ls.getItem("escapeLbCode2"));if(o&&/^(PENNY|MCKNA|YARHR|PIPPY|BUTTS|TRUDY|WEDGE|SHAMS|MALTA|SIMON|PROSE)$/.test(o.code)&&o.code!=fx)ls.removeItem("escapeLbCode2")}catch(e){}
 if(isW){ls.setItem("escapeUvConst1","Orion");ls.setItem("escapeCodes1",JSON.stringify({a:"621",d:"406"}));ls.setItem("escapePusheen1","1");ls.setItem("escapeWalApplied1","1")}
 else if(ls.getItem("escapeWalApplied1")){ls.removeItem("escapeCodes1");if(!isM)ls.removeItem("escapePusheen1");ls.removeItem("escapeWalApplied1");if(ls.getItem("escapeUvConst1")=="Orion")ls.removeItem("escapeUvConst1")}
 var isG=(n=="gershengorn"||n=="nathan gershengorn"); /* Gershengorn: the whale chest wears a whale shark, and the UV constellation is both bears (FAT BEARS) */
 if(isG){ls.setItem("escapeUvConst1","Fat Bears");ls.setItem("escapeShark1","1");ls.setItem("escapeGApplied1","1")}else if(ls.getItem("escapeGApplied1")){if(ls.getItem("escapeUvConst1")=="Fat Bears")ls.removeItem("escapeUvConst1");ls.removeItem("escapeShark1");ls.removeItem("escapeGApplied1")}
 var isM=["maya and zinni","zinni and maya","maya and zinny","zinny and maya","maya and zinn","zinn and maya","ash and ember","ember and ash"].indexOf(n)>-1; /* Maya & Zinni / Ash & Ember: the Lowell & Elizabeth game plus the Pusheen swap */
 if(isM){ls.setItem("escapePusheen1","1");ls.setItem("escapeMzApplied1","1")}else if(ls.getItem("escapeMzApplied1")){if(!isW)ls.removeItem("escapePusheen1");ls.removeItem("escapeMzApplied1")}
-if(!pr&&/^(JUNEBUGGY?|DOOHICKEY|ARISTOTLE|ROOTOOTH|JEESHERS|DURANGO|DJLOBROW|ANTILLES|HANGOVER|NIGHTTOOTS|SARAHAISHA|LUCINDALACE)$/.test(ls.getItem("escapePasscode1")||""))ls.removeItem("escapePasscode1")}catch(e){}})();
+if(!pr&&/^(JUNEBUGGY?|DOOHICKEY|ARISTOTLE|ROOTOOTH|JEESHERS|DURANGO|DJLOBROW|ANTILLES|HANGOVER|NIGHTTOOTS|SARAHAISHA|LUCINDALACE|PERSPECTIVE|NARRATION|PERSISTENCE|DEVELOPMENT|GRADUATION)$/.test(ls.getItem("escapePasscode1")||""))ls.removeItem("escapePasscode1")}catch(e){}})();
 var bank=[],listeners=[];
 function find(id){for(var i=0;i<bank.length;i++)if(bank[i].id==id)return bank[i];return null}
 function load(){try{var o=JSON.parse(localStorage.getItem(KEY)||"null");if(o&&o.bank)bank=o.bank}catch(e){}try{repair()}catch(e){}}

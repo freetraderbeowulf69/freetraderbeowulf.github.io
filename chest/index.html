@@ -389,7 +389,7 @@ on($("hdcipher"),function(){prevCipher="vdopen";show("vcwheel");bankOffer("chest
 var _showQ=window.show;window.show=function(v){_showQ.apply(this,arguments);if(v==="vcwheel"){var got=false;try{got=!!TileBank.flag("diaryUnlocked")}catch(e){}if(got)setTimeout(function(){qside(true)},60)}};
 try{if(location.hash=="#vcwheel"&&TileBank.flag("diaryUnlocked"))setTimeout(function(){qside(true)},350)}catch(e){}
 window.addEventListener("resize",function(){if($("qpop").classList.contains("qside")&&$("qpop").style.display!="none")qside(true)});
-var _showD=window.show;window.show=function(v){_showD.apply(this,arguments);if(v==="vdlock"){try{if(TileBank.flag("whoAreYou"))setTimeout(function(){try{Quistory.earn(5)}catch(e){}},500)}catch(e){}}};
+var _showD=window.show;window.show=function(v){_showD.apply(this,arguments);if(v==="vdlock"||v==="vdopen"){try{if(TileBank.flag("whoAreYou"))setTimeout(function(){try{Quistory.earn(5)}catch(e){}},500)}catch(e){}}};
 })();
 </script>
 <script>/*UVPATCH:b1*/(function(){function U(sel,o){var e=document.querySelector(sel);if(e&&window.TileBank&&TileBank.uv)TileBank.uv(e,o||{})}
